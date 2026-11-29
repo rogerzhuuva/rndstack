@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RnDStack：把 gstack 和 pstack 串成一条研发流程</title>
+<meta name="description" content="RnDStack 是从真实项目里沉淀下来的开发方法，打包成 Claude Code 插件。它规定按什么顺序用 gstack 和 pstack、阶段之间交接什么、哪些决定必须由人来做。">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1420'/%3E%3Cpath d='M8 22V10h6a4 4 0 0 1 0 8H8m6 0 5 4' fill='none' stroke='%235cc8b0' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --ground: #0e1420;
+  --panel: #141c2b;
+  --panel-2: #19233a;
+  --line: #243044;
+  --text: #eef1f5;
+  --muted: #a7b1c0;
+  --faint: #6f7b8d;
+  --g: #e3a95c;      /* gstack */
+  --r: #5cc8b0;      /* rndstack */
+  --p: #93abf2;      /* pstack */
+  --h: #f08f72;      /* 人来定 */
+  --btn: #eef1f5;
+  --btn-text: #0e1420;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", STSong, SimSun, Georgia, serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --ground: #f6f3ec; --panel: #fffdf8; --panel-2: #f0ece2; --line: #ddd6c7;
+    --text: #18202e; --muted: #4c5667; --faint: #7d8696;
+    --g: #a8660f; --r: #0f7d68; --p: #3b57b8; --h: #c04f2f;
+    --btn: #18202e; --btn-text: #f6f3ec;
+  }
+}
+:root[data-theme="light"] {
+  --ground: #f6f3ec; --panel: #fffdf8; --panel-2: #f0ece2; --line: #ddd6c7;
+  --text: #18202e; --muted: #4c5667; --faint: #7d8696;
+  --g: #a8660f; --r: #0f7d68; --p: #3b57b8; --h: #c04f2f;
+  --btn: #18202e; --btn-text: #f6f3ec;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body {
+  margin: 0; background: var(--ground); color: var(--text);
+  font: 16px/1.7 var(--sans); -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--r); outline-offset: 3px; border-radius: 6px; }
+code, .mono { font-family: var(--mono); font-size: .86em; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+/* 顶栏 */
+header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--ground) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; }
+header.top.stuck { border-bottom-color: var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 28px; height: 60px; }
+.brand { font-family: var(--serif); font-size: 20px; letter-spacing: .01em; display: flex; align-items: baseline; gap: 8px; }
+.brand small { font-family: var(--mono); font-size: 11.5px; color: var(--faint); }
+nav.links { display: flex; gap: 22px; margin-left: auto; font-size: 14.5px; color: var(--muted); }
+nav.links a { white-space: nowrap; }
+nav.links a:hover { color: var(--text); }
+.icon-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center; flex: none; }
+.icon-btn:hover { color: var(--text); border-color: var(--faint); }
+@media (max-width: 720px) { nav.links a.opt { display: none; } nav.links { gap: 16px; } .top .wrap { gap: 14px; } }
+
+/* 首屏 */
+.wrap.hero { padding: 76px 24px 34px; }
+@media (max-width: 480px) { .wrap.hero { padding-top: 52px; } .brand small { display: none; } }
+.hero h1 { font-size: clamp(31px, 5.1vw, 50px); line-height: 1.22; letter-spacing: -.005em; }
+.hero h1 span { white-space: nowrap; }
+.hero p.lede { margin-top: 20px; max-width: 37em; color: var(--muted); font-size: 17px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 999px; font-size: 14.5px; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; font-family: var(--sans); }
+.btn:hover { border-color: var(--faint); }
+.btn.primary { background: var(--btn); color: var(--btn-text); border-color: var(--btn); }
+.btn.primary:hover { opacity: .9; }
+
+/* 流程图 */
+.flow { margin-top: 54px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); overflow: hidden; }
+.flow-head { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.flow-head b { font-weight: 500; color: var(--text); margin-right: auto; font-family: var(--serif); font-size: 16px; }
+.key { display: inline-flex; align-items: center; gap: 7px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex: none; }
+.gs { --c: var(--g); } .rs { --c: var(--r); } .ps { --c: var(--p); } .hu { --c: var(--h); }
+ol.stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+ol.stages li { position: relative; padding: 20px 20px 22px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-height: 132px; }
+ol.stages li:nth-child(4n) { border-right: 0; }
+.stages .n { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+.stages h3 { font-size: 21px; margin-top: 6px; }
+.stages .tool { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-family: var(--mono); font-size: 12.5px; color: var(--c); overflow-wrap: anywhere; }
+.stages .out { margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.55; }
+.stages li.gate { background: color-mix(in srgb, var(--h) 9%, var(--panel)); }
+.stages li.gate .n { color: var(--h); }
+.stages li::after { content: "→"; position: absolute; right: -8px; top: 20px; width: 16px; text-align: center; color: var(--faint); background: var(--panel); font-size: 13px; line-height: 18px; z-index: 1; }
+.stages li:nth-child(4n)::after { display: none; }
+.flow-foot { display: grid; grid-template-columns: 1fr 1fr; font-size: 13.5px; color: var(--muted); }
+.flow-foot div { padding: 13px 20px; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.flow-foot div + div { border-left: 1px solid var(--line); }
+.flow-foot code { color: var(--r); }
+@media (max-width: 860px) {
+  ol.stages { grid-template-columns: 1fr 1fr; }
+  ol.stages li:nth-child(2n) { border-right: 0; }
+  ol.stages li::after { display: none; }
+  ol.stages li { min-height: 0; }
+}
+@media (max-width: 480px) {
+  ol.stages { grid-template-columns: 1fr; }
+  ol.stages li { border-right: 0; }
+  .flow-foot { grid-template-columns: 1fr; }
+  .flow-foot div + div { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+/* 通用小节 */
+section.wrap { padding: 104px 24px 0; }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px 48px; align-items: end; margin-bottom: 30px; }
+.sec-head h2 { font-size: clamp(25px, 3.4vw, 32px); line-height: 1.3; }
+.sec-head p { color: var(--muted); font-size: 15.5px; }
+@media (max-width: 760px) { .sec-head { grid-template-columns: 1fr; } section.wrap { padding-top: 72px; } }
+
+/* 三条主张 */
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); }
+.three div { padding: 22px 26px 4px 0; }
+.three div + div { padding-left: 26px; border-left: 1px solid var(--line); }
+.three h3 { font-size: 20px; }
+.three p { margin-top: 8px; color: var(--muted); font-size: 14.5px; }
+@media (max-width: 760px) { .three { grid-template-columns: 1fr; } .three div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } .three div { padding: 20px 0; } }
+
+/* 安装 */
+.term { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); overflow: hidden; }
+.term-bar { display: flex; align-items: center; gap: 7px; padding: 11px 16px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--faint); }
+.term-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.term-bar span { margin-left: 8px; }
+.cmd { display: flex; align-items: center; gap: 14px; padding: 15px 16px; }
+.cmd + .cmd { border-top: 1px solid var(--line); }
+.cmd .step { font-family: var(--mono); font-size: 12px; color: var(--faint); flex: none; }
+.cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font-size: 14px; color: var(--text); padding: 2px 0; }
+.cmd code::before { content: "› "; color: var(--r); }
+.copy { flex: none; height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: 12.5px var(--sans); cursor: pointer; min-width: 62px; }
+.copy:hover { color: var(--text); border-color: var(--faint); }
+.copy.done { color: var(--r); border-color: var(--r); }
+.notes { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; margin-top: 26px; font-size: 14.5px; color: var(--muted); }
+.notes strong { display: block; color: var(--text); font-weight: 500; margin-bottom: 4px; }
+.notes a, .faq a, .log a.more, .foot a { text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; }
+.notes a:hover, .faq a:hover, .log a.more:hover, .foot a:hover { text-decoration-color: currentColor; }
+@media (max-width: 760px) { .notes { grid-template-columns: 1fr; } }
+
+/* 技能 */
+.groups { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.group { display: grid; grid-template-columns: 180px 1fr; gap: 0 32px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.group > h3 { font-size: 19px; }
+.group > h3 small { display: block; font: 12.5px/1.5 var(--sans); color: var(--faint); margin-top: 4px; }
+.skills { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 36px; }
+.skill a { font-family: var(--mono); font-size: 13.5px; color: var(--r); }
+.skill a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.skill p { font-size: 14.5px; color: var(--muted); margin-top: 2px; line-height: 1.6; }
+@media (max-width: 760px) { .group { grid-template-columns: 1fr; gap: 14px; } .skills { grid-template-columns: 1fr; } }
+
+/* 规则的出处 */
+.origins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.origin { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 20px 22px 22px; display: flex; flex-direction: column; }
+.tag { align-self: flex-start; font-size: 12px; padding: 2px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); color: var(--c); }
+.origin .what { margin-top: 14px; font-size: 14.5px; color: var(--muted); }
+.origin .rule { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-family: var(--serif); font-size: 17.5px; line-height: 1.55; }
+.origin .src { margin-top: auto; padding-top: 14px; font-family: var(--mono); font-size: 12px; color: var(--faint); }
+@media (max-width: 860px) { .origins { grid-template-columns: 1fr; } }
+
+/* 问答 */
+.faq { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; padding: 17px 36px 17px 0; position: relative; font-family: var(--serif); font-size: 19px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-family: var(--mono); font-size: 18px; color: var(--faint); }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { padding: 0 0 20px; max-width: 46em; color: var(--muted); font-size: 15px; }
+.faq details p + p { margin-top: -8px; }
+
+/* 更新记录 */
+.log { border-top: 1px solid var(--line); }
+.log .row { display: grid; grid-template-columns: 84px 1fr; gap: 20px; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.log .v { font-family: var(--mono); font-size: 13.5px; color: var(--text); }
+.log .row p { color: var(--muted); }
+.log a.more { display: inline-block; margin-top: 18px; font-size: 14.5px; color: var(--muted); }
+
+/* 结尾 */
+.end { margin-top: 96px; border-top: 1px solid var(--line); padding: 64px 0 0; text-align: center; }
+.end h2 { font-size: clamp(26px, 4vw, 36px); }
+.end p { margin: 14px auto 0; max-width: 32em; color: var(--muted); }
+.end .cta { justify-content: center; }
+.foot { margin-top: 72px; padding: 22px 0 40px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; color: var(--faint); }
+.foot span:first-child { margin-right: auto; }
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top">RnDStack <small>0.7.0</small></a>
+    <nav class="links" aria-label="页内导航">
+      <a href="#flow">流程</a>
+      <a href="#install">安装</a>
+      <a href="#skills">技能</a>
+      <a class="opt" href="#faq">问答</a>
+      <a class="opt" href="#log">更新</a>
+      <a href="https://github.com/rogerzhuuva/rndstack">GitHub</a>
+    </nav>
+    <button class="icon-btn" id="theme" type="button" aria-label="切换深浅色">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 0 0 13z" fill="currentColor"/><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <h1><span>把 gstack 和 pstack</span> <span>串成一条研发流程</span></h1>
+    <p class="lede">RnDStack 是从真实项目里沉淀下来的开发方法，打包成 Claude Code 插件。它不重复那两套工具已有的能力，只规定三件事：按什么顺序用它们，阶段之间交接什么，哪些决定必须由人来做。</p>
+    <div class="cta">
+      <a class="btn primary" href="#install">安装</a>
+      <a class="btn" href="https://github.com/rogerzhuuva/rndstack">在 GitHub 查看 <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="flow" id="flow">
+      <div class="flow-head">
+        <b>一件事从提出到交付</b>
+        <span class="key gs"><i class="dot"></i>gstack</span>
+        <span class="key rs"><i class="dot"></i>rndstack</span>
+        <span class="key ps"><i class="dot"></i>pstack</span>
+        <span class="key hu"><i class="dot"></i>人来定</span>
+      </div>
+      <ol class="stages">
+        <li class="gs"><span class="n">01</span><h3>定题</h3><div class="tool"><i class="dot"></i>/office-hours</div><p class="out">设计文档，用户批准后往下走</p></li>
+        <li class="rs"><span class="n">02</span><h3>事实核对</h3><div class="tool"><i class="dot"></i>evidence-first</div><p class="out">一页依赖事实记录，每条有依据</p></li>
+        <li class="gs"><span class="n">03</span><h3>评审</h3><div class="tool"><i class="dot"></i>/autoplan</div><p class="out">评审记录和待决事项</p></li>
+        <li class="hu gate"><span class="n">关口</span><h3>用户拍板</h3><div class="tool"><i class="dot"></i>decision-gate</div><p class="out">改变已定方向的建议在这里一次问完</p></li>
+        <li class="rs"><span class="n">04</span><h3>定稿</h3><div class="tool"><i class="dot"></i>consolidate-spec</div><p class="out">单一正文，评审过程移到存档</p></li>
+        <li class="ps"><span class="n">05</span><h3>实现</h3><div class="tool"><i class="dot"></i>poteto-mode · tdd</div><p class="out">代码和测试，行为有证据</p></li>
+        <li class="gs"><span class="n">06</span><h3>检查</h3><div class="tool"><i class="dot"></i>/review · /qa</div><p class="out">审查发现及修复</p></li>
+        <li class="gs"><span class="n">07</span><h3>交付</h3><div class="tool"><i class="dot"></i>/ship</div><p class="out">合并请求，由用户合并</p></li>
+      </ol>
+      <div class="flow-foot">
+        <div class="rs"><i class="dot"></i>全程 <code>session-log</code> 把过程记进仓库</div>
+        <div class="rs"><i class="dot"></i>结束后 <code>distill</code> 把经验写成规则</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="three">
+      <div><h3>顺序</h3><p>事实核对排在评审之前。评审再细，也发现不了设计建立在一个不存在的接口上；只有去读真实的代码才能发现。</p></div>
+      <div><h3>交接</h3><p>每个阶段有明确的产出和进入下一阶段的条件。评审结束后先合并成单一正文，再开始写代码。</p></div>
+      <div><h3>决定权</h3><p>有明显正确答案的，助手直接定并记录。改变用户已定方向的建议绝不自动采纳，留到关口由用户回答。</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="install">
+    <div class="sec-head">
+      <h2>安装</h2>
+      <p>需要先装好 gstack 和 pstack。然后在 Claude Code 里依次输入下面两行。</p>
+    </div>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>Claude Code</span></div>
+      <div class="cmd"><span class="step">1</span><code id="c1">/plugin marketplace add rogerzhuuva/rndstack</code><button class="copy" type="button" data-copy="c1">复制</button></div>
+      <div class="cmd"><span class="step">2</span><code id="c2">/plugin install rndstack@rndstack</code><button class="copy" type="button" data-copy="c2">复制</button></div>
+    </div>
+    <div class="notes">
+      <p><strong>在其它代理里用</strong>技能就是 <code>skills/&lt;名称&gt;/SKILL.md</code> 一个文件，不依赖 Claude Code。让代理克隆仓库后先读根目录的 <a href="https://github.com/rogerzhuuva/rndstack/blob/main/AGENTS.md">AGENTS.md</a>，或者运行 <code>scripts/install.sh &lt;目标目录&gt;</code> 把技能装进它的技能目录。</p>
+      <p><strong>云端会话</strong>云端环境是临时的，工具要在每次会话开始时装好。做法见 <a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/cloud-setup/SKILL.md">cloud-setup</a>。</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="skills">
+    <div class="sec-head">
+      <h2>十二个技能</h2>
+      <p>每个技能是一个文件，按“为什么、做法、规则”写成，开头说明它做什么、什么时候该用。在 Claude Code 里写作 <code>/rndstack:&lt;名称&gt;</code>。</p>
+    </div>
+    <div class="groups">
+      <div class="group">
+        <h3>流程<small>顺序与决定权</small></h3>
+        <div class="skills">
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/flow/SKILL.md">flow</a><p>总流程：从想法到交付分哪些阶段，每个阶段用哪个工具。</p></div>
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/decision-gate/SKILL.md">decision-gate</a><p>哪些事助手自己定，哪些必须用户拍板，怎么一次问清。</p></div>
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/session-log/SKILL.md">session-log</a><p>把讨论和评审过程结构化地记进仓库。</p></div>
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/handoff/SKILL.md">handoff</a><p>用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单。</p></div>
+        </div>
+      </div>
+      <div class="group">
+        <h3>设计与评审<small>动手之前</small></h3>
+        <div class="skills">
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/evidence-first/SKILL.md">evidence-first</a><p>设计依赖外部接口时，先读真实代码并标注依据类型。</p></div>
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/consolidate-spec/SKILL.md">consolidate-spec</a><p>评审后把设计文档合并成单一正文，评审记录另行存档。</p></div>
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/research-doc-review/SKILL.md">research-doc-review</a><p>评审科研项目文档：论证、验证、跨文件一致性、前期继承、知识产权覆盖。</p></div>
+        </div>
+      </div>
+      <div class="group">
+        <h3>实现<small>交给别人做的时候</small></h3>
+        <div class="skills">
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/delegate-verify/SKILL.md">delegate-verify</a><p>把实现交给子代理时怎样切分、写任务说明和验收。</p></div>
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/cloud-setup/SKILL.md">cloud-setup</a><p>云端会话里保持工具可用，以及常见问题的处理。</p></div>
+        </div>
+      </div>
+      <div class="group">
+        <h3>研究<small>有人质疑设计时</small></h3>
+        <div class="skills">
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/doubt-to-experiment/SKILL.md">doubt-to-experiment</a><p>用实验回答质疑：预先登记，开发集与测试集分开，测试集只跑一次，交付报告和可调用的代码。</p></div>
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/latex-report/SKILL.md">latex-report</a><p>把研究报告排成 LaTeX 并渲染成 PDF。正本仍是 Markdown，转换不改数字。</p></div>
+        </div>
+      </div>
+      <div class="group">
+        <h3>沉淀<small>做完之后</small></h3>
+        <div class="skills">
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/distill/SKILL.md">distill</a><p>把新的方法经验写成规则收进这个仓库。只收方法，不收项目内容。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="origins">
+    <div class="sec-head">
+      <h2>每条规则都有出处</h2>
+      <p>一条经验要进这个仓库，得来自一次真实发生的事：做完又推倒重来的返工，实际与预期不符的意外，或者被用户纠正。凭空想到的好习惯不收。下面是三个例子。</p>
+    </div>
+    <div class="origins">
+      <article class="origin gs">
+        <span class="tag">意外</span>
+        <p class="what">设计稿写一条配套规则“只影响 6 个样本”。评审时把它放到开发集上跑，它抹掉了约 240 个判对。</p>
+        <p class="rule">设计稿里的每个数字都重算。</p>
+        <span class="src">doubt-to-experiment</span>
+      </article>
+      <article class="origin ps">
+        <span class="tag">返工</span>
+        <p class="what">交给云端的一项工作始终没有启动，最后回到本机重做。</p>
+        <p class="rule">交出去之后确认对方已启动，约定第一次推送的期限。</p>
+        <span class="src">handoff</span>
+      </article>
+      <article class="origin hu">
+        <span class="tag">被纠正</span>
+        <p class="what">用户给了“不必再问，按推荐执行”的长期授权，需要说清它覆盖哪些决定、不覆盖哪些。</p>
+        <p class="rule">长期授权不等于授权改变方向。</p>
+        <span class="src">decision-gate</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="faq">
+    <div class="sec-head">
+      <h2>问答</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>它和 gstack、pstack 是什么关系？</summary>
+        <p>gstack 负责两头：把问题想清楚、检查、交付。pstack 负责中间：写代码。RnDStack 不替代其中任何一个，它规定两者的先后顺序和交接物，并补上两者之间的几步，比如评审前的事实核对和评审后的合并定稿。</p>
+      </details>
+      <details>
+        <summary>不用 Claude Code 能用吗？</summary>
+        <p>能。每个技能是一个 Markdown 文件。根目录的 AGENTS.md 说明了怎么找技能，以及技能点名的 gstack、pstack 不在时怎样手工做同样的事。这种用法要在给用户的总结里写明哪一步是手工做的。</p>
+      </details>
+      <details>
+        <summary>小改动也要走完整流程吗？</summary>
+        <p>不用。完整评审要读几千行评审方法并派出多个独立审阅，耗时和用量都不小。小改动直接用 gstack 的 <code>/review</code>。在已有定稿上做增量改版，flow 里有一条简化的路线。</p>
+      </details>
+      <details>
+        <summary>哪些事必须由人来定？</summary>
+        <p>决定分三类。有明显正确答案的机械决定，助手直接定并记入决策表。讲理的人会有不同看法的品味决定，先按推荐定，在关口列出。建议改变用户明确做过的决定或缩减已批准的范围，属于第三类，绝不自动采纳。</p>
+        <p>拿不准属于哪一类时，往更需要用户参与的那一类归。</p>
+      </details>
+      <details>
+        <summary>规则会越攒越多吗？</summary>
+        <p>distill 规定了收的条件：与项目内容无关，有出处，能照着做。能并入现有技能的就加一条，不新建。一条规则半年没被用到就删掉。</p>
+      </details>
+      <details>
+        <summary>里面有没有某个项目的内容？</summary>
+        <p>没有。这个仓库只收方法。例子都改写成不含项目名、产品名、人名的通用说法；秘密、内部地址、客户信息不进仓库。</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap" id="log">
+    <div class="sec-head">
+      <h2>更新记录</h2>
+      <p>新增技能改次版本号，修改现有技能改修订号。每条都写明来源是返工、意外还是被纠正。</p>
+    </div>
+    <div class="log">
+      <div class="row"><span class="v">0.7.0</span><p>加了这个页面；latex-report 补上编译阶段的三条。</p></div>
+      <div class="row"><span class="v">0.6.0</span><p>新技能 latex-report；doubt-to-experiment 增加“并入正式代码之前先审设计稿”九条。</p></div>
+      <div class="row"><span class="v">0.5.1</span><p>新增 AGENTS.md 和安装脚本，让 Claude Code 之外的代理也能照着做。</p></div>
+      <div class="row"><span class="v">0.5.0</span><p>新技能 doubt-to-experiment：用实验回答对设计的质疑。</p></div>
+      <div class="row"><span class="v">0.4.0</span><p>新技能 research-doc-review：评审科研项目文档。</p></div>
+      <div class="row"><span class="v">0.3.0</span><p>新技能 delegate-verify 和 handoff。</p></div>
+      <div class="row"><span class="v">0.1.0</span><p>第一版，七个技能。</p></div>
+    </div>
+    <a class="more" href="https://github.com/rogerzhuuva/rndstack/blob/main/CHANGELOG.md">完整的更新记录</a>
+  </section>
+
+  <div class="wrap">
+    <div class="end">
+      <h2>先读 flow，再动手</h2>
+      <p>开源，MIT 许可。装好以后输入 <code>/rndstack:flow</code>，它会告诉你下一步该用哪个技能。</p>
+      <div class="cta">
+        <a class="btn primary" href="#install">安装</a>
+        <a class="btn" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/flow/SKILL.md">读 flow <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <footer class="foot">
+      <span>RnDStack · MIT License</span>
+      <a href="https://github.com/rogerzhuuva/rndstack">GitHub</a>
+      <a href="https://github.com/garrytan/gstack">gstack</a>
+      <a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a>
+    </footer>
+  </div>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem("rnd-theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+  document.getElementById("theme").addEventListener("click", function () {
+    var now = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    var next = now === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("rnd-theme", next); } catch (e) {}
+  });
+  var top = document.getElementById("top");
+  function onScroll() { top.classList.toggle("stuck", window.scrollY > 8); }
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  document.querySelectorAll(".copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var text = document.getElementById(b.dataset.copy).textContent;
+      function ok() { b.textContent = "已复制"; b.classList.add("done"); setTimeout(function () { b.textContent = "复制"; b.classList.remove("done"); }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, fallback); } else { fallback(); }
+      function fallback() {
+        var r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy));
+        var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        try { document.execCommand("copy"); ok(); } catch (e) {}
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

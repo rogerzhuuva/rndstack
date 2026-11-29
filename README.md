@@ -6,6 +6,8 @@ RnDStack 不重复 [gstack](https://github.com/garrytan/gstack) 和 [pstack](htt
 
 这个仓库只收方法，不收任何项目的具体内容。
 
+介绍页：<https://rogerzhuuva.github.io/rndstack/>（源文件是 `docs/index.html`，单个文件，不依赖外部资源）。
+
 ## 安装
 
 需要先装好 gstack 和 pstack。然后在 Claude Code 里依次输入：
