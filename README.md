@@ -43,6 +43,7 @@ RnDStack 不重复 [gstack](https://github.com/garrytan/gstack) 和 [pstack](htt
 | `/rndstack:handoff` | 用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单 |
 | `/rndstack:doubt-to-experiment` | 用实验回答对设计的质疑：预先登记、开发集与测试集分开、测试集只跑一次、报告加可调用代码 |
 | `/rndstack:latex-report` | 把研究报告排成 LaTeX 并渲染成 PDF：正本仍是 Markdown，转换不改数字，交付前做静态检查 |
+| `/rndstack:report-to-paper` | 把已完成的研究报告改写成论文稿：文献先查证再引用，对照原始结果文件审一致性，如实交代 AI 的参与 |
 | `/rndstack:research-doc-review` | 评审科研项目文档：论证、验证、跨文件一致性、前期继承、知识产权覆盖 |
 | `/rndstack:distill` | 把新的方法经验沉淀进这个仓库 |
 
