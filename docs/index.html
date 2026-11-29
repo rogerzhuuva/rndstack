@@ -198,7 +198,7 @@ section.wrap { padding: 104px 24px 0; }
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="#top">RnDStack <small>0.8.1</small></a>
+    <a class="brand" href="#top">RnDStack <small>0.9.0</small></a>
     <nav class="links" aria-label="页内导航">
       <a href="#flow">流程</a>
       <a href="#install">安装</a>
@@ -273,7 +273,7 @@ section.wrap { padding: 104px 24px 0; }
 
   <section class="wrap" id="skills">
     <div class="sec-head">
-      <h2>十三个技能</h2>
+      <h2>十四个技能</h2>
       <p>每个技能是一个文件，按“为什么、做法、规则”写成，开头说明它做什么、什么时候该用。在 Claude Code 里写作 <code>/rndstack:&lt;名称&gt;</code>。</p>
     </div>
     <div class="groups">
@@ -306,6 +306,7 @@ section.wrap { padding: 104px 24px 0; }
         <div class="skills">
           <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/doubt-to-experiment/SKILL.md">doubt-to-experiment</a><p>用实验回答质疑：预先登记，开发集与测试集分开，测试集只跑一次，交付报告和可调用的代码。</p></div>
           <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/latex-report/SKILL.md">latex-report</a><p>把研究报告排成 LaTeX 并渲染成 PDF。正本仍是 Markdown，转换不改数字。</p></div>
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/literature-scan/SKILL.md">literature-scan</a><p>改方向之前做一轮有据可查的文献检索。每条文献用脚本核对，“没找到”和“没有”分开写。</p></div>
           <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/report-to-paper/SKILL.md">report-to-paper</a><p>把已完成的研究报告改写成论文稿。文献先查证再引用，对照原始结果文件审一致性。</p></div>
         </div>
       </div>
@@ -384,6 +385,7 @@ section.wrap { padding: 104px 24px 0; }
       <p>新增技能改次版本号，修改现有技能改修订号。每条都写明来源是返工、意外还是被纠正。</p>
     </div>
     <div class="log">
+      <div class="row"><span class="v">0.9.0</span><p>新技能 literature-scan；report-to-paper 增加双语同步检查。</p></div>
       <div class="row"><span class="v">0.8.0</span><p>新技能 report-to-paper；delegate-verify 增加只读代理与“已写入”两条。</p></div>
       <div class="row"><span class="v">0.7.0</span><p>加了这个页面；latex-report 补上编译阶段的三条。</p></div>
       <div class="row"><span class="v">0.6.0</span><p>新技能 latex-report；doubt-to-experiment 增加“并入正式代码之前先审设计稿”九条。</p></div>
