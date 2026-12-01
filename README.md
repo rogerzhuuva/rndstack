@@ -45,6 +45,7 @@ RnDStack 不重复 [gstack](https://github.com/garrytan/gstack) 和 [pstack](htt
 | `/rndstack:latex-report` | 把研究报告排成 LaTeX 并渲染成 PDF：正本仍是 Markdown，转换不改数字，交付前做静态检查 |
 | `/rndstack:report-to-paper` | 把已完成的研究报告改写成论文稿：文献先查证再引用，对照原始结果文件审一致性，如实交代 AI 的参与 |
 | `/rndstack:literature-scan` | 改方向或写论文之前做一轮有据可查的文献检索：分路检索、脚本逐条核对、综述与方向分开、“没找到”和“没有”分开写 |
+| `/rndstack:verification-gate` | 给大模型参与推理的系统加硬性核验：模型只形式化和讲解，程序算结论，过确定性闸门，不过就不下结论；配重放命令和错误注入表 |
 | `/rndstack:research-doc-review` | 评审科研项目文档：论证、验证、跨文件一致性、前期继承、知识产权覆盖 |
 | `/rndstack:distill` | 把新的方法经验沉淀进这个仓库 |
 
