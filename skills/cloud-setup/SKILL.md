@@ -20,7 +20,7 @@ if [ ! -d "$G" ]; then
   git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git "$G" || true
 fi
 if [ -d "$G" ]; then
-  (cd "$G" && ./setup --no-browser -q </dev/null) || echo "gstack setup failed"
+  (cd "$G" && ./setup --no-browser -q --pack ops,dev-tools,release </dev/null) || echo "gstack setup failed"
 fi
 if command -v claude >/dev/null; then
   claude plugin marketplace add cursor/plugins || true
@@ -31,6 +31,7 @@ fi
 exit 0
 ```
 
+- gstack 的 `./setup` 默认只装 `core` 包的十个技能。`--pack ops,dev-tools,release` 装上 RnDStack 点名的其余技能（`/eval-plan`、`/codex`、`/build-check` 等，清单见 `scripts/external-skills.txt`）；只想加一个技能、不动已存的包，用 `./setup --add-include <技能名>`。
 - 模型选择等个人配置写在 `~/.claude/rules/` 下，同样要由安装脚本写出，否则下次会话就没了。
 - 改了安装脚本之后，在真正的新会话里看一眼技能列表才算验证过。
 
@@ -46,6 +47,8 @@ gstack 自带的浏览器下载可能被网络策略拦截。安装时加 `--no-
 | 推送成功，但检查脚本说分支没有推送 | 浅克隆只跟踪默认分支，本地没有新分支的远程引用 | `git config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'` 然后 `git fetch origin` |
 | PR 合并后要在同一分支上继续工作 | 分支落后于默认分支 | `git fetch origin main` 后 `git merge --ff-only origin/main`，再继续提交 |
 | 想在用户账号下新建仓库 | 会话只能操作已挂载的仓库 | 请用户在 GitHub 上新建，再把仓库挂到会话 |
+| 技能列表里没有 `/gstack-ship`，或输入不带 `gstack-` 前缀的旧名跑的不是 gstack | gstack 的交付技能改名为 `/gstack-ship`，不带前缀的名字现在是 Claude Code 自带的命令 | 用 `/gstack-ship`；容器里是旧版就 `/gstack-upgrade`，或删掉 `~/.claude/skills/gstack` 让安装脚本重新克隆 |
+| gstack 装了但技能调不起来 | 安装不完整 | 运行 `~/.claude/skills/gstack/bin/gstack-doctor`，照它给的修法做 |
 | 蓝牙、串口等本机硬件 | 云端容器碰不到用户的设备 | 这部分只能在用户本地运行；云端负责代码、模拟设备上的测试和文档 |
 
 ## 规则

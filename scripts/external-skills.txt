@@ -1,0 +1,56 @@
+# RnDStack 点名的 gstack、pstack 技能。技能正文里新点名一个外部技能，就在这里加一行。
+# scripts/external-skills.py 用它查三件事：正文里点到的名字都登记了；登记的名字在 AGENTS.md 的对照表里有手工做法；
+# 给了上游检出目录时，名字在上游还存在、所属的包没有变。
+#
+# 字段用 " | " 分开：
+#   gstack | 技能名（斜杠后面那一段） | 所属的包（core 是默认安装，其余要 ./setup --pack 才有）
+#   pstack | 技能名
+#   stale  | 旧写法 | 现在的写法（旧写法再出现就报错）
+
+gstack | office-hours | core
+gstack | autoplan | core
+gstack | plan-ceo-review | core
+gstack | plan-eng-review | core
+gstack | review | core
+gstack | qa | core
+gstack | gstack-ship | core
+gstack | freeze | core
+gstack | unfreeze | core
+gstack | eval-plan | ops
+gstack | context-save | ops
+gstack | context-restore | ops
+gstack | retro | ops
+gstack | learn | ops
+gstack | codex | dev-tools
+gstack | spec | dev-tools
+gstack | qa-only | dev-tools
+gstack | digital-twin | dev-tools
+gstack | make-pdf | dev-tools
+gstack | write-skill | dev-tools
+gstack | build-check | release
+gstack | document-release | release
+gstack | land-and-deploy | release
+gstack | canary | release
+gstack | gstack-upgrade | release
+
+pstack | setup-pstack
+pstack | poteto-mode
+pstack | tdd
+pstack | architect
+pstack | arena
+pstack | interrogate
+pstack | figure-it-out
+pstack | principle-explain-the-number
+pstack | how
+pstack | why
+pstack | blast-radius
+pstack | swarm
+pstack | show-me-your-work
+pstack | recall
+pstack | ketchup
+pstack | reflect
+pstack | correct
+pstack | technical-writing
+pstack | unslop
+
+stale | /ship | /gstack-ship

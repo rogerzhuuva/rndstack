@@ -242,7 +242,7 @@ section.wrap { padding: 104px 24px 0; }
         <li class="rs"><span class="n">04</span><h3>定稿</h3><div class="tool"><i class="dot"></i>consolidate-spec</div><p class="out">单一正文，评审过程移到存档</p></li>
         <li class="ps"><span class="n">05</span><h3>实现</h3><div class="tool"><i class="dot"></i>poteto-mode · tdd</div><p class="out">代码和测试，行为有证据</p></li>
         <li class="gs"><span class="n">06</span><h3>检查</h3><div class="tool"><i class="dot"></i>/review · /qa</div><p class="out">审查发现及修复</p></li>
-        <li class="gs"><span class="n">07</span><h3>交付</h3><div class="tool"><i class="dot"></i>/ship</div><p class="out">合并请求，由用户合并</p></li>
+        <li class="gs"><span class="n">07</span><h3>交付</h3><div class="tool"><i class="dot"></i>/gstack-ship</div><p class="out">合并请求，由用户合并</p></li>
       </ol>
       <div class="flow-foot">
         <div class="rs"><i class="dot"></i>全程 <code>session-log</code> 把过程记进仓库</div>
@@ -291,19 +291,19 @@ section.wrap { padding: 104px 24px 0; }
         </div>
       </div>
       <div class="group">
-        <h3>1 定题<small>gstack /office-hours</small></h3>
+        <h3>1 定题<small>gstack /office-hours、/spec</small></h3>
         <div class="skills">
-          <p class="none">这一阶段直接用 gstack /office-hours，RnDStack 不另加技能。</p>
+          <p class="none">这一阶段直接用 gstack /office-hours、/spec，RnDStack 不另加技能。</p>
         </div>
       </div>
       <div class="group">
-        <h3>2 事实核对</h3>
+        <h3>2 事实核对<small>pstack how、why</small></h3>
         <div class="skills">
           <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/evidence-first/SKILL.md">evidence-first</a><p>设计依赖外部接口时，先读真实代码并标注依据。</p></div>
         </div>
       </div>
       <div class="group">
-        <h3>3 评审<small>gstack /autoplan</small></h3>
+        <h3>3 评审<small>gstack /autoplan、/codex</small></h3>
         <div class="skills">
           <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/decision-gate/SKILL.md">decision-gate</a><p>哪些事助手自己定，哪些必须用户拍板，怎么一次问清。</p></div>
         </div>
@@ -315,31 +315,31 @@ section.wrap { padding: 104px 24px 0; }
         </div>
       </div>
       <div class="group">
-        <h3>5 实现<small>pstack poteto-mode、tdd、architect</small></h3>
+        <h3>5 实现<small>pstack poteto-mode、tdd、architect、swarm</small></h3>
         <div class="skills">
           <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/delegate-verify/SKILL.md">delegate-verify</a><p>把实现交给子代理时怎样切分、写任务说明和验收。</p></div>
         </div>
       </div>
       <div class="group">
-        <h3>6 检查<small>gstack /review、/qa</small></h3>
+        <h3>6 检查<small>gstack /review、/qa；pstack interrogate、blast-radius</small></h3>
         <div class="skills">
-          <p class="none">这一阶段直接用 gstack /review、/qa，RnDStack 不另加技能。</p>
+          <p class="none">这一阶段直接用 gstack /review、/qa；pstack interrogate、blast-radius，RnDStack 不另加技能。</p>
         </div>
       </div>
       <div class="group">
-        <h3>7 交付<small>gstack /ship</small></h3>
+        <h3>7 交付<small>gstack /gstack-ship、/document-release</small></h3>
         <div class="skills">
-          <p class="none">这一阶段直接用 gstack /ship，RnDStack 不另加技能。</p>
+          <p class="none">这一阶段直接用 gstack /gstack-ship、/document-release，RnDStack 不另加技能。</p>
         </div>
       </div>
       <div class="group">
-        <h3>8 沉淀</h3>
+        <h3>8 沉淀<small>pstack reflect；gstack /retro</small></h3>
         <div class="skills">
           <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/distill/SKILL.md">distill</a><p>把新的方法经验沉淀进这个仓库。</p></div>
         </div>
       </div>
       <div class="group">
-        <h3>全程<small>哪个阶段都可能用到</small></h3>
+        <h3>全程<small>哪个阶段都可能用到；pstack show-me-your-work、recall、ketchup</small></h3>
         <div class="skills">
           <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/session-log/SKILL.md">session-log</a><p>把讨论和评审过程结构化地记进仓库。</p></div>
           <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/handoff/SKILL.md">handoff</a><p>用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单。</p></div>

@@ -15,11 +15,35 @@
 | 技能里写的 | 没有时怎么做 |
 |---|---|
 | gstack `/office-hours` | 先问清要解决的问题、给谁用、不做什么，写成一页设计文档请用户批准 |
-| gstack `/autoplan`、`/plan-eng-review` | 从范围、界面、工程三个角度各审一遍设计，每条意见写成可照做的规定，改变用户已定方向的留给用户决定 |
+| gstack `/spec` | 把含糊的要求写成规格：范围、不做什么、验收条件、怎么验证，请用户批准 |
+| gstack `/autoplan` | 从范围、界面、工程三个角度各审一遍设计，每条意见写成可照做的规定，改变用户已定方向的留给用户决定 |
+| gstack `/plan-ceo-review`、`/plan-eng-review` | 只审一个角度：前者审前提、范围、替代方案，后者审架构、数据流、边界情况、测试 |
+| gstack `/codex` | 换一个不同的模型独立审一遍，不给它看第一个模型的结论；做不到就写明"只有一个来源" |
+| gstack `/digital-twin` | 照官方接口文档写一个本地的假服务端，对着它验证调用的形状；真实调用留作待办 |
 | gstack `/eval-plan` | 实验前写下指标、门槛、参与比较的方案、对照、停止规则 |
 | gstack `/review`、`/qa` | 逐行读改动找错；把程序跑起来按用户的用法走一遍 |
-| gstack `/ship` | 跑通测试，提交，推送，开合并请求 |
-| pstack `poteto-mode`、`tdd` | 先写会失败的测试，再写实现，结论附运行输出 |
+| gstack `/qa-only` | 同 `/qa`，但只写问题清单，不改代码 |
+| gstack `/build-check` | 把项目的测试、类型检查、格式检查、构建逐个跑一遍，修到全部通过 |
+| gstack `/gstack-ship` | 跑通测试，提交，推送，开合并请求 |
+| gstack `/document-release` | 对着这次改动逐个读 README 和文档，过期的地方改掉 |
+| gstack `/land-and-deploy`、`/canary` | 只在用户明确要求时：合并，按项目的办法部署，部署后看一阵日志和关键页面 |
+| gstack `/freeze`、`/unfreeze` | 在任务说明里写明只许动哪个目录，交回前用 `git status` 核对没有动别处 |
+| gstack `/context-save`、`/context-restore` | 把做到哪、下一步、未决的事写进会话记录并推送；回来时先读它 |
+| gstack `/retro` | 读这段时间的 `git log`，列出做了什么、哪些文件反复改 |
+| gstack `/learn` | 项目自己的经验记在项目仓库的说明文件里 |
+| gstack `/make-pdf` | 用本机已有的转换工具把 Markdown 转成 PDF；没有工具就交 Markdown 并说明 |
+| gstack `/gstack-upgrade` | 在 gstack 的检出目录里 `git pull`，再运行 `./setup` |
+| gstack `/write-skill` | 手工删技能正文里重复和用不上的话，每删一条规则先看它的出处 |
+| pstack `setup-pstack` | 没有可配的，跳过并说明用的是哪个模型 |
+| pstack `poteto-mode`、`tdd`、`architect` | 先写出类型和接口，再写会失败的测试，再写实现，结论附运行输出 |
+| pstack `figure-it-out`、`principle-explain-the-number` | 先写下分几步、每步怎么验；每个量出来的数先说清它受什么限制、排除了哪些别的解释 |
+| pstack `how`、`why` | 读代码和提交历史回答"它怎么跑""当初为什么这样定"，每个论断附文件路径或提交号 |
+| pstack `swarm` | 逐个派出子代理，各写各的文件，全部收回后合成一份 |
+| pstack `blast-radius` | 搜出改动之外所有用到被改代码的地方，挑最可能坏的一处实际跑一遍 |
+| pstack `show-me-your-work` | 每做一个决定，在一个表格文件里记一行：时间、决定、原因、证据、结果 |
+| pstack `recall`、`ketchup` | 读会话记录、`git log` 和未合并的分支，写一段"现在到哪了"；给用户的那份把等他定的事逐条列出 |
+| pstack `reflect`、`correct` | 回看对话找被纠正的地方；同一个错出现第二次，先试用脚本或测试挡住，再考虑写成规则 |
+| pstack `technical-writing`、`unslop` | 手工改：一句只说一件事，删套话和重复，数字和限定语不动 |
 | pstack `arena` | 同一问题让几条路线各做一版，用同一批数据比 |
 | pstack `interrogate` | 另起一个只读的审查者专门找错，每条发现附可重跑的命令 |
 
@@ -28,6 +52,7 @@
 - 改变用户已定方向的建议不自动采纳，交给用户定。
 - 没有核实过的说法标"未核实"。
 - 秘密、内部地址、客户信息不进这个仓库。
+- 技能里新点名 gstack、pstack 的技能，登记进 `scripts/external-skills.txt` 并在上表补一行；提交前 `scripts/external-skills.py` 要通过。
 - 往这个仓库加新经验按 `skills/distill/SKILL.md`。技能总数上限 66 个；增删或改名技能后运行 `scripts/skill-tree.py`，提交前 `scripts/skill-tree.py --check` 要通过。
 
 ## 装进本机技能目录

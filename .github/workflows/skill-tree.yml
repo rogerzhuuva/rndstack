@@ -14,3 +14,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: 技能树是最新的，且不超过上限
         run: python3 scripts/skill-tree.py --check
+      - name: 点名的 gstack、pstack 技能都登记了，且有手工做法
+        run: python3 scripts/external-skills.py
