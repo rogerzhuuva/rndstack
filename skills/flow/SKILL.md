@@ -1,6 +1,6 @@
 ---
 name: flow
-description: RnDStack 总流程。说明一个想法从提出到交付要经过哪些阶段、每个阶段用 gstack 还是 pstack 的哪个技能、阶段之间交接什么。用户问"下一步该做什么""该用哪个技能""怎么开始一个新功能"，或提到 rndstack、/rndstack:flow 时使用。
+description: RnDStack 总流程。说明一个想法从提出到交付要经过哪些阶段、每个阶段用 gstack 还是 pstack 的哪个技能、阶段之间交接什么。用户问流程本身时使用：有哪些阶段、某个阶段该用哪个技能、阶段之间交接什么、什么条件才能进下一阶段，或输入 /rndstack:flow。要直接开工、接着上次做、或想知道这个项目现在在哪一步，用 rndstack:start。
 ---
 
 # RnDStack 流程
@@ -20,7 +20,9 @@ RnDStack 不重复 gstack 和 pstack 已有的能力，只规定三件事：按�
 | 7. 交付 | gstack `/gstack-ship` | PR | 用户合并 |
 | 8. 沉淀 | `rndstack:distill`，素材来自 pstack `reflect`、gstack `/retro` | 新的或更新的 RnDStack 技能 | 经验已写成可复用的规则 |
 
-全程用 `rndstack:session-log` 把过程记进仓库。不想自己对表，用 `rndstack:start`，它判断当前在哪个阶段并直接进入。
+全程用 `rndstack:session-log` 把过程记进仓库。
+
+这个技能只规定流程，不检查环境，不看项目现状，也不替你进入哪个阶段。这三件事由 `rndstack:start` 做：它查工具是否就绪，从仓库里的证据判断当前在哪个阶段，然后直接进入。阶段怎么定义以这里为准，`rndstack:start` 不另写一套。
 
 ## 按情况加用的 gstack、pstack 技能
 
@@ -70,7 +72,5 @@ RnDStack 不重复 gstack 和 pstack 已有的能力，只规定三件事：按�
 
 ## 开始之前
 
-- 要直接开工，用 `rndstack:start`：它替你做下面两项检查，判断项目在哪个阶段，然后进入该阶段的技能。
-- 确认 gstack 和 pstack 已安装（云端见 `rndstack:cloud-setup`）。gstack 默认只装 `core` 包的十个技能，上面"按情况加用"表里标了包名的要另装。
-- 第一次使用 pstack 先运行 `/pstack:setup-pstack` 选择模型。
+- 开工用 `rndstack:start`。工具是否装好、gstack 的可选包、pstack 的模型配置，检查清单只在那里，这里不重复。
 - 先估算代价再开始重流程：`/autoplan` 完整跑一遍要读几千行评审方法并派出多个独立审阅，耗时和用量都明显高于它自己给出的估计。小改动直接用 `/review` 即可。
