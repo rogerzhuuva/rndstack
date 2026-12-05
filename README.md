@@ -31,23 +31,64 @@ RnDStack 不重复 [gstack](https://github.com/garrytan/gstack) 和 [pstack](htt
 
 ## 技能
 
-| 技能 | 作用 |
-|---|---|
-| `/rndstack:flow` | 总流程：从想法到交付的阶段、每个阶段用哪个工具 |
-| `/rndstack:evidence-first` | 设计依赖外部接口时，先读真实代码并标注依据 |
-| `/rndstack:session-log` | 把讨论和评审过程结构化地记进仓库 |
-| `/rndstack:decision-gate` | 哪些事助手自己定，哪些必须用户拍板，怎么一次问清 |
-| `/rndstack:consolidate-spec` | 评审后把设计文档合并成单一正文并存档评审记录 |
-| `/rndstack:cloud-setup` | 云端会话里保持工具可用，以及常见问题的处理 |
-| `/rndstack:delegate-verify` | 把实现交给子代理时怎样切分、写任务说明和验收 |
-| `/rndstack:handoff` | 用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单 |
-| `/rndstack:doubt-to-experiment` | 用实验回答对设计的质疑：预先登记、开发集与测试集分开、测试集只跑一次、报告加可调用代码 |
-| `/rndstack:latex-report` | 把研究报告排成 LaTeX 并渲染成 PDF：正本仍是 Markdown，转换不改数字，交付前做静态检查 |
-| `/rndstack:report-to-paper` | 把已完成的研究报告改写成论文稿：文献先查证再引用，对照原始结果文件审一致性，如实交代 AI 的参与 |
-| `/rndstack:literature-scan` | 改方向或写论文之前做一轮有据可查的文献检索：分路检索、脚本逐条核对、综述与方向分开、“没找到”和“没有”分开写 |
-| `/rndstack:verification-gate` | 给大模型参与推理的系统加硬性核验：模型只形式化和讲解，程序算结论，过确定性闸门，不过就不下结论；配重放命令和错误注入表 |
-| `/rndstack:research-doc-review` | 评审科研项目文档：论证、验证、跨文件一致性、前期继承、知识产权覆盖 |
-| `/rndstack:distill` | 把新的方法经验沉淀进这个仓库 |
+装好以后输入 `/rndstack:start`：它显示下面这棵技能树，检查 gstack 和 pstack 是否就绪，判断项目在哪个阶段，然后直接进入该阶段的技能。
+
+<!-- skill-tree:start（由 scripts/skill-tree.py 生成，不要手改；分组改 scripts/skill-tree.txt） -->
+当前 **16/66** 个技能（上限 66 个，规则见 `skills/distill/SKILL.md`）。方框是阶段或用途，圆角框是技能；方框里第二行是这一阶段用到的 gstack、pstack 技能。
+
+```mermaid
+flowchart LR
+  root(["RnDStack 技能树<br/>16/66"])
+  root --> g0["入口<br/>从这里开始"]
+  g0 --> s_start(["start"])
+  g0 --> s_flow(["flow"])
+  root --> g1["1 定题<br/>gstack /office-hours"]
+  root --> g2["2 事实核对"]
+  g2 --> s_evidence_first(["evidence-first"])
+  root --> g3["3 评审<br/>gstack /autoplan"]
+  g3 --> s_decision_gate(["decision-gate"])
+  root --> g4["4 定稿"]
+  g4 --> s_consolidate_spec(["consolidate-spec"])
+  root --> g5["5 实现<br/>pstack poteto-mode、tdd、architect"]
+  g5 --> s_delegate_verify(["delegate-verify"])
+  root --> g6["6 检查<br/>gstack /review、/qa"]
+  root --> g7["7 交付<br/>gstack /ship"]
+  root --> g8["8 沉淀"]
+  g8 --> s_distill(["distill"])
+  root --> g9["全程<br/>哪个阶段都可能用到"]
+  g9 --> s_session_log(["session-log"])
+  g9 --> s_handoff(["handoff"])
+  g9 --> s_cloud_setup(["cloud-setup"])
+  root --> g10["研究与论文<br/>质疑设计、写报告和论文时"]
+  g10 --> s_doubt_to_experiment(["doubt-to-experiment"])
+  g10 --> s_verification_gate(["verification-gate"])
+  g10 --> s_literature_scan(["literature-scan"])
+  g10 --> s_research_doc_review(["research-doc-review"])
+  g10 --> s_latex_report(["latex-report"])
+  g10 --> s_report_to_paper(["report-to-paper"])
+```
+
+| 技能 | 归属 | 作用 |
+|---|---|---|
+| `/rndstack:start` | 入口 | 一键启动：显示技能树，查前提，判断项目在哪个阶段，接上会话记录，直接进入该阶段的技能 |
+| `/rndstack:flow` | 入口 | 总流程：从想法到交付的阶段、每个阶段用哪个工具 |
+| `/rndstack:evidence-first` | 2 事实核对 | 设计依赖外部接口时，先读真实代码并标注依据 |
+| `/rndstack:decision-gate` | 3 评审 | 哪些事助手自己定，哪些必须用户拍板，怎么一次问清 |
+| `/rndstack:consolidate-spec` | 4 定稿 | 评审后把设计文档合并成单一正文并存档评审记录 |
+| `/rndstack:delegate-verify` | 5 实现 | 把实现交给子代理时怎样切分、写任务说明和验收 |
+| `/rndstack:distill` | 8 沉淀 | 把新的方法经验沉淀进这个仓库 |
+| `/rndstack:session-log` | 全程 | 把讨论和评审过程结构化地记进仓库 |
+| `/rndstack:handoff` | 全程 | 用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单 |
+| `/rndstack:cloud-setup` | 全程 | 云端会话里保持工具可用，以及常见问题的处理 |
+| `/rndstack:doubt-to-experiment` | 研究与论文 | 用实验回答对设计的质疑：预先登记、开发集与测试集分开、测试集只跑一次、报告加可调用代码 |
+| `/rndstack:verification-gate` | 研究与论文 | 给大模型参与推理的系统加硬性核验：模型只形式化和讲解，程序算结论，过确定性闸门，不过就不下结论；配重放命令和错误注入表 |
+| `/rndstack:literature-scan` | 研究与论文 | 改方向或写论文之前做一轮有据可查的文献检索：分路检索、脚本逐条核对、综述与方向分开、“没找到”和“没有”分开写 |
+| `/rndstack:research-doc-review` | 研究与论文 | 评审科研项目文档：论证、验证、跨文件一致性、前期继承、知识产权覆盖 |
+| `/rndstack:latex-report` | 研究与论文 | 把研究报告排成 LaTeX 并渲染成 PDF：正本仍是 Markdown，转换不改数字，交付前做静态检查 |
+| `/rndstack:report-to-paper` | 研究与论文 | 把已完成的研究报告改写成论文稿：文献先查证再引用，对照原始结果文件审一致性，如实交代 AI 的参与 |
+<!-- skill-tree:end -->
+
+技能树由 `scripts/skill-tree.py` 生成，同一棵树也出现在介绍页和 `start` 技能里。增删或改名技能、调整分组之后运行它；`scripts/skill-tree.py --check` 在三处有任何一处过期、或技能数超过 66 时失败，CI 会跑这一条。分组只在 `scripts/skill-tree.txt` 里改。
 
 ## 与 gstack、pstack 的关系
 

@@ -1,0 +1,104 @@
+---
+name: start
+description: 一键启动 RnDStack。显示技能树和当前技能数，检查 gstack、pstack 和模型配置是否就绪，从仓库里的证据判断项目处在总流程的哪个阶段，接上会话记录，然后直接进入该阶段的技能。用户说"一键启动""开始工作""用 rndstack 开始""接着上次做"，或输入 /rndstack:start 时使用。只想了解流程本身时用 rndstack:flow。
+---
+
+# 一键启动
+
+## 为什么
+
+`rndstack:flow` 讲清了有哪些阶段，但每次开工仍要自己做四件事：确认工具在、想起上次停在哪、找到会话记录、挑对技能。这四件事每次都一样，漏掉任何一件，后面都要返工：工具不在会做到一半才发现，阶段判断错会跳过事实核对，记录没接上会丢掉之前的决定。这个技能把它们按固定顺序做完，然后直接开始干活。
+
+阶段的定义、每个阶段用哪个技能、进入下一阶段的条件，都以 `rndstack:flow` 为准，这里不重复。
+
+## 做法
+
+按顺序做，前一步没做完不做后一步。
+
+### 1. 显示技能树
+
+把下面这棵树原样输出给用户，包括第一行的技能数。
+
+<!-- skill-tree:start（由 scripts/skill-tree.py 生成，不要手改；分组改 scripts/skill-tree.txt） -->
+```text
+RnDStack 技能树  16/66
+├─ 入口（从这里开始）
+│  ├─ start
+│  └─ flow
+├─ 1 定题（gstack /office-hours）
+├─ 2 事实核对
+│  └─ evidence-first
+├─ 3 评审（gstack /autoplan）
+│  └─ decision-gate
+├─ 4 定稿
+│  └─ consolidate-spec
+├─ 5 实现（pstack poteto-mode、tdd、architect）
+│  └─ delegate-verify
+├─ 6 检查（gstack /review、/qa）
+├─ 7 交付（gstack /ship）
+├─ 8 沉淀
+│  └─ distill
+├─ 全程（哪个阶段都可能用到）
+│  ├─ session-log
+│  ├─ handoff
+│  └─ cloud-setup
+└─ 研究与论文（质疑设计、写报告和论文时）
+   ├─ doubt-to-experiment
+   ├─ verification-gate
+   ├─ literature-scan
+   ├─ research-doc-review
+   ├─ latex-report
+   └─ report-to-paper
+```
+<!-- skill-tree:end -->
+
+括号里是这一阶段用到的 gstack、pstack 技能。这棵树由 `scripts/skill-tree.py` 生成，不手改。
+
+### 2. 检查前提
+
+要查的三项就是 `rndstack:flow`"开始之前"列的前两条，逐项查，逐项报结果：
+
+| 查什么 | 怎么查 | 缺了怎么办 |
+|---|---|---|
+| gstack 已安装 | 可用技能里有 `/office-hours`、`/autoplan`、`/review`、`/ship`；或 `~/.claude/skills/gstack` 存在 | 给出 `rndstack:cloud-setup` 安装脚本里装 gstack 的那几行 |
+| pstack 已安装 | 可用技能里有 `pstack:poteto-mode`、`pstack:tdd` | 给出 `claude plugin marketplace add cursor/plugins` 和 `claude plugin install pstack@cursor-plugins` |
+| pstack 模型已配置 | 存在 `~/.claude/rules/pstack-models.md`（Cursor 是 `~/.cursor/rules/pstack-models.mdc`） | 请用户运行 `/pstack:setup-pstack` |
+
+- 报告写成"已就绪某某；缺某某，修法是某某"。全部就绪也写一行，不省略。
+- 有缺项时停下来问用户：现在装，还是这一步按 `AGENTS.md` 的对照表手工做。不替用户往本机装东西。
+- 云端会话里缺工具，按 `rndstack:cloud-setup` 处理。
+
+### 3. 判断项目在哪个阶段
+
+先读最近一份会话记录开头的阶段和状态（位置见 `rndstack:session-log`），再用下表的证据核对。从第 1 阶段往下查，停在第一个"还没走完"的阶段。
+
+| 阶段 | 还在这一阶段的证据 | 怎么查 |
+|---|---|---|
+| 1 定题 | 没有设计文档，或有但没有用户批准的记录 | `docs/designs/` 下除 `archive/`、`reviews/` 外没有 `.md`；会话记录的状态行里没有"已批准" |
+| 2 事实核对 | 有已批准的设计文档，没有依赖事实记录 | `grep -rlE '依据类型\|读过源码\|读过示例\|实测过' docs/` 没有结果；或记录里设计依赖的接口有的没有对应条目 |
+| 3 评审 | 有事实记录，没有评审记录，或待决事项用户还没答复 | `docs/designs/reviews/` 为空且设计文档里没有评审记录；会话记录"未决问题"里还有 `- [ ]` |
+| 4 定稿 | 评审已答复，正文没有合并 | `docs/designs/archive/` 下没有 `*-review-record.md`；或 `grep -nE '取代\|以本条为准\|此前的说法'` 在设计正文里有结果 |
+| 5 实现 | 已定稿，代码没写完 | 定稿提交之后 `git log` 里没有改动代码的提交；或项目的测试跑不过；或定稿里的要求有的找不到对应测试 |
+| 6 检查 | 测试通过，改动还没审过 | `git diff <默认分支>...HEAD --stat` 有内容，会话记录里没有这批改动的审查结果，或还有未处理的阻塞问题 |
+| 7 交付 | 审查通过，还没有合并 | `git status -sb` 显示有未推送的提交；`gh pr list --head <分支>` 为空，或 PR 的状态不是已合并 |
+| 8 沉淀 | PR 已合并，这一轮没有沉淀的结论 | 会话记录里既没有写进 RnDStack 的提交号，也没有"本轮无新增" |
+
+- 八个阶段都走完了，就是新一轮，从第 1 阶段开始；项目已有定稿而用户带来的是一批新要求时，走 `rndstack:flow` 的增量改版路线。
+- 用户带来的是对某个算法或数字的质疑，不是功能，走 `rndstack:flow` 指向的 `rndstack:doubt-to-experiment`，不套这张表。
+- 判断完说出依据："在第几阶段，因为查到了什么、没查到什么"。
+
+### 4. 接上会话记录
+
+按 `rndstack:session-log`：这件事已有记录就在原文件上接着写，更新状态行；没有就新建一份。把第 2、3 步的结果记进去。
+
+### 5. 宣布阶段，直接进入
+
+用一句话告诉用户"现在是第几阶段，接下来用哪个技能"，然后马上调用 `rndstack:flow` 阶段表里那个阶段对应的技能，不停下来等确认。那个技能不在时，按 `AGENTS.md` 的对照表手工做，并说明是手工做的。
+
+## 规则
+
+- **证据含糊就问，不猜。** 会话记录和仓库证据对不上、设计文档不在约定的位置、有几份设计文档不知道指哪一份、仓库不是 git 仓库或是空的，都属于含糊。把查到的摆出来，问用户一次："看起来在第几阶段或第几阶段，是哪一个？"
+- **宁可往前判，不往后判。** 拿不准某个阶段是否走完，按没走完处理。尤其是第 2 阶段：没有事实记录就不进评审，除非设计确实不依赖任何外部接口，这时明说"第 2 阶段无事可核"并记进会话记录。
+- **只读着判断。** 第 3 步只读文件和 git 历史，不改任何东西；跑测试之外不执行项目代码。
+- **不重复 flow。** 阶段怎么做、交接什么，去读 `rndstack:flow` 和对应的技能，不在这里另写一套。两处说法不一致时以 `rndstack:flow` 为准，并提出来修正这个文件。
+- **代价大的阶段先提醒。** 要进入的是第 3 阶段时，先按 `rndstack:flow`"开始之前"的第三条说明代价，小改动改用 `/review`。这是进入前唯一要等用户回话的情形。

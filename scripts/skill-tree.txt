@@ -1,0 +1,35 @@
+# RnDStack 技能树的分组。技能归哪一组、每组叫什么、每个技能的一句话说明，只在这一个文件里改。
+# 改完运行 scripts/skill-tree.py，它会重写 README.md、docs/index.html、skills/start/SKILL.md 里的技能树。
+#
+# 两种行，字段用 " | " 分开，顺序就是显示顺序：
+#   group | 组标识 | 组名 | 附注（这一阶段用到的外部工具，或一句说明；没有技能的组必须写）
+#   skill | 组标识 | 技能名（等于 skills/ 下的目录名） | 一句话说明
+
+group | entry | 入口 | 从这里开始
+group | s1 | 1 定题 | gstack /office-hours
+group | s2 | 2 事实核对 |
+group | s3 | 3 评审 | gstack /autoplan
+group | s4 | 4 定稿 |
+group | s5 | 5 实现 | pstack poteto-mode、tdd、architect
+group | s6 | 6 检查 | gstack /review、/qa
+group | s7 | 7 交付 | gstack /ship
+group | s8 | 8 沉淀 |
+group | cross | 全程 | 哪个阶段都可能用到
+group | research | 研究与论文 | 质疑设计、写报告和论文时
+
+skill | entry | start | 一键启动：显示技能树，查前提，判断项目在哪个阶段，接上会话记录，直接进入该阶段的技能
+skill | entry | flow | 总流程：从想法到交付的阶段、每个阶段用哪个工具
+skill | s2 | evidence-first | 设计依赖外部接口时，先读真实代码并标注依据
+skill | s3 | decision-gate | 哪些事助手自己定，哪些必须用户拍板，怎么一次问清
+skill | s4 | consolidate-spec | 评审后把设计文档合并成单一正文并存档评审记录
+skill | s5 | delegate-verify | 把实现交给子代理时怎样切分、写任务说明和验收
+skill | s8 | distill | 把新的方法经验沉淀进这个仓库
+skill | cross | session-log | 把讨论和评审过程结构化地记进仓库
+skill | cross | handoff | 用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单
+skill | cross | cloud-setup | 云端会话里保持工具可用，以及常见问题的处理
+skill | research | doubt-to-experiment | 用实验回答对设计的质疑：预先登记、开发集与测试集分开、测试集只跑一次、报告加可调用代码
+skill | research | verification-gate | 给大模型参与推理的系统加硬性核验：模型只形式化和讲解，程序算结论，过确定性闸门，不过就不下结论；配重放命令和错误注入表
+skill | research | literature-scan | 改方向或写论文之前做一轮有据可查的文献检索：分路检索、脚本逐条核对、综述与方向分开、“没找到”和“没有”分开写
+skill | research | research-doc-review | 评审科研项目文档：论证、验证、跨文件一致性、前期继承、知识产权覆盖
+skill | research | latex-report | 把研究报告排成 LaTeX 并渲染成 PDF：正本仍是 Markdown，转换不改数字，交付前做静态检查
+skill | research | report-to-paper | 把已完成的研究报告改写成论文稿：文献先查证再引用，对照原始结果文件审一致性，如实交代 AI 的参与

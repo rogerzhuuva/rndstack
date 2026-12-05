@@ -157,6 +157,10 @@ section.wrap { padding: 104px 24px 0; }
 .skill a { font-family: var(--mono); font-size: 13.5px; color: var(--r); }
 .skill a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .skill p { font-size: 14.5px; color: var(--muted); margin-top: 2px; line-height: 1.6; }
+.skills .none { grid-column: 1 / -1; font-size: 14.5px; color: var(--faint); }
+.tree-count { margin: -8px 0 22px; font-family: var(--mono); font-size: 14px; color: var(--muted); }
+.tree-count b { font-family: var(--serif); font-weight: 400; font-size: 30px; color: var(--r); }
+.tree-count span { margin-left: 10px; font-family: var(--sans); color: var(--faint); }
 @media (max-width: 760px) { .group { grid-template-columns: 1fr; gap: 14px; } .skills { grid-template-columns: 1fr; } }
 
 /* 规则的出处 */
@@ -198,7 +202,7 @@ section.wrap { padding: 104px 24px 0; }
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="#top">RnDStack <small>0.10.14</small></a>
+    <a class="brand" href="#top">RnDStack <small>0.11.0</small></a>
     <nav class="links" aria-label="页内导航">
       <a href="#flow">流程</a>
       <a href="#install">安装</a>
@@ -273,51 +277,88 @@ section.wrap { padding: 104px 24px 0; }
 
   <section class="wrap" id="skills">
     <div class="sec-head">
-      <h2>十五个技能</h2>
-      <p>每个技能是一个文件，按“为什么、做法、规则”写成，开头说明它做什么、什么时候该用。在 Claude Code 里写作 <code>/rndstack:&lt;名称&gt;</code>。</p>
+      <h2>技能树</h2>
+      <p>每个技能是一个文件，按“为什么、做法、规则”写成，开头说明它做什么、什么时候该用。在 Claude Code 里写作 <code>/rndstack:&lt;名称&gt;</code>。下面按总流程的八个阶段分组，小字是这一阶段用到的 gstack、pstack 技能。</p>
     </div>
+    <!-- skill-tree:start（由 scripts/skill-tree.py 生成，不要手改；分组改 scripts/skill-tree.txt） -->
+    <p class="tree-count"><b>16</b>/66<span>个技能，上限 66 个</span></p>
     <div class="groups">
       <div class="group">
-        <h3>流程<small>顺序与决定权</small></h3>
+        <h3>入口<small>从这里开始</small></h3>
         <div class="skills">
-          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/flow/SKILL.md">flow</a><p>总流程：从想法到交付分哪些阶段，每个阶段用哪个工具。</p></div>
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/start/SKILL.md">start</a><p>一键启动：显示技能树，查前提，判断项目在哪个阶段，接上会话记录，直接进入该阶段的技能。</p></div>
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/flow/SKILL.md">flow</a><p>总流程：从想法到交付的阶段、每个阶段用哪个工具。</p></div>
+        </div>
+      </div>
+      <div class="group">
+        <h3>1 定题<small>gstack /office-hours</small></h3>
+        <div class="skills">
+          <p class="none">这一阶段直接用 gstack /office-hours，RnDStack 不另加技能。</p>
+        </div>
+      </div>
+      <div class="group">
+        <h3>2 事实核对</h3>
+        <div class="skills">
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/evidence-first/SKILL.md">evidence-first</a><p>设计依赖外部接口时，先读真实代码并标注依据。</p></div>
+        </div>
+      </div>
+      <div class="group">
+        <h3>3 评审<small>gstack /autoplan</small></h3>
+        <div class="skills">
           <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/decision-gate/SKILL.md">decision-gate</a><p>哪些事助手自己定，哪些必须用户拍板，怎么一次问清。</p></div>
-          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/session-log/SKILL.md">session-log</a><p>把讨论和评审过程结构化地记进仓库。</p></div>
-          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/handoff/SKILL.md">handoff</a><p>用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单。</p></div>
         </div>
       </div>
       <div class="group">
-        <h3>设计与评审<small>动手之前</small></h3>
+        <h3>4 定稿</h3>
         <div class="skills">
-          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/evidence-first/SKILL.md">evidence-first</a><p>设计依赖外部接口时，先读真实代码并标注依据类型。</p></div>
-          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/consolidate-spec/SKILL.md">consolidate-spec</a><p>评审后把设计文档合并成单一正文，评审记录另行存档。</p></div>
-          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/research-doc-review/SKILL.md">research-doc-review</a><p>评审科研项目文档：论证、验证、跨文件一致性、前期继承、知识产权覆盖。</p></div>
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/consolidate-spec/SKILL.md">consolidate-spec</a><p>评审后把设计文档合并成单一正文并存档评审记录。</p></div>
         </div>
       </div>
       <div class="group">
-        <h3>实现<small>交给别人做的时候</small></h3>
+        <h3>5 实现<small>pstack poteto-mode、tdd、architect</small></h3>
         <div class="skills">
           <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/delegate-verify/SKILL.md">delegate-verify</a><p>把实现交给子代理时怎样切分、写任务说明和验收。</p></div>
+        </div>
+      </div>
+      <div class="group">
+        <h3>6 检查<small>gstack /review、/qa</small></h3>
+        <div class="skills">
+          <p class="none">这一阶段直接用 gstack /review、/qa，RnDStack 不另加技能。</p>
+        </div>
+      </div>
+      <div class="group">
+        <h3>7 交付<small>gstack /ship</small></h3>
+        <div class="skills">
+          <p class="none">这一阶段直接用 gstack /ship，RnDStack 不另加技能。</p>
+        </div>
+      </div>
+      <div class="group">
+        <h3>8 沉淀</h3>
+        <div class="skills">
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/distill/SKILL.md">distill</a><p>把新的方法经验沉淀进这个仓库。</p></div>
+        </div>
+      </div>
+      <div class="group">
+        <h3>全程<small>哪个阶段都可能用到</small></h3>
+        <div class="skills">
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/session-log/SKILL.md">session-log</a><p>把讨论和评审过程结构化地记进仓库。</p></div>
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/handoff/SKILL.md">handoff</a><p>用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单。</p></div>
           <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/cloud-setup/SKILL.md">cloud-setup</a><p>云端会话里保持工具可用，以及常见问题的处理。</p></div>
         </div>
       </div>
       <div class="group">
-        <h3>研究<small>有人质疑设计时</small></h3>
+        <h3>研究与论文<small>质疑设计、写报告和论文时</small></h3>
         <div class="skills">
-          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/doubt-to-experiment/SKILL.md">doubt-to-experiment</a><p>用实验回答质疑：预先登记，开发集与测试集分开，测试集只跑一次，交付报告和可调用的代码。</p></div>
-          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/latex-report/SKILL.md">latex-report</a><p>把研究报告排成 LaTeX 并渲染成 PDF。正本仍是 Markdown，转换不改数字。</p></div>
-          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/literature-scan/SKILL.md">literature-scan</a><p>改方向之前做一轮有据可查的文献检索。每条文献用脚本核对，“没找到”和“没有”分开写。</p></div>
-          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/verification-gate/SKILL.md">verification-gate</a><p>给大模型参与推理的系统加硬性核验。模型只形式化和讲解，程序算结论，过不了确定性闸门就不下结论。</p></div>
-          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/report-to-paper/SKILL.md">report-to-paper</a><p>把已完成的研究报告改写成论文稿。文献先查证再引用，对照原始结果文件审一致性。</p></div>
-        </div>
-      </div>
-      <div class="group">
-        <h3>沉淀<small>做完之后</small></h3>
-        <div class="skills">
-          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/distill/SKILL.md">distill</a><p>把新的方法经验写成规则收进这个仓库。只收方法，不收项目内容。</p></div>
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/doubt-to-experiment/SKILL.md">doubt-to-experiment</a><p>用实验回答对设计的质疑：预先登记、开发集与测试集分开、测试集只跑一次、报告加可调用代码。</p></div>
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/verification-gate/SKILL.md">verification-gate</a><p>给大模型参与推理的系统加硬性核验：模型只形式化和讲解，程序算结论，过确定性闸门，不过就不下结论；配重放命令和错误注入表。</p></div>
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/literature-scan/SKILL.md">literature-scan</a><p>改方向或写论文之前做一轮有据可查的文献检索：分路检索、脚本逐条核对、综述与方向分开、“没找到”和“没有”分开写。</p></div>
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/research-doc-review/SKILL.md">research-doc-review</a><p>评审科研项目文档：论证、验证、跨文件一致性、前期继承、知识产权覆盖。</p></div>
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/latex-report/SKILL.md">latex-report</a><p>把研究报告排成 LaTeX 并渲染成 PDF：正本仍是 Markdown，转换不改数字，交付前做静态检查。</p></div>
+          <div class="skill"><a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/report-to-paper/SKILL.md">report-to-paper</a><p>把已完成的研究报告改写成论文稿：文献先查证再引用，对照原始结果文件审一致性，如实交代 AI 的参与。</p></div>
         </div>
       </div>
     </div>
+    <!-- skill-tree:end -->
   </section>
 
   <section class="wrap" id="origins">
@@ -386,6 +427,7 @@ section.wrap { padding: 104px 24px 0; }
       <p>新增技能改次版本号，修改现有技能改修订号。每条都写明来源是返工、意外还是被纠正。</p>
     </div>
     <div class="log">
+      <div class="row"><span class="v">0.11.0</span><p>新技能 start：一键启动。技能树由脚本生成，三处同步，总数上限 66 个。</p></div>
       <div class="row"><span class="v">0.10.1</span><p>verification-gate 补两条：第六道不通过是退回模板；正确的形式化也会被拒，要量出来。</p></div>
       <div class="row"><span class="v">0.10.0</span><p>新技能 verification-gate：硬性核验闸门、核验记录与重放、错误注入表，以及离线验证得来的九条规则。</p></div>
       <div class="row"><span class="v">0.9.1</span><p>doubt-to-experiment 增加拒识与留出集度量的四条规则：换网格不等于独立、分类表附交叉表、看不见的故障单列。</p></div>
@@ -404,8 +446,8 @@ section.wrap { padding: 104px 24px 0; }
 
   <div class="wrap">
     <div class="end">
-      <h2>先读 flow，再动手</h2>
-      <p>开源，MIT 许可。装好以后输入 <code>/rndstack:flow</code>，它会告诉你下一步该用哪个技能。</p>
+      <h2>输入 start，直接开始</h2>
+      <p>开源，MIT 许可。装好以后输入 <code>/rndstack:start</code>，它检查工具是否就绪，判断项目在哪个阶段，然后进入该阶段的技能。想先了解流程，读 <code>/rndstack:flow</code>。</p>
       <div class="cta">
         <a class="btn primary" href="#install">安装</a>
         <a class="btn" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/flow/SKILL.md">读 flow <span aria-hidden="true">→</span></a>

@@ -20,7 +20,7 @@ RnDStack 不重复 gstack 和 pstack 已有的能力，只规定三件事：按�
 | 7. 交付 | gstack `/ship` | PR | 用户合并 |
 | 8. 沉淀 | `rndstack:distill` | 新的或更新的 RnDStack 技能 | 经验已写成可复用的规则 |
 
-全程用 `rndstack:session-log` 把过程记进仓库。
+全程用 `rndstack:session-log` 把过程记进仓库。不想自己对表，用 `rndstack:start`，它判断当前在哪个阶段并直接进入。
 
 ## 规则
 
@@ -47,6 +47,7 @@ RnDStack 不重复 gstack 和 pstack 已有的能力，只规定三件事：按�
 
 ## 开始之前
 
+- 要直接开工，用 `rndstack:start`：它替你做下面两项检查，判断项目在哪个阶段，然后进入该阶段的技能。
 - 确认 gstack 和 pstack 已安装（云端见 `rndstack:cloud-setup`）。
 - 第一次使用 pstack 先运行 `/pstack:setup-pstack` 选择模型。
 - 先估算代价再开始重流程：`/autoplan` 完整跑一遍要读几千行评审方法并派出多个独立审阅，耗时和用量都明显高于它自己给出的估计。小改动直接用 `/review` 即可。

@@ -4,7 +4,7 @@
 
 ## 怎么用
 
-1. 先读 `skills/flow/SKILL.md`。它说明一件事从提出到交付分哪些阶段、每个阶段用哪个技能。
+1. 先读 `skills/flow/SKILL.md`。它说明一件事从提出到交付分哪些阶段、每个阶段用哪个技能。要直接开工，照 `skills/start/SKILL.md` 做：它查前提、判断项目在哪个阶段、进入该阶段的技能。
 2. 用户的请求对上某个技能的 `description` 时，把那个 `SKILL.md` 整篇读完再动手，照"做法"和"规则"执行。
 3. 技能里写 `rndstack:<名称>` 的地方，指的就是 `skills/<名称>/SKILL.md`。
 
@@ -28,7 +28,7 @@
 - 改变用户已定方向的建议不自动采纳，交给用户定。
 - 没有核实过的说法标"未核实"。
 - 秘密、内部地址、客户信息不进这个仓库。
-- 往这个仓库加新经验按 `skills/distill/SKILL.md`。
+- 往这个仓库加新经验按 `skills/distill/SKILL.md`。技能总数上限 66 个；增删或改名技能后运行 `scripts/skill-tree.py`，提交前 `scripts/skill-tree.py --check` 要通过。
 
 ## 装进本机技能目录
 
