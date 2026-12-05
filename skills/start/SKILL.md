@@ -69,6 +69,7 @@ RnDStack 技能树  16/66
 - 有缺项时停下来问用户：现在装，还是这一步按 `AGENTS.md` 的对照表手工做。不替用户往本机装东西。只缺"gstack 的可选包"这一项时不停，报告里写明后继续。
 - 第一次使用 pstack 要先配置模型，所以"pstack 模型已配置"缺了算缺项。
 - 云端会话里缺工具，按 `rndstack:cloud-setup` 处理。
+- 按上表的修法装不上，因为 gstack 或 pstack 的原址已经取不到时，改从备份装，做法见 `AGENTS.md` 的"上游备份"，报告里写明用的是备份和它的版本。
 - 没有 `/gstack-ship`，只有不带 `gstack-` 前缀的旧名，说明 gstack 是改名之前的旧版：请用户运行 `/gstack-upgrade`。Claude Code 里不带前缀的那个是它自带的命令，不是 gstack 的。
 - gstack 装了但技能调不起来，先跑 `~/.claude/skills/gstack/bin/gstack-doctor`，它逐项给出修法。
 

@@ -2,18 +2,30 @@ name: external-skills
 
 # 每周对着 gstack、pstack 的仓库查一遍：RnDStack 点名的技能还在不在、所属的包变没变。
 # 失败说明上游改了名字或挪了包，按 skills/distill/SKILL.md 改正文和 scripts/external-skills.txt。
+#
+# 查过之后更新上游备份（scripts/upstream-backup.sh）：上游有新提交就打包，放进本仓库的
+# 发布 upstream-backup（固定地址，cloud-setup 在原址不可用时从这里装），另存一份带日期的发布，留最近 8 份。
+# 只有上面的检查通过才备份，所以备份里的版本一定和 RnDStack 正文对得上；上游取不到时任务失败，旧备份不动。
 
 on:
   schedule:
     - cron: "17 3 * * 1"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/upstream-backup.sh
+      - .github/workflows/external-skills.yml
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   upstream:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: upstream-backup
     steps:
       - uses: actions/checkout@v4
       - name: 取上游
@@ -22,3 +34,38 @@ jobs:
           git clone --depth 1 https://github.com/cursor/plugins.git "$RUNNER_TEMP/plugins"
       - name: 名字和包与上游一致
         run: python3 scripts/external-skills.py --upstream "$RUNNER_TEMP/gstack" "$RUNNER_TEMP/plugins/pstack"
+      - name: 打备份包
+        run: scripts/upstream-backup.sh "$RUNNER_TEMP/gstack" "$RUNNER_TEMP/plugins" "$RUNNER_TEMP/backup"
+      - name: 上游有变化就更新备份
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP/backup"
+          # 只比两个上游的提交号：打包时间和压缩结果每次都不同
+          commits() { grep -v '^#' "$1" | cut -d'|' -f1,3 | tr -d ' '; }
+          if gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p SOURCES.txt -O old.txt 2>/dev/null \
+             && [ "$(commits old.txt)" = "$(commits SOURCES.txt)" ]; then
+            echo "上游没有新提交，备份不变"; exit 0
+          fi
+          {
+            echo "gstack、pstack 的备份，RnDStack 在原址不可用时从这里安装（见 skills/cloud-setup/SKILL.md）。"
+            echo "两个上游都是 MIT 许可证，包内保留原 LICENSE；gstack 另有 NOTICE.md 和 licenses/。"
+            echo
+            echo '```'
+            cat SOURCES.txt
+            echo '```'
+          } > notes.md
+          dated="$TAG-$(date -u +%Y%m%d)"
+          gh release delete "$dated" -R "$GITHUB_REPOSITORY" --cleanup-tag -y 2>/dev/null || true
+          gh release create "$dated" gstack.tar.gz pstack.tar.gz SOURCES.txt -R "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --prerelease --title "上游备份 $(date -u +%Y-%m-%d)" --notes-file notes.md
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" gstack.tar.gz pstack.tar.gz SOURCES.txt -R "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --notes-file notes.md
+          else
+            gh release create "$TAG" gstack.tar.gz pstack.tar.gz SOURCES.txt -R "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" --prerelease --title "上游备份（最新）" --notes-file notes.md
+          fi
+          # 带日期的只留最近 8 份
+          gh release list -R "$GITHUB_REPOSITORY" -L 200 --json tagName -q '.[].tagName' \
+            | grep -E "^$TAG-[0-9]{8}$" | sort -r | tail -n +9 \
+            | while read -r old; do gh release delete "$old" -R "$GITHUB_REPOSITORY" --cleanup-tag -y; done

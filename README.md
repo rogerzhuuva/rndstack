@@ -22,6 +22,8 @@ RnDStack 不重复 [gstack](https://github.com/garrytan/gstack) 和 [pstack](htt
 
 云端会话的自动安装见 `skills/cloud-setup/SKILL.md`。
 
+gstack 或 pstack 的原址万一取不到（仓库删了、改成私有），本仓库的发布 [`upstream-backup`](https://github.com/rogerzhuuva/rndstack/releases/tag/upstream-backup) 里有两者的备份包，每周由 CI 跟上游同步，`SOURCES.txt` 记着对应的上游提交和版本。默认仍从原址装，备份只作后备，用法见 `AGENTS.md` 的"上游备份"。两个上游都是 MIT 许可证，包内保留了原许可证和出处。
+
 ## 在其它代理里用（Grok Bot、Cursor、Codex 等）
 
 技能就是 `skills/<名称>/SKILL.md`，不依赖 Claude Code。两种用法：

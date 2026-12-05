@@ -16,15 +16,23 @@ description: 在 Claude Code 云端会话里安装并保持 gstack、pstack、rn
 export HOME="${HOME:-/root}"
 export PATH="$HOME/.bun/bin:/opt/node22/bin:$PATH"
 G="$HOME/.claude/skills/gstack"
+B="$HOME/.claude/upstream-backup"
+BU=https://github.com/rogerzhuuva/rndstack/releases/download/upstream-backup
 if [ ! -d "$G" ]; then
-  git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git "$G" || true
+  git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git "$G" \
+    || { echo "gstack 原址不可用，改用备份"; rm -rf "$G"; mkdir -p "$(dirname "$G")"; curl -fsSL "$BU/gstack.tar.gz" | tar -xz -C "$(dirname "$G")"; } || true
 fi
 if [ -d "$G" ]; then
   (cd "$G" && ./setup --no-browser -q --pack ops,dev-tools,release </dev/null) || echo "gstack setup failed"
 fi
 if command -v claude >/dev/null; then
   claude plugin marketplace add cursor/plugins || true
-  claude plugin install pstack@cursor-plugins || echo "pstack install failed"
+  if ! claude plugin install pstack@cursor-plugins; then
+    echo "pstack 原址不可用，改用备份"
+    mkdir -p "$B" && curl -fsSL "$BU/pstack.tar.gz" | tar -xz -C "$B" \
+      && claude plugin marketplace add "$B/pstack-backup" && claude plugin install pstack@cursor-plugins \
+      || echo "pstack install failed"
+  fi
   claude plugin marketplace add rogerzhuuva/rndstack || true
   claude plugin install rndstack@rndstack || echo "rndstack install failed"
 fi
@@ -32,6 +40,7 @@ exit 0
 ```
 
 - gstack 的 `./setup` 默认只装 `core` 包的十个技能。`--pack ops,dev-tools,release` 装上 RnDStack 点名的其余技能（`/eval-plan`、`/codex`、`/build-check` 等，清单见 `scripts/external-skills.txt`）；只想加一个技能、不动已存的包，用 `./setup --add-include <技能名>`。
+- gstack、pstack 默认从原址装。原址取不到（仓库删了、改成私有、网络拦了）时，脚本改从 RnDStack 的发布 `upstream-backup` 下载备份包：gstack 解开就是原仓库的文件，照常 `./setup`；pstack 解到 `~/.claude/upstream-backup/pstack-backup`，当本地插件市场添加，插件名和技能名不变。这个目录装好后不能删，插件从这里读。备份每周由 CI 跟上游同步，对应的上游提交和版本见发布里的 `SOURCES.txt`；用的是备份时，告诉用户备份是哪天的哪个版本。备份装的 gstack 不是 git 检出，`/gstack-upgrade` 用不了，原址恢复后删掉 `~/.claude/skills/gstack` 让脚本重新克隆。
 - 模型选择等个人配置写在 `~/.claude/rules/` 下，同样要由安装脚本写出，否则下次会话就没了。
 - 改了安装脚本之后，在真正的新会话里看一眼技能列表才算验证过。
 
