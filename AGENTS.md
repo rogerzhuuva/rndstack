@@ -55,6 +55,16 @@
 - 技能里新点名 gstack、pstack 的技能，登记进 `scripts/external-skills.txt` 并在上表补一行；提交前 `scripts/external-skills.py` 要通过。
 - 往这个仓库加新经验按 `skills/distill/SKILL.md`。技能总数上限 66 个；增删或改名技能后运行 `scripts/skill-tree.py`，提交前 `scripts/skill-tree.py --check` 要通过。
 
+## 上游备份
+
+gstack、pstack 默认从原址装。原址取不到时，从本仓库的发布 `upstream-backup` 取备份包（`https://github.com/rogerzhuuva/rndstack/releases/download/upstream-backup/<文件名>`）：
+
+- `gstack.tar.gz`：gstack 整个仓库（去掉测试）。解到 `~/.claude/skills/`，得到 `~/.claude/skills/gstack`，在里面运行 `./setup --pack ops,dev-tools,release`。
+- `pstack.tar.gz`：pstack 插件和只含它的插件市场文件。解到一个长期保留的目录，`claude plugin marketplace add <目录>/pstack-backup`，再 `claude plugin install pstack@cursor-plugins`。
+- `SOURCES.txt`：两个包对应的上游地址、提交、版本、打包时间和 sha256。
+
+用了备份就告诉用户，并说明是哪个版本。备份由 `.github/workflows/external-skills.yml` 每周更新，只在 `scripts/external-skills.py --upstream` 通过后才更新；打包脚本是 `scripts/upstream-backup.sh`。云端安装脚本已写好自动回落，见 `skills/cloud-setup/SKILL.md`。
+
 ## 装进本机技能目录
 
 `scripts/install.sh <目标目录>` 把全部技能复制过去，目录名加 `rndstack-` 前缀。例如装进一个项目供 Cursor 系的代理读取：`scripts/install.sh <项目>/.cursor/skills`。

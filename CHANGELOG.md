@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.11.5
+
+- 给 RnDStack 点名的 gstack、pstack 技能做备份，原址取不到时从备份装；默认仍从原址装。来源：用户提出要求（"万一 gstack 和 pstack 没了，也能从备份抓取"）。
+  - 备份放在本仓库的发布里，不进 git：每次装 RnDStack 插件都会复制整个仓库，备份包有二十多 MB。发布 `upstream-backup` 地址固定，放最新的一份；另存带日期的发布，留最近 8 份，防止上游出了坏版本时把唯一的好备份盖掉。
+  - 备份整个 gstack 仓库（去掉 `test/`），不只是登记的 25 个技能目录：gstack 的技能都调用共用的 `bin/`、`lib/`，要靠 `./setup` 装，单拷技能目录跑不起来。pstack 备份插件本身和只含它的插件市场文件，装好后插件名和技能名不变。
+  - 新增 `scripts/upstream-backup.sh` 打包，并写 `SOURCES.txt`（上游提交、版本、sha256）。每周的上游检查通过后，上游有新提交就更新备份；合并本改动时也会跑一次，生成第一份备份。
+  - `cloud-setup` 的安装脚本：克隆 gstack 或安装 pstack 失败时，改从备份下载安装。`start`：原址装不上时指向备份。`AGENTS.md` 新增"上游备份"一节写手工用法，README 提一句。
+  - 许可证：两个上游都是 MIT，允许再分发，要求保留版权和许可声明。备份包里保留了 gstack 的 `LICENSE`、`NOTICE.md`、`licenses/` 和 pstack 的 `LICENSE`，发布说明写明出处。
+- 实测：在空的家目录里，把两个原址换成不存在的仓库运行安装脚本，gstack 从备份包装好并 `./setup` 成功（登记的 25 个技能都在），pstack 从备份装成插件（登记的 19 个技能都在）。备份包取自 gstack 1.108.0.0（0386fa4）、pstack 0.15.51（cursor/plugins a19705b）。未实测：CI 里创建发布的那一步要合并到 main 后才会第一次跑。
+
 ## 0.11.4
 
 - `flow`、`start`：理清两者的边界。来源：用户提问（"明确下 start 和 flow 的异同"），核对后发现两处没写清。
