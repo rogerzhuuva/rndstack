@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.11.2
+
+- 加强与 gstack、pstack 的联动。来源：用户提出要求（"联动不够多"），以及对照上游时的两处意外。
+  - 意外一：gstack 的交付技能已改名为 `/gstack-ship`（不带前缀的名字被 Claude Code 自带的命令占用），RnDStack 里多处还写着旧名。已全部改掉，`start` 和 `cloud-setup` 写了遇到旧版怎么办。
+  - 意外二：gstack 的 `./setup` 现在默认只装 `core` 包的十个技能，`doubt-to-experiment` 用的 `/eval-plan` 不在其中。`cloud-setup` 的安装脚本加了 `--pack ops,dev-tools,release`，`start` 多查一项"可选包"。
+- `flow`：新增"按情况加用的 gstack、pstack 技能"表，每个阶段写明什么情况下加用哪一个、在 gstack 的哪个包；阶段表的第 5、6、8 阶段点名 `/build-check`、`blast-radius`、`reflect`、`/retro`。
+- 各技能在具体步骤里点名外部技能：`evidence-first`（`how`、`why`、`/digital-twin`）、`decision-gate`（`/codex`、`interrogate`、`ketchup`）、`consolidate-spec`（`/plan-eng-review`）、`delegate-verify`（`swarm`、`arena`、`/build-check`、`/qa-only`、`blast-radius`、`interrogate`）、`handoff`（`show-me-your-work`、`recall`、`ketchup`，并写明 `/context-save` 只存在本机）、`distill`（`reflect`、`/retro`、`correct`、`/write-skill`、`/learn`）、`start`（`recall`、`/context-restore`、`gstack-doctor`）、`literature-scan`（`swarm`、`interrogate`）、`latex-report`（`/make-pdf`）、`report-to-paper`（`technical-writing`、`unslop`）、`doubt-to-experiment`（`/freeze`）、`research-doc-review`（`why`）。
+- `AGENTS.md`：对照表补全，每个点到的外部技能都有"没有时怎么做"。
+- 新增 `scripts/external-skills.txt`（登记表）和 `scripts/external-skills.py`：查正文里点到的名字都登记了、登记的名字在 `AGENTS.md` 有手工做法、安装脚本装的包够用、旧名没有再出现；`--upstream` 对着上游检出查名字和包。CI 在推送时跑本地检查，每周跑一次上游检查。
+- 技能树的阶段附注跟着更新。
+- 未实测：新点名的外部技能只读过上游的说明和源码（gstack 1.108.0.0、pstack 0.15.51），没有在真实项目里逐个跑过；改过的云端安装脚本没有在新会话里验证过。
+
 ## 0.11.1
 
 - `evidence-first`：新增一条——检索摘要里的说法也是待核实的依赖；产出是报告或资料库时，打算写进去的每条事实都要读到发文机关的原句。来源：意外（一个研究报告项目定题时从新闻摘要得到 5 条背景事实，对照原文后 2 条属实，2 条表述有误：一份规划文件全文没有报道所说的那个提法，一份方案的印发日期被报道写成了公开日期且"十大任务"之说不存在；另 1 条的数字找不到原始出版物）。

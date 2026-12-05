@@ -6,15 +6,15 @@
 #   skill | 组标识 | 技能名（等于 skills/ 下的目录名） | 一句话说明
 
 group | entry | 入口 | 从这里开始
-group | s1 | 1 定题 | gstack /office-hours
-group | s2 | 2 事实核对 |
-group | s3 | 3 评审 | gstack /autoplan
+group | s1 | 1 定题 | gstack /office-hours、/spec
+group | s2 | 2 事实核对 | pstack how、why
+group | s3 | 3 评审 | gstack /autoplan、/codex
 group | s4 | 4 定稿 |
-group | s5 | 5 实现 | pstack poteto-mode、tdd、architect
-group | s6 | 6 检查 | gstack /review、/qa
-group | s7 | 7 交付 | gstack /ship
-group | s8 | 8 沉淀 |
-group | cross | 全程 | 哪个阶段都可能用到
+group | s5 | 5 实现 | pstack poteto-mode、tdd、architect、swarm
+group | s6 | 6 检查 | gstack /review、/qa；pstack interrogate、blast-radius
+group | s7 | 7 交付 | gstack /gstack-ship、/document-release
+group | s8 | 8 沉淀 | pstack reflect；gstack /retro
+group | cross | 全程 | 哪个阶段都可能用到；pstack show-me-your-work、recall、ketchup
 group | research | 研究与论文 | 质疑设计、写报告和论文时
 
 skill | entry | start | 一键启动：显示技能树，查前提，判断项目在哪个阶段，接上会话记录，直接进入该阶段的技能

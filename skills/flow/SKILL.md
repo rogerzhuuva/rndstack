@@ -15,12 +15,35 @@ RnDStack 不重复 gstack 和 pstack 已有的能力，只规定三件事：按�
 | 2. 事实核对 | `rndstack:evidence-first` | 一页依赖事实记录 | 设计所依赖的外部接口都有依据 |
 | 3. 评审 | gstack `/autoplan` | 评审记录、待决事项 | 用户在最终关口答复（见 `rndstack:decision-gate`） |
 | 4. 定稿 | `rndstack:consolidate-spec` | 合并后的单一正文、评审存档 | 正文里没有互相取代的说法 |
-| 5. 实现 | pstack `/pstack:poteto-mode`，配合 `/pstack:tdd`、`/pstack:architect` | 代码和测试 | 测试通过，行为有证据 |
-| 6. 检查 | gstack `/review`、`/qa` | 审查发现及修复 | 没有未处理的阻塞问题 |
-| 7. 交付 | gstack `/ship` | PR | 用户合并 |
-| 8. 沉淀 | `rndstack:distill` | 新的或更新的 RnDStack 技能 | 经验已写成可复用的规则 |
+| 5. 实现 | pstack `/pstack:poteto-mode`，配合 `/pstack:tdd`、`/pstack:architect`；收尾用 gstack `/build-check` 跑到全绿 | 代码和测试 | 测试通过，行为有证据 |
+| 6. 检查 | gstack `/review`、`/qa`；改动碰到共享代码时加 pstack `blast-radius` | 审查发现及修复 | 没有未处理的阻塞问题 |
+| 7. 交付 | gstack `/gstack-ship` | PR | 用户合并 |
+| 8. 沉淀 | `rndstack:distill`，素材来自 pstack `reflect`、gstack `/retro` | 新的或更新的 RnDStack 技能 | 经验已写成可复用的规则 |
 
 全程用 `rndstack:session-log` 把过程记进仓库。不想自己对表，用 `rndstack:start`，它判断当前在哪个阶段并直接进入。
+
+## 按情况加用的 gstack、pstack 技能
+
+上表是每个阶段必走的那一个。下面这些只在右栏的情况出现时加用，不出现就不用。括号里是 gstack 的包名：`core` 之外的包默认不装，要 `./setup --pack ops,dev-tools,release`（云端的安装脚本已经带上，见 `rndstack:cloud-setup`）。
+
+| 阶段 | 加用什么 | 什么情况下 |
+|---|---|---|
+| 1 定题 | gstack `/spec`（dev-tools） | 值不值得做已经没有疑问，只是要求还含糊：直接把它写成可执行的规格，不走 `/office-hours` |
+| 2 事实核对 | pstack `how`、`why` | 依赖的是自己仓库里的旧代码：`how` 查它实际怎么跑，`why` 查当初为什么这样定。见 `rndstack:evidence-first` |
+| 2 事实核对 | gstack `/digital-twin`（dev-tools） | 依赖的外部接口要密钥或线上环境才能调通 |
+| 3 评审 | gstack `/plan-ceo-review`、`/plan-eng-review` | 改动小，只需要一个角度，不值得跑完整的 `/autoplan` |
+| 3 评审 | gstack `/codex`（dev-tools） | 一项"用户挑战"需要另一个模型的独立意见。见 `rndstack:decision-gate` |
+| 5 实现 | pstack `swarm`、`arena` | 分块并行用 `swarm`；同一块没有把握、要几版比着选用 `arena`。切分和验收仍按 `rndstack:delegate-verify` |
+| 5 实现 | gstack `/freeze`、`/unfreeze` | 这一轮只许动一个目录（研究目录、某一块自己的目录） |
+| 6 检查 | pstack `interrogate` | 正确性要紧、一名审查者不够：多个模型对抗审查 |
+| 6 检查 | gstack `/qa-only`（dev-tools） | 只要问题清单、不许它动手修（例如代码正由别的代理在改） |
+| 7 交付 | gstack `/document-release`（release） | PR 开出之后，文档要跟着这次改动更新 |
+| 7 交付 | gstack `/land-and-deploy`、`/canary`（release） | 用户明确要求合并并部署时才用。没有这句话，交付停在 PR |
+| 全程 | pstack `show-me-your-work` | 用户不在场的长时间运行：逐条记下决定和证据。见 `rndstack:handoff` |
+| 全程 | pstack `recall`、`ketchup`，gstack `/context-save`、`/context-restore`（ops） | 隔了一段时间回来接着做：给自己还原现场用 `recall` 或 `/context-restore`，给用户补进度用 `ketchup` |
+
+- **加用不替代必走的那一个。** 用了 `/qa-only` 不等于过了 `/review`；用了 `/spec` 仍要用户批准才进第 2 阶段。
+- **外部技能改名或挪包会让这张表过期。** 每个点到的名字都登记在 `scripts/external-skills.txt`，`scripts/external-skills.py` 查登记和正文是否一致，每周对着上游再查一遍；新点名一个外部技能时按 `rndstack:distill` 的步骤登记。
 
 ## 规则
 
@@ -43,11 +66,11 @@ RnDStack 不重复 gstack 和 pstack 已有的能力，只规定三件事：按�
 
 ## 有人质疑设计里的算法或数字时
 
-质疑的是某个公式、阈值、准确率，而不是功能范围时，不走评审，走 `rndstack:doubt-to-experiment`：把质疑写成假设，预先登记判定规则，用实验回答。研究代码放在单独的研究目录，不改正式代码；结论出来以后，要并入的部分再回到上面的第 3 到第 7 阶段。
+质疑的是某个公式、阈值、准确率，而不是功能范围时，不走评审，走 `rndstack:doubt-to-experiment`：把质疑写成假设，预先登记判定规则，用实验回答。研究代码放在单独的研究目录，不改正式代码（用 gstack `/freeze` 把编辑锁在研究目录里，并入时再 `/unfreeze`）；结论出来以后，要并入的部分再回到上面的第 3 到第 7 阶段。
 
 ## 开始之前
 
 - 要直接开工，用 `rndstack:start`：它替你做下面两项检查，判断项目在哪个阶段，然后进入该阶段的技能。
-- 确认 gstack 和 pstack 已安装（云端见 `rndstack:cloud-setup`）。
+- 确认 gstack 和 pstack 已安装（云端见 `rndstack:cloud-setup`）。gstack 默认只装 `core` 包的十个技能，上面"按情况加用"表里标了包名的要另装。
 - 第一次使用 pstack 先运行 `/pstack:setup-pstack` 选择模型。
 - 先估算代价再开始重流程：`/autoplan` 完整跑一遍要读几千行评审方法并派出多个独立审阅，耗时和用量都明显高于它自己给出的估计。小改动直接用 `/review` 即可。

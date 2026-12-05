@@ -10,7 +10,7 @@ RnDStack 不重复 [gstack](https://github.com/garrytan/gstack) 和 [pstack](htt
 
 ## 安装
 
-需要先装好 gstack 和 pstack。然后在 Claude Code 里依次输入：
+需要先装好 gstack 和 pstack。gstack 建议带上可选包：`./setup --pack ops,dev-tools,release`。然后在 Claude Code 里依次输入：
 
 ```
 /plugin marketplace add rogerzhuuva/rndstack
@@ -42,20 +42,20 @@ flowchart LR
   root --> g0["入口<br/>从这里开始"]
   g0 --> s_start(["start"])
   g0 --> s_flow(["flow"])
-  root --> g1["1 定题<br/>gstack /office-hours"]
-  root --> g2["2 事实核对"]
+  root --> g1["1 定题<br/>gstack /office-hours、/spec"]
+  root --> g2["2 事实核对<br/>pstack how、why"]
   g2 --> s_evidence_first(["evidence-first"])
-  root --> g3["3 评审<br/>gstack /autoplan"]
+  root --> g3["3 评审<br/>gstack /autoplan、/codex"]
   g3 --> s_decision_gate(["decision-gate"])
   root --> g4["4 定稿"]
   g4 --> s_consolidate_spec(["consolidate-spec"])
-  root --> g5["5 实现<br/>pstack poteto-mode、tdd、architect"]
+  root --> g5["5 实现<br/>pstack poteto-mode、tdd、architect、swarm"]
   g5 --> s_delegate_verify(["delegate-verify"])
-  root --> g6["6 检查<br/>gstack /review、/qa"]
-  root --> g7["7 交付<br/>gstack /ship"]
-  root --> g8["8 沉淀"]
+  root --> g6["6 检查<br/>gstack /review、/qa；pstack interrogate、blast-radius"]
+  root --> g7["7 交付<br/>gstack /gstack-ship、/document-release"]
+  root --> g8["8 沉淀<br/>pstack reflect；gstack /retro"]
   g8 --> s_distill(["distill"])
-  root --> g9["全程<br/>哪个阶段都可能用到"]
+  root --> g9["全程<br/>哪个阶段都可能用到；pstack show-me-your-work、recall、ketchup"]
   g9 --> s_session_log(["session-log"])
   g9 --> s_handoff(["handoff"])
   g9 --> s_cloud_setup(["cloud-setup"])
@@ -97,10 +97,28 @@ flowchart LR
                                                                     │
                                                     rndstack:decision-gate（用户拍板）
                                                                     │
-  交付 <── gstack /ship <── gstack /review、/qa <── pstack 实现 <── rndstack:consolidate-spec
+  交付 <── gstack /gstack-ship <── gstack /review、/qa <── pstack 实现 <── rndstack:consolidate-spec
 
   全程：rndstack:session-log        结束后：rndstack:distill
 ```
+
+上面是每个阶段必走的那一个。此外各技能在具体的步骤里点名了更多 gstack、pstack 技能，按情况加用：
+
+| 阶段 | gstack | pstack |
+|---|---|---|
+| 1 定题 | `/spec` | |
+| 2 事实核对 | `/digital-twin` | `how`、`why` |
+| 3 评审 | `/plan-ceo-review`、`/plan-eng-review`、`/codex` | `interrogate` |
+| 5 实现 | `/build-check`、`/freeze` | `swarm`、`arena` |
+| 6 检查 | `/qa-only` | `interrogate`、`blast-radius` |
+| 7 交付 | `/document-release`、`/land-and-deploy`、`/canary` | |
+| 8 沉淀 | `/retro`、`/learn`、`/write-skill` | `reflect`、`correct` |
+| 全程 | `/context-save`、`/context-restore` | `show-me-your-work`、`recall`、`ketchup` |
+| 研究与论文 | `/eval-plan`、`/make-pdf` | `figure-it-out`、`technical-writing`、`unslop` |
+
+什么情况下用哪一个，见 `skills/flow/SKILL.md` 的"按情况加用"表。gstack 默认只装 `core` 包的十个技能，表里其余的要 `~/.claude/skills/gstack/setup --pack ops,dev-tools,release`。
+
+RnDStack 点名的每个外部技能登记在 `scripts/external-skills.txt`。`scripts/external-skills.py` 查正文、登记表、`AGENTS.md` 的手工做法三处是否一致，CI 在推送时跑；加 `--upstream` 再对着 gstack、pstack 的仓库查名字和包有没有变，CI 每周跑一次，上游改名时会报出来。
 
 ## 许可
 

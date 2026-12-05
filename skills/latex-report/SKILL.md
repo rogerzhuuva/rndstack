@@ -12,7 +12,7 @@ Markdown 报告方便改、方便在仓库里看差异，但拿给外人看时�
 ## 做法
 
 1. **Markdown 是正本，LaTeX 是排版。** 结论、数字、限定语只在 Markdown 里改，改完再同步到 LaTeX。LaTeX 文件放在报告旁边的 `latex/` 目录，不与正本混在一起。
-2. **先看本机有没有引擎**（`xelatex`、`tectonic`、`latexmk`）。没有就先交源文件，把"尚未编译"写进说明；装引擎是下载并运行外部程序，要用户同意，不要自己装。
+2. **先看本机有没有引擎**（`xelatex`、`tectonic`、`latexmk`）。没有就先交源文件，把"尚未编译"写进说明；装引擎是下载并运行外部程序，要用户同意，不要自己装。用户只是要一份能发给人看的 PDF、并不要求 LaTeX 时，用 gstack `/make-pdf`（dev-tools）直接从 Markdown 正本出，并在说明里写明这份 PDF 不是 LaTeX 排的。
 3. **语法取保守的。** 中文用 `ctexart`；宏包只用最常见的（geometry、amsmath、booktabs、longtable、array、fancyvrb、enumitem、caption、hyperref）。不用需要 shell-escape 的宏包。表格用三线表，可能跨页的用 longtable，长单元格用 `p{}` 列。
 4. **行内代码不用 `\verb`。** 它不能出现在表格单元格和脚注里。定义一个 `\code` 命令（`\texttt` 加 `\detokenize`），下划线和路径就不用逐个转义。
 5. **论文式版面要加的东西如实标出。** 关键词、表题是 Markdown 里没有的；加了就在交付说明里列出来，表题里不放数字。

@@ -25,20 +25,20 @@ RnDStack 技能树  16/66
 ├─ 入口（从这里开始）
 │  ├─ start
 │  └─ flow
-├─ 1 定题（gstack /office-hours）
-├─ 2 事实核对
+├─ 1 定题（gstack /office-hours、/spec）
+├─ 2 事实核对（pstack how、why）
 │  └─ evidence-first
-├─ 3 评审（gstack /autoplan）
+├─ 3 评审（gstack /autoplan、/codex）
 │  └─ decision-gate
 ├─ 4 定稿
 │  └─ consolidate-spec
-├─ 5 实现（pstack poteto-mode、tdd、architect）
+├─ 5 实现（pstack poteto-mode、tdd、architect、swarm）
 │  └─ delegate-verify
-├─ 6 检查（gstack /review、/qa）
-├─ 7 交付（gstack /ship）
-├─ 8 沉淀
+├─ 6 检查（gstack /review、/qa；pstack interrogate、blast-radius）
+├─ 7 交付（gstack /gstack-ship、/document-release）
+├─ 8 沉淀（pstack reflect；gstack /retro）
 │  └─ distill
-├─ 全程（哪个阶段都可能用到）
+├─ 全程（哪个阶段都可能用到；pstack show-me-your-work、recall、ketchup）
 │  ├─ session-log
 │  ├─ handoff
 │  └─ cloud-setup
@@ -56,17 +56,20 @@ RnDStack 技能树  16/66
 
 ### 2. 检查前提
 
-要查的三项就是 `rndstack:flow`"开始之前"列的前两条，逐项查，逐项报结果：
+要查的四项就是 `rndstack:flow`"开始之前"列的那几条，逐项查，逐项报结果：
 
 | 查什么 | 怎么查 | 缺了怎么办 |
 |---|---|---|
-| gstack 已安装 | 可用技能里有 `/office-hours`、`/autoplan`、`/review`、`/ship`；或 `~/.claude/skills/gstack` 存在 | 给出 `rndstack:cloud-setup` 安装脚本里装 gstack 的那几行 |
+| gstack 已安装 | 可用技能里有 `/office-hours`、`/autoplan`、`/review`、`/gstack-ship`；或 `~/.claude/skills/gstack` 存在 | 给出 `rndstack:cloud-setup` 安装脚本里装 gstack 的那几行 |
+| gstack 的可选包 | 可用技能里有 `/eval-plan`（ops）、`/codex`（dev-tools）、`/build-check`（release）；或 `~/.claude/skills/gstack/bin/gstack-config get skill_packs` 的输出里有这三个包 | 给出 `~/.claude/skills/gstack/setup --pack ops,dev-tools,release`。这一项缺了不拦开工，只是 `rndstack:flow`"按情况加用"表里标了包名的技能要按 `AGENTS.md` 手工做 |
 | pstack 已安装 | 可用技能里有 `pstack:poteto-mode`、`pstack:tdd` | 给出 `claude plugin marketplace add cursor/plugins` 和 `claude plugin install pstack@cursor-plugins` |
 | pstack 模型已配置 | 存在 `~/.claude/rules/pstack-models.md`（Cursor 是 `~/.cursor/rules/pstack-models.mdc`） | 请用户运行 `/pstack:setup-pstack` |
 
 - 报告写成"已就绪某某；缺某某，修法是某某"。全部就绪也写一行，不省略。
 - 有缺项时停下来问用户：现在装，还是这一步按 `AGENTS.md` 的对照表手工做。不替用户往本机装东西。
 - 云端会话里缺工具，按 `rndstack:cloud-setup` 处理。
+- 没有 `/gstack-ship`，只有不带 `gstack-` 前缀的旧名，说明 gstack 是改名之前的旧版：请用户运行 `/gstack-upgrade`。Claude Code 里不带前缀的那个是它自带的命令，不是 gstack 的。
+- gstack 装了但技能调不起来，先跑 `~/.claude/skills/gstack/bin/gstack-doctor`，它逐项给出修法。
 
 ### 3. 判断项目在哪个阶段
 
@@ -88,6 +91,8 @@ RnDStack 技能树  16/66
 - 判断完说出依据："在第几阶段，因为查到了什么、没查到什么"。
 
 ### 4. 接上会话记录
+
+会话记录只在每个阶段结束时更新。上次停在阶段中间时，再用 pstack `recall`（或本机存过的 gstack `/context-restore`）还原做到一半的现场；两者与会话记录对不上的地方，以仓库里的记录为准。
 
 按 `rndstack:session-log`：这件事已有记录就在原文件上接着写，更新状态行；没有就新建一份。把第 2、3 步的结果记进去。
 
