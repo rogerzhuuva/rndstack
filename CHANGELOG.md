@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.14
+
+- `verification-gate`：新增三条——只按最终答案数错会看不见翻错而碰巧答对；对照臂里若已含一道检查要写明；筛题和配平会不会偏向某一臂，登记时先算。来源：纠正（独立评审指出：一类标准形式化算不出的题，对照臂却答对了，这些形式化必不忠实，而被完整机制拒掉后记成了代价；对照臂自带重算；被排除的题七成在一种标签上）。
+
 ## 0.11.13
 
 - 安装说明不再只面向 Claude Code，写明怎样装进 WorkBuddy、DeepSeek Harness、CodeBuddy Code、Codex 等读 `SKILL.md` 的平台。来源：用户提问（"这些技能是不是也能安装到 workbuddy、deepseek harness 等上面？……直接把 github 地址贴到 workbuddy 里安装是否可以？"）。
