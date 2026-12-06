@@ -70,27 +70,27 @@ flowchart LR
   g10 --> s_report_to_paper(["report-to-paper"])
 ```
 
-| 技能 | 归属 | 作用 |
-|---|---|---|
-| `/rndstack:start` | 入口 | 一键启动：显示技能树，查前提，判断项目在哪个阶段，接上会话记录，直接进入该阶段的技能 |
-| `/rndstack:flow` | 入口 | 总流程：从想法到交付的阶段、每个阶段用哪个工具 |
-| `/rndstack:evidence-first` | 2 事实核对 | 设计依赖外部接口时，先读真实代码并标注依据 |
-| `/rndstack:decision-gate` | 3 评审 | 哪些事助手自己定，哪些必须用户拍板，怎么一次问清 |
-| `/rndstack:consolidate-spec` | 4 定稿 | 评审后把设计文档合并成单一正文并存档评审记录 |
-| `/rndstack:delegate-verify` | 5 实现 | 把实现交给子代理时怎样切分、写任务说明和验收 |
-| `/rndstack:distill` | 8 沉淀 | 把新的方法经验沉淀进这个仓库 |
-| `/rndstack:session-log` | 全程 | 把讨论和评审过程结构化地记进仓库 |
-| `/rndstack:handoff` | 全程 | 用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单 |
-| `/rndstack:cloud-setup` | 全程 | 云端会话里保持工具可用，以及常见问题的处理 |
-| `/rndstack:doubt-to-experiment` | 研究与论文 | 用实验回答对设计的质疑：预先登记、开发集与测试集分开、测试集只跑一次、报告加可调用代码 |
-| `/rndstack:verification-gate` | 研究与论文 | 给大模型参与推理的系统加硬性核验：模型只形式化和讲解，程序算结论，过确定性闸门，不过就不下结论；配重放命令和错误注入表 |
-| `/rndstack:literature-scan` | 研究与论文 | 改方向或写论文之前做一轮有据可查的文献检索：分路检索、脚本逐条核对、综述与方向分开、“没找到”和“没有”分开写 |
-| `/rndstack:research-doc-review` | 研究与论文 | 评审科研项目文档：论证、验证、跨文件一致性、前期继承、知识产权覆盖 |
-| `/rndstack:latex-report` | 研究与论文 | 把研究报告排成 LaTeX 并渲染成 PDF：正本仍是 Markdown，转换不改数字，交付前做静态检查 |
-| `/rndstack:report-to-paper` | 研究与论文 | 把已完成的研究报告改写成论文稿：文献先查证再引用，对照原始结果文件审一致性，如实交代 AI 的参与 |
+| | 技能 | 归属 | 作用 |
+|---|---|---|---|
+| <img src="docs/icons/start.svg" width="28" height="28" alt=""> | `/rndstack:start` | 入口 | 一键启动：显示技能树，查前提，判断项目在哪个阶段，接上会话记录，直接进入该阶段的技能 |
+| <img src="docs/icons/flow.svg" width="28" height="28" alt=""> | `/rndstack:flow` | 入口 | 总流程：从想法到交付的阶段、每个阶段用哪个工具 |
+| <img src="docs/icons/evidence-first.svg" width="28" height="28" alt=""> | `/rndstack:evidence-first` | 2 事实核对 | 设计依赖外部接口时，先读真实代码并标注依据 |
+| <img src="docs/icons/decision-gate.svg" width="28" height="28" alt=""> | `/rndstack:decision-gate` | 3 评审 | 哪些事助手自己定，哪些必须用户拍板，怎么一次问清 |
+| <img src="docs/icons/consolidate-spec.svg" width="28" height="28" alt=""> | `/rndstack:consolidate-spec` | 4 定稿 | 评审后把设计文档合并成单一正文并存档评审记录 |
+| <img src="docs/icons/delegate-verify.svg" width="28" height="28" alt=""> | `/rndstack:delegate-verify` | 5 实现 | 把实现交给子代理时怎样切分、写任务说明和验收 |
+| <img src="docs/icons/distill.svg" width="28" height="28" alt=""> | `/rndstack:distill` | 8 沉淀 | 把新的方法经验沉淀进这个仓库 |
+| <img src="docs/icons/session-log.svg" width="28" height="28" alt=""> | `/rndstack:session-log` | 全程 | 把讨论和评审过程结构化地记进仓库 |
+| <img src="docs/icons/handoff.svg" width="28" height="28" alt=""> | `/rndstack:handoff` | 全程 | 用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单 |
+| <img src="docs/icons/cloud-setup.svg" width="28" height="28" alt=""> | `/rndstack:cloud-setup` | 全程 | 云端会话里保持工具可用，以及常见问题的处理 |
+| <img src="docs/icons/doubt-to-experiment.svg" width="28" height="28" alt=""> | `/rndstack:doubt-to-experiment` | 研究与论文 | 用实验回答对设计的质疑：预先登记、开发集与测试集分开、测试集只跑一次、报告加可调用代码 |
+| <img src="docs/icons/verification-gate.svg" width="28" height="28" alt=""> | `/rndstack:verification-gate` | 研究与论文 | 给大模型参与推理的系统加硬性核验：模型只形式化和讲解，程序算结论，过确定性闸门，不过就不下结论；配重放命令和错误注入表 |
+| <img src="docs/icons/literature-scan.svg" width="28" height="28" alt=""> | `/rndstack:literature-scan` | 研究与论文 | 改方向或写论文之前做一轮有据可查的文献检索：分路检索、脚本逐条核对、综述与方向分开、“没找到”和“没有”分开写 |
+| <img src="docs/icons/research-doc-review.svg" width="28" height="28" alt=""> | `/rndstack:research-doc-review` | 研究与论文 | 评审科研项目文档：论证、验证、跨文件一致性、前期继承、知识产权覆盖 |
+| <img src="docs/icons/latex-report.svg" width="28" height="28" alt=""> | `/rndstack:latex-report` | 研究与论文 | 把研究报告排成 LaTeX 并渲染成 PDF：正本仍是 Markdown，转换不改数字，交付前做静态检查 |
+| <img src="docs/icons/report-to-paper.svg" width="28" height="28" alt=""> | `/rndstack:report-to-paper` | 研究与论文 | 把已完成的研究报告改写成论文稿：文献先查证再引用，对照原始结果文件审一致性，如实交代 AI 的参与 |
 <!-- skill-tree:end -->
 
-技能树由 `scripts/skill-tree.py` 生成，同一棵树也出现在介绍页和 `start` 技能里。增删或改名技能、调整分组之后运行它；`scripts/skill-tree.py --check` 在三处有任何一处过期、或技能数超过 66 时失败，CI 会跑这一条。分组只在 `scripts/skill-tree.txt` 里改。
+技能树由 `scripts/skill-tree.py` 生成，同一棵树也出现在介绍页和 `start` 技能里。增删或改名技能、调整分组之后运行它；`scripts/skill-tree.py --check` 在三处有任何一处过期、或技能数超过 66 时失败，CI 会跑这一条。分组只在 `scripts/skill-tree.txt` 里改。每个技能的线条图标在 `docs/icons/<名称>.svg`，脚本把它内联进介绍页、在上表引用；缺图标或不合画法（见 `docs/icons/README.md`）时 `--check` 失败。
 
 ## 与 gstack、pstack 的关系
 

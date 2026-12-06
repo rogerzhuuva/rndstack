@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """生成 RnDStack 技能树，写进三个文件的标记之间。
 
-技能从 skills/*/SKILL.md 的开头读出；分组和一句话说明只在 scripts/skill-tree.txt 里。
+技能从 skills/*/SKILL.md 的开头读出；分组和一句话说明只在 scripts/skill-tree.txt 里；
+每个技能的线条图标在 docs/icons/<技能名>.svg，画法见 docs/icons/README.md。
+介绍页里的图标由本脚本内联进去，README 的技能表引用图标文件。
 
 用法：
   scripts/skill-tree.py          重写 README.md、docs/index.html、skills/start/SKILL.md 里的技能树
   scripts/skill-tree.py --check  只检查，三个文件有任何一个过期就以非零状态退出
 
-技能总数超过上限（66）时两种用法都失败。只用 Python 标准库。
+技能总数超过上限（66）、有技能缺图标或图标不合画法时，两种用法都失败。只用 Python 标准库。
 """
 import html
 import re
@@ -24,8 +26,44 @@ START = "<!-- skill-tree:start（由 scripts/skill-tree.py 生成，不要手改
 END = "<!-- skill-tree:end -->"
 
 
+ICONS = ROOT / "docs" / "icons"
+# 每个图标文件必须以这两行开头，保证粗细、圆角、颜色一致（见 docs/icons/README.md）
+ICON_HEAD = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" '
+    'stroke="#C15F3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">\n'
+    "<style>.ac{fill:#C15F3C;fill-opacity:.22;stroke:none}</style>\n"
+)
+ICON_TAGS = {"path", "circle", "ellipse", "rect", "line", "polyline", "polygon"}
+ICON_ATTRS = {"d", "cx", "cy", "r", "rx", "ry", "x", "y", "width", "height", "x1", "y1", "x2", "y2", "points", "class", "transform"}
+
+
 class Problem(Exception):
     pass
+
+
+def read_icon(skill):
+    """返回图标的内部图形（去掉外层 svg 和 style），同时核对画法。"""
+    f = ICONS / f"{skill}.svg"
+    rel = f.relative_to(ROOT)
+    how = "画法和模板见 docs/icons/README.md"
+    if not f.is_file():
+        raise Problem(f"技能 {skill} 没有图标：新建 {rel}。{how}")
+    text = f.read_text(encoding="utf-8")
+    if not text.startswith(ICON_HEAD) or not text.rstrip().endswith("</svg>"):
+        raise Problem(f"{rel}：开头两行要和模板一字不差（48×48、线宽 1.75、圆头），结尾是 </svg>。{how}")
+    body = text[len(ICON_HEAD):].rstrip()[: -len("</svg>")].strip()
+    for tag, attrs in re.findall(r"<\s*([a-zA-Z]+)([^>]*)>", body):
+        if tag not in ICON_TAGS:
+            raise Problem(f"{rel}：只能用 path、circle、ellipse、rect、line、polyline、polygon，不能用 <{tag}>。{how}")
+        for name, value in re.findall(r'([a-zA-Z-:]+)="([^"]*)"', attrs):
+            if name not in ICON_ATTRS:
+                raise Problem(f"{rel}：<{tag}> 上不能写 {name}，颜色和线宽统一由外层定。{how}")
+            if name == "class" and value != "ac":
+                raise Problem(f"{rel}：class 只能是 ac（点缀色块）。{how}")
+    n_ac = body.count('class="ac"')
+    if n_ac != 1:
+        raise Problem(f"{rel}：要有且只有一个 class=\"ac\" 的点缀色块，现在有 {n_ac} 个。{how}")
+    return " ".join(line.strip() for line in body.splitlines() if line.strip())
 
 
 def read_skills():
@@ -117,10 +155,13 @@ def mermaid(groups, count):
 
 
 def readme_block(groups, count):
-    rows = ["| 技能 | 归属 | 作用 |", "|---|---|---|"]
+    rows = ["| | 技能 | 归属 | 作用 |", "|---|---|---|---|"]
     for name, _, skills in groups:
         for skill, blurb in skills:
-            rows.append(f"| `/rndstack:{skill}` | {name} | {blurb.replace('|', '&#124;')} |")
+            rows.append(
+                f'| <img src="docs/icons/{skill}.svg" width="28" height="28" alt=""> '
+                f"| `/rndstack:{skill}` | {name} | {blurb.replace('|', '&#124;')} |"
+            )
     return (
         f"当前 **{count}/{CAP}** 个技能（上限 {CAP} 个，规则见 `skills/distill/SKILL.md`）。"
         "方框是阶段或用途，圆角框是技能；方框里第二行是这一阶段用到的 gstack、pstack 技能。\n\n"
@@ -131,7 +172,7 @@ def readme_block(groups, count):
     )
 
 
-def html_block(groups, count):
+def html_block(groups, count, icons):
     e = html.escape
     out = [f'    <p class="tree-count"><b>{count}</b>/{CAP}<span>个技能，上限 {CAP} 个</span></p>', '    <div class="groups">']
     for name, note, skills in groups:
@@ -142,8 +183,9 @@ def html_block(groups, count):
             out.append(f'          <p class="none">这一阶段直接用 {e(note)}，RnDStack 不另加技能。</p>')
         for skill, blurb in skills:
             out.append(
-                f'          <div class="skill"><a href="{REPO_URL}/{skill}/SKILL.md">{skill}</a>'
-                f"<p>{e(blurb)}。</p></div>"
+                f'          <a class="skill" href="{REPO_URL}/{skill}/SKILL.md">'
+                f'<svg class="ico" viewBox="0 0 48 48" aria-hidden="true">{icons[skill]}</svg>'
+                f"<div><b>{skill}</b><p>{e(blurb)}。</p></div></a>"
             )
         out.append("        </div>")
         out.append("      </div>")
@@ -159,6 +201,10 @@ def main(argv):
     try:
         names = read_skills()
         groups = read_groups(names)
+        icons = {n: read_icon(n) for n in names}
+        strays = sorted(f.stem for f in ICONS.glob("*.svg") if f.stem not in icons)
+        if strays:
+            raise Problem(f"docs/icons 里这些图标没有对应的技能：{'、'.join(strays)}。技能删掉或改名时图标跟着删或改名")
     except Problem as p:
         print(f"技能树：{p}", file=sys.stderr)
         return 2
@@ -171,7 +217,7 @@ def main(argv):
 
     targets = [
         ("README.md", readme_block(groups, count)),
-        ("docs/index.html", html_block(groups, count)),
+        ("docs/index.html", html_block(groups, count, icons)),
         ("skills/start/SKILL.md", text_tree(groups, count)),
     ]
     stale = []

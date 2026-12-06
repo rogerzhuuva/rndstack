@@ -53,7 +53,7 @@
 - 没有核实过的说法标"未核实"。
 - 秘密、内部地址、客户信息不进这个仓库。
 - 技能里新点名 gstack、pstack 的技能，登记进 `scripts/external-skills.txt` 并在上表补一行；提交前 `scripts/external-skills.py` 要通过。
-- 往这个仓库加新经验按 `skills/distill/SKILL.md`。技能总数上限 66 个；增删或改名技能后运行 `scripts/skill-tree.py`，提交前 `scripts/skill-tree.py --check` 要通过。
+- 往这个仓库加新经验按 `skills/distill/SKILL.md`。技能总数上限 66 个；增删或改名技能后运行 `scripts/skill-tree.py`，提交前 `scripts/skill-tree.py --check` 要通过。每个技能有一个线条图标 `docs/icons/<名称>.svg`，新技能照 `docs/icons/README.md` 画；介绍页 `docs/index.html` 的样式也以那份说明为准。
 
 ## 上游备份
 
