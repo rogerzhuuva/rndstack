@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.11.12
+## 0.11.13
 
 - 安装说明不再只面向 Claude Code，写明怎样装进 WorkBuddy、DeepSeek Harness、CodeBuddy Code、Codex 等读 `SKILL.md` 的平台。来源：用户提问（"这些技能是不是也能安装到 workbuddy、deepseek harness 等上面？……直接把 github 地址贴到 workbuddy 里安装是否可以？"）。
   - 依据：DeepSeek Harness 的 `skill-filesystem` 说明（扫描 `<项目>/.dsh/skills`、`<项目>/.agents/skills`、`~/.dsh/skills`、`~/.agents/skills`，只认下一层的 `<名称>/SKILL.md`，要求 `name` 是短横线小写）；腾讯云 CodeBuddy Code"Skills 功能"文档（`~/.codebuddy/skills`，`/技能名` 手动调用）和 CodeBuddy 插件文档（兼容 `.claude-plugin/plugin.json`，插件市场文件在 `.codebuddy-plugin/marketplace.json`）；WorkBuddy 官方文档只写了在"专家·技能·连接器"里上传技能包，没写本地目录，`~/.workbuddy/skills` 取自社区教程。gstack 的 `docs/hosts.md`：不在支持列表里的平台用 `gstack-harness register generic --skills-dir`。pstack 只有 Cursor 和 Claude Code 版。
@@ -11,6 +11,10 @@
   - 新增 `.codebuddy-plugin/marketplace.json`（`.claude-plugin/marketplace.json` 的副本），供 CodeBuddy 的插件市场读取。
   - README、介绍页的措辞从"Claude Code 插件"改成通用的 SKILL.md 技能，写明 Claude Code 专有的只有插件安装方式和 `cloud-setup`。
 - 未实测：没有在 WorkBuddy、DeepSeek Harness、CodeBuddy Code 上实际装过；只在本地验证了安装脚本的输出（16 个技能，名字都合 DeepSeek Harness 的命名要求，互相指称都改过来了）。
+
+## 0.11.12
+
+- decision-gate：待决事项攒到十项以上时做成问卷分批问，每题写明现状和出处，答完当轮记进登记表（来源：算电协同二期，登记表里挂了二十多项暂定和待裁决，所有者要求做成问卷，六批 24 题一次清完）。
 
 ## 0.11.11
 
