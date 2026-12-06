@@ -63,7 +63,7 @@ def check_local(gstack, pstack, stale):
                 if not m:
                     continue
                 head, tail = m.groups()
-                if head == "rndstack" or head in NOT_EXTERNAL:
+                if head == "rndstack" or head.startswith("rndstack-") or head in NOT_EXTERNAL:
                     continue
                 if head == "pstack":
                     if tail not in pstack:
