@@ -1,6 +1,6 @@
 # RnDStack
 
-从真实项目工作中沉淀下来的开发方法，打包成 Claude Code 插件。
+从真实项目工作中沉淀下来的开发方法。每个技能是一个 `SKILL.md` 文件（Agent Skills 格式），可以作为 Claude Code 插件安装，也能装进 WorkBuddy、DeepSeek Harness、Codex、Cursor 等读 `SKILL.md` 的智能体平台。
 
 RnDStack 不重复 [gstack](https://github.com/garrytan/gstack) 和 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 已有的能力。它规定的是：按什么顺序用它们，阶段之间交接什么，哪些决定必须由人来做。
 
@@ -10,7 +10,19 @@ RnDStack 不重复 [gstack](https://github.com/garrytan/gstack) 和 [pstack](htt
 
 ## 安装
 
-需要先装好 gstack 和 pstack。gstack 建议带上可选包：`./setup --pack ops,dev-tools,release`。然后在 Claude Code 里依次输入：
+RnDStack 架在 gstack 和 pstack 之上，三者对各平台的支持不一样：
+
+| | Claude Code | WorkBuddy、DeepSeek Harness 等其它平台 |
+|---|---|---|
+| RnDStack | 插件，见下 | 复制进平台的技能目录，见下 |
+| gstack | 原生支持 | Codex 原生支持；另有十来个实验性平台。不在列表里的平台用它的 `gstack-harness register generic` 注册（见 [gstack docs/hosts.md](https://github.com/garrytan/gstack/blob/main/docs/hosts.md)） |
+| pstack | 原生支持（Cursor 也是） | 没有对应版本 |
+
+gstack、pstack 不在时，技能照样能用：`AGENTS.md` 的对照表写了每个被点名的外部技能该怎么手工做，代理会在总结里写明哪一步是手工做的。
+
+### Claude Code
+
+先装好 gstack 和 pstack。gstack 建议带上可选包：`./setup --pack ops,dev-tools,release`。然后在 Claude Code 里依次输入：
 
 ```
 /plugin marketplace add rogerzhuuva/rndstack
@@ -22,18 +34,47 @@ RnDStack 不重复 [gstack](https://github.com/garrytan/gstack) 和 [pstack](htt
 
 云端会话的自动安装见 `skills/cloud-setup/SKILL.md`。
 
+### WorkBuddy、DeepSeek Harness 和其它平台
+
+最省事的办法是把下面这句话连同仓库地址发给平台里的代理：
+
+```
+安装这个仓库的技能：https://github.com/rogerzhuuva/rndstack ，照仓库根目录 AGENTS.md 的"装到别的平台"一节做。
+```
+
+只贴一个 GitHub 地址也可能装上（WorkBuddy 的代理会自己去读仓库），但这个仓库有 16 个技能，放在 `skills/` 下面一层，代理不一定知道要逐个注册、该放哪个目录；带上这句话，它就照固定的步骤做。
+
+自己动手装：
+
+```sh
+git clone https://github.com/rogerzhuuva/rndstack.git ~/rndstack
+sh ~/rndstack/scripts/install.sh <技能目录>
+```
+
+| 平台 | 技能目录 |
+|---|---|
+| WorkBuddy | `~/.workbuddy/skills`（官方文档没写本地目录，这个取自社区教程；也可以在"专家·技能·连接器"里上传单个技能的压缩包） |
+| CodeBuddy Code | `~/.codebuddy/skills`（也可以试插件市场：`/plugin marketplace add rogerzhuuva/rndstack`，仓库里放了它要的 `.codebuddy-plugin/marketplace.json`，未实测） |
+| DeepSeek Harness | `~/.agents/skills` 或 `~/.dsh/skills` |
+| Codex | `~/.agents/skills` |
+| Cursor | `<项目>/.cursor/skills` |
+
+安装脚本把每个技能复制成 `rndstack-<名称>`（比如 `rndstack-start`），并把技能之间的互相指称改成这个名字；克隆要留着，技能里引用的 `AGENTS.md` 在那里。更新：在克隆里 `git pull` 后重跑一次脚本。
+
+在这些平台上要知道的几点：
+
+- 入口是 `rndstack-start`；能用斜杠命令的平台输入 `/rndstack-start`（CodeBuddy Code、DeepSeek Harness 的文档写明支持），不能的就直接说"用 rndstack-start 开始"。下文和技能里写的 `/rndstack:<名称>` 是 Claude Code 插件的叫法。
+- `cloud-setup` 只适用于 Claude Code 的云端会话，别的平台用不上。
+- 技能里的 `~/.claude/...` 路径、`claude plugin ...` 命令是 Claude Code 上的做法，`start` 检查前提时会按平台换成等效做法；pstack 在别的平台上记为"不适用"，不算缺项。
+- 以上平台的安装方法都是读官方文档或源码说明写的，没有在 WorkBuddy、DeepSeek Harness 上实际装过；装不上请开 issue。
+
+### 上游备份
+
 gstack 或 pstack 的原址万一取不到（仓库删了、改成私有），本仓库的发布 [`upstream-backup`](https://github.com/rogerzhuuva/rndstack/releases/tag/upstream-backup) 里有两者的备份包，每周由 CI 跟上游同步，`SOURCES.txt` 记着对应的上游提交和版本。默认仍从原址装，备份只作后备，用法见 `AGENTS.md` 的"上游备份"。两个上游都是 MIT 许可证，包内保留了原许可证和出处。
-
-## 在其它代理里用（Grok Bot、Cursor、Codex 等）
-
-技能就是 `skills/<名称>/SKILL.md`，不依赖 Claude Code。两种用法：
-
-- 让代理克隆这个仓库，先读根目录的 `AGENTS.md`，它说明了怎么找技能、技能里点名的 gstack 和 pstack 不在时怎么做同样的事。
-- 或者把技能装进代理的技能目录：`scripts/install.sh <目标目录>`。
 
 ## 技能
 
-装好以后输入 `/rndstack:start`：它显示下面这棵技能树，检查 gstack 和 pstack 是否就绪，判断项目在哪个阶段，然后直接进入该阶段的技能。
+装好以后输入 `/rndstack:start`（其它平台是 `/rndstack-start`）：它显示下面这棵技能树，检查 gstack 和 pstack 是否就绪，判断项目在哪个阶段，然后直接进入该阶段的技能。
 
 <!-- skill-tree:start（由 scripts/skill-tree.py 生成，不要手改；分组改 scripts/skill-tree.txt） -->
 当前 **16/66** 个技能（上限 66 个，规则见 `skills/distill/SKILL.md`）。中间一列是阶段或用途，小字是这一阶段用到的 gstack、pstack 技能；右边一列是技能和它的图标。

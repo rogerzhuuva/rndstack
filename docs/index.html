@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RnDStack：把 gstack 和 pstack 串成一条研发流程</title>
-<meta name="description" content="RnDStack 是从真实项目里沉淀下来的开发方法，打包成 Claude Code 插件。它规定按什么顺序用 gstack 和 pstack、阶段之间交接什么、哪些决定必须由人来做。">
+<meta name="description" content="RnDStack 是从真实项目里沉淀下来的开发方法，写成通用的 SKILL.md 技能，可装进 Claude Code、WorkBuddy、DeepSeek Harness 等智能体平台。它规定按什么顺序用 gstack 和 pstack、阶段之间交接什么、哪些决定必须由人来做。">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f0eee6'/%3E%3Cpath d='M9 23V9.5h6.5a4.2 4.2 0 0 1 0 8.4H9m6.6 0 5.6 5' fill='none' stroke='%23c96442' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
@@ -138,6 +138,8 @@ section.wrap { padding-top: 112px; }
 .cmd .step { font-family: var(--mono); font-size: 12px; color: var(--faint); flex: none; }
 .cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font-size: 14px; color: var(--text); padding: 2px 0; }
 .cmd code::before { content: "› "; color: var(--clay); }
+.cmd code.wrap { white-space: normal; overflow-wrap: anywhere; line-height: 1.6; }
+.term + .term { margin-top: 18px; }
 .copy { flex: none; height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: 12.5px var(--sans); cursor: pointer; min-width: 62px; }
 .copy:hover { color: var(--text); border-color: var(--faint); }
 .copy.done { color: var(--clay); border-color: var(--clay); }
@@ -213,7 +215,7 @@ section.wrap { padding-top: 112px; }
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>RnDStack <small>0.11.11</small></a>
+    <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>RnDStack <small>0.11.12</small></a>
     <nav class="links" aria-label="页内导航">
       <a href="#flow">流程</a>
       <a href="#install">安装</a>
@@ -232,9 +234,9 @@ section.wrap { padding-top: 112px; }
   <div class="wrap hero">
     <div class="hero-grid">
       <div>
-        <p class="eyebrow">CLAUDE CODE 插件 · 开发方法</p>
+        <p class="eyebrow">智能体技能 · 开发方法</p>
         <h1><span>把 gstack 和 pstack</span> <span>串成一条研发流程</span></h1>
-        <p class="lede">RnDStack 是从真实项目里沉淀下来的开发方法，打包成 Claude Code 插件。它不重复那两套工具已有的能力，只规定三件事：按什么顺序用它们，阶段之间交接什么，哪些决定必须由人来做。</p>
+        <p class="lede">RnDStack 是从真实项目里沉淀下来的开发方法，写成通用的 SKILL.md 技能：在 Claude Code 里是一个插件，也能装进 WorkBuddy、DeepSeek Harness 等平台。它不重复那两套工具已有的能力，只规定三件事：按什么顺序用它们，阶段之间交接什么，哪些决定必须由人来做。</p>
         <div class="cta">
           <a class="btn primary" href="#install">安装</a>
           <a class="btn" href="https://github.com/rogerzhuuva/rndstack">在 GitHub 查看 <span aria-hidden="true">→</span></a>
@@ -293,23 +295,29 @@ section.wrap { padding-top: 112px; }
   <section class="wrap" id="install">
     <div class="sec-head">
       <h2>安装</h2>
-      <p>需要先装好 gstack 和 pstack。然后在 Claude Code 里依次输入下面两行。</p>
+      <p>Claude Code 用插件装，先装好 gstack 和 pstack，再依次输入下面两行。其它平台把第二个框里的话发给平台里的代理，它会照仓库里的步骤装好。</p>
     </div>
     <div class="term">
       <div class="term-bar"><i></i><i></i><i></i><span>Claude Code</span></div>
       <div class="cmd"><span class="step">1</span><code id="c1">/plugin marketplace add rogerzhuuva/rndstack</code><button class="copy" type="button" data-copy="c1">复制</button></div>
       <div class="cmd"><span class="step">2</span><code id="c2">/plugin install rndstack@rndstack</code><button class="copy" type="button" data-copy="c2">复制</button></div>
     </div>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>WorkBuddy · DeepSeek Harness · Codex · 其它读 SKILL.md 的平台</span></div>
+      <div class="cmd"><span class="step">1</span><code class="wrap" id="c3">安装这个仓库的技能：https://github.com/rogerzhuuva/rndstack ，照仓库根目录 AGENTS.md 的“装到别的平台”一节做。</code><button class="copy" type="button" data-copy="c3">复制</button></div>
+    </div>
     <div class="notes">
-      <p><strong>在其它代理里用</strong>技能就是 <code>skills/&lt;名称&gt;/SKILL.md</code> 一个文件，不依赖 Claude Code。让代理克隆仓库后先读根目录的 <a href="https://github.com/rogerzhuuva/rndstack/blob/main/AGENTS.md">AGENTS.md</a>，或者运行 <code>scripts/install.sh &lt;目标目录&gt;</code> 把技能装进它的技能目录。</p>
-      <p><strong>云端会话</strong>云端环境是临时的，工具要在每次会话开始时装好。做法见 <a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/cloud-setup/SKILL.md">cloud-setup</a>。</p>
+      <p><strong>只贴 GitHub 地址行不行</strong>可能行，WorkBuddy 的代理会自己去读仓库。但这里有 16 个技能放在 <code>skills/</code> 下面一层，代理不一定知道要逐个注册、放哪个目录；带上上面那句话，它就照固定步骤做。</p>
+      <p><strong>自己动手装</strong>克隆仓库后运行 <code>scripts/install.sh &lt;技能目录&gt;</code>。WorkBuddy 是 <code>~/.workbuddy/skills</code>，DeepSeek Harness 和 Codex 是 <code>~/.agents/skills</code>，CodeBuddy Code 是 <code>~/.codebuddy/skills</code>。装好的技能叫 <code>rndstack-&lt;名称&gt;</code>，入口是 <code>rndstack-start</code>。详见 <a href="https://github.com/rogerzhuuva/rndstack#安装">README</a>。</p>
+      <p><strong>gstack 和 pstack</strong>gstack 支持 Claude Code、Codex 和一批实验性平台，其它平台用它的 <code>gstack-harness register generic</code> 注册；pstack 只有 Cursor 和 Claude Code 版。不在的那些步骤，代理按 <a href="https://github.com/rogerzhuuva/rndstack/blob/main/AGENTS.md">AGENTS.md</a> 的对照表手工做，并在总结里写明。</p>
+      <p><strong>云端会话</strong>只针对 Claude Code：云端环境是临时的，工具要在每次会话开始时装好。做法见 <a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/cloud-setup/SKILL.md">cloud-setup</a>。</p>
     </div>
   </section>
 
   <section class="wrap" id="skills">
     <div class="sec-head">
       <h2>技能树</h2>
-      <p>每个技能是一个文件，按“为什么、做法、规则”写成，开头说明它做什么、什么时候该用。在 Claude Code 里写作 <code>/rndstack:&lt;名称&gt;</code>。下面按总流程的八个阶段分组，小字是这一阶段用到的 gstack、pstack 技能。</p>
+      <p>每个技能是一个文件，按“为什么、做法、规则”写成，开头说明它做什么、什么时候该用。在 Claude Code 里写作 <code>/rndstack:&lt;名称&gt;</code>，用安装脚本装到其它平台后是 <code>rndstack-&lt;名称&gt;</code>。下面按总流程的八个阶段分组，小字是这一阶段用到的 gstack、pstack 技能。</p>
     </div>
     <!-- skill-tree:start（由 scripts/skill-tree.py 生成，不要手改；分组改 scripts/skill-tree.txt） -->
     <p class="tree-count"><b>16</b>/66<span>个技能，上限 66 个</span></p>
@@ -548,7 +556,8 @@ section.wrap { padding-top: 112px; }
       </details>
       <details>
         <summary>不用 Claude Code 能用吗？</summary>
-        <p>能。每个技能是一个 Markdown 文件。根目录的 AGENTS.md 说明了怎么找技能，以及技能点名的 gstack、pstack 不在时怎样手工做同样的事。这种用法要在给用户的总结里写明哪一步是手工做的。</p>
+        <p>能。每个技能是一个 SKILL.md 文件，WorkBuddy、DeepSeek Harness、Codex、Cursor 等平台都读这种格式，装法见上面的“安装”。根目录的 AGENTS.md 还说明了技能点名的 gstack、pstack 不在时怎样手工做同样的事，这种情况要在给用户的总结里写明哪一步是手工做的。</p>
+        <p>Claude Code 专有的只有两处：插件安装方式，以及 cloud-setup（Claude Code 云端会话）。pstack 目前也只有 Cursor 和 Claude Code 版。</p>
       </details>
       <details>
         <summary>小改动也要走完整流程吗？</summary>
@@ -576,6 +585,7 @@ section.wrap { padding-top: 112px; }
       <p>新增技能改次版本号，修改现有技能改修订号。每条都写明来源是返工、意外还是被纠正。</p>
     </div>
     <div class="log">
+      <div class="row"><span class="v">0.11.12</span><p>安装说明不再只面向 Claude Code：写明怎样装进 WorkBuddy、DeepSeek Harness、Codex 等平台，安装脚本顺带改好技能之间的互相指称。</p></div>
       <div class="row"><span class="v">0.11.11</span><p>技能树画成带图标的图，README 和本页都用它；流程图的每个阶段也配上图标。</p></div>
       <div class="row"><span class="v">0.11.10</span><p>每个技能配一个线条图标；页面换成暖米白底、衬线标题、赭橙点缀的样式。图标由技能树脚本一起生成和检查。</p></div>
       <div class="row"><span class="v">0.11.1</span><p>evidence-first：检索摘要里的说法也是待核实的依赖，写进报告前读到发文机关的原句。</p></div>

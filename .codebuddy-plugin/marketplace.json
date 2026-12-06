@@ -1,0 +1,14 @@
+{
+  "name": "rndstack",
+  "description": "RnDStack: development methodology skills that sit on top of gstack and pstack.",
+  "owner": {
+    "name": "rogerzhuuva"
+  },
+  "plugins": [
+    {
+      "name": "rndstack",
+      "source": "./",
+      "description": "Development methodology skills that sit on top of gstack and pstack."
+    }
+  ]
+}

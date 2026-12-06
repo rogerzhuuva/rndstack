@@ -60,10 +60,10 @@ RnDStack 技能树  16/66
 
 | 查什么 | 怎么查 | 缺了怎么办 |
 |---|---|---|
-| gstack 已安装 | 可用技能里有 `/office-hours`、`/autoplan`、`/review`、`/gstack-ship`；或 `~/.claude/skills/gstack` 存在 | 给出 `rndstack:cloud-setup` 安装脚本里装 gstack 的那几行 |
+| gstack 已安装 | 可用技能里有 `/office-hours`、`/autoplan`、`/review`、`/gstack-ship`（别的平台上可能带 `gstack-` 前缀，或只有一个列出其余技能的路由技能 `gstack`）；或 `~/.claude/skills/gstack` 存在 | Claude Code：给出 `rndstack:cloud-setup` 安装脚本里装 gstack 的那几行。别的平台：给出 `AGENTS.md`"装到别的平台"里装 gstack 的那一步 |
 | gstack 的可选包 | 可用技能里有 `/eval-plan`（ops）、`/codex`（dev-tools）、`/build-check`（release）；或 `~/.claude/skills/gstack/bin/gstack-config get skill_packs` 的输出里有这三个包 | 给出 `~/.claude/skills/gstack/setup --pack ops,dev-tools,release`。这一项缺了不拦开工，只是 `rndstack:flow`"按情况加用"表里标了包名的技能要按 `AGENTS.md` 手工做 |
-| pstack 已安装 | 可用技能里有 `pstack:poteto-mode`、`pstack:tdd` | 给出 `claude plugin marketplace add cursor/plugins` 和 `claude plugin install pstack@cursor-plugins` |
-| pstack 模型已配置 | 存在 `~/.claude/rules/pstack-models.md`（Cursor 是 `~/.cursor/rules/pstack-models.mdc`） | 请用户运行 `/pstack:setup-pstack` |
+| pstack 已安装 | 可用技能里有 `pstack:poteto-mode`、`pstack:tdd`（Cursor 里不带 `pstack:` 前缀） | Claude Code：给出 `claude plugin marketplace add cursor/plugins` 和 `claude plugin install pstack@cursor-plugins`。pstack 只出了 Cursor 和 Claude Code 两个版本，在别的平台（WorkBuddy、DeepSeek Harness 等）上报"pstack 不适用，按 `AGENTS.md` 手工做"，不算缺项 |
+| pstack 模型已配置 | 存在 `~/.claude/rules/pstack-models.md`（Cursor 是 `~/.cursor/rules/pstack-models.mdc`）；pstack 不适用时跳过 | 请用户运行 `/pstack:setup-pstack` |
 
 - 报告写成"已就绪某某；缺某某，修法是某某"。全部就绪也写一行，不省略。
 - 有缺项时停下来问用户：现在装，还是这一步按 `AGENTS.md` 的对照表手工做。不替用户往本机装东西。只缺"gstack 的可选包"这一项时不停，报告里写明后继续。

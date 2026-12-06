@@ -6,7 +6,7 @@
 
 1. 先读 `skills/flow/SKILL.md`。它说明一件事从提出到交付分哪些阶段、每个阶段用哪个技能。要直接开工，照 `skills/start/SKILL.md` 做：它查前提、判断项目在哪个阶段、进入该阶段的技能。
 2. 用户的请求对上某个技能的 `description` 时，把那个 `SKILL.md` 整篇读完再动手，照"做法"和"规则"执行。
-3. 技能里写 `rndstack:<名称>` 的地方，指的就是 `skills/<名称>/SKILL.md`。
+3. 技能里写 `rndstack:<名称>` 的地方，指的就是 `skills/<名称>/SKILL.md`；用安装脚本装好后，名字是 `rndstack-<名称>`。
 
 ## 技能里提到的其它工具不在时
 
@@ -65,6 +65,25 @@ gstack、pstack 默认从原址装。原址取不到时，从本仓库的发布 
 
 用了备份就告诉用户，并说明是哪个版本。备份由 `.github/workflows/external-skills.yml` 每周更新，只在 `scripts/external-skills.py --upstream` 通过后才更新；打包脚本是 `scripts/upstream-backup.sh`。云端安装脚本已写好自动回落，见 `skills/cloud-setup/SKILL.md`。
 
-## 装进本机技能目录
+## 装到别的平台
 
-`scripts/install.sh <目标目录>` 把全部技能复制过去，目录名加 `rndstack-` 前缀。例如装进一个项目供 Cursor 系的代理读取：`scripts/install.sh <项目>/.cursor/skills`。
+用户把这个仓库的地址交给你、要你"装上这些技能"时，照下面做。Claude Code 不走这里，用插件装（见 README）。
+
+1. 把仓库克隆到一个长期保留的位置，例如 `git clone https://github.com/rogerzhuuva/rndstack.git ~/rndstack`；已经有了就在里面 `git pull`。装好的技能会引用这份克隆里的 `AGENTS.md`，克隆不能删。
+2. 按你所在的平台选技能目录，运行 `sh ~/rndstack/scripts/install.sh <技能目录>`。它把 16 个技能复制成 `rndstack-<名称>`，并把技能之间的互相指称改成装好后的名字。
+
+| 平台 | 技能目录 | 依据 |
+|---|---|---|
+| WorkBuddy | `~/.workbuddy/skills` | 官方文档只写了在"专家·技能·连接器"里上传技能包，没写本地目录；这个目录取自社区教程，未经官方文档确认 |
+| CodeBuddy Code | `~/.codebuddy/skills`（只给一个项目用：`<项目>/.codebuddy/skills`） | 腾讯云 CodeBuddy Code 文档"Skills 功能" |
+| DeepSeek Harness | `~/.agents/skills` 或 `~/.dsh/skills`（只给一个项目用：`<项目>/.agents/skills`、`<项目>/.dsh/skills`） | deepseek-harness 仓库 `packages/skill/skill-filesystem/README.md`。只认技能目录下一层的 `<名称>/SKILL.md`，所以不能把整个仓库丢进去，要用安装脚本 |
+| Codex | `~/.agents/skills` | gstack `docs/hosts.md` |
+| Cursor | `<项目>/.cursor/skills` | |
+| 其它读 `SKILL.md` 的平台 | 平台文档里的用户级技能目录 | |
+
+3. 装 gstack（可选，没有就按上面的对照表手工做）：gstack 自己支持 Claude Code、Codex 和十来个实验性平台（`./setup --host <平台>`，列表见 gstack 的 `docs/hosts.md`）。不在列表里的平台（WorkBuddy、DeepSeek Harness 都不在），克隆 gstack 后在检出目录里运行 `./setup --pack ops,dev-tools,release`，再运行 `bin/gstack-harness register generic --skills-dir <技能目录>`，它在技能目录里放一个列出其余 gstack 技能的路由技能 `gstack`。这一步依赖 bun，未在这两个平台上实测。
+4. pstack 只出了 Cursor 和 Claude Code 两个版本，别的平台装不上，按上面的对照表手工做。
+5. 告诉用户：装了哪些、装在哪；入口是 `rndstack-start`（能用斜杠命令的平台输入 `/rndstack-start`）；gstack、pstack 哪个没装、改成手工做；`rndstack-cloud-setup` 只适用于 Claude Code 的云端会话，别的平台用不上。
+6. 更新：在克隆里 `git pull`，再跑一次第 2 步。
+
+技能里写的 `~/.claude/...` 路径和 `claude plugin ...` 命令是 Claude Code 上的做法；在别的平台遇到时，按这一节和上面的对照表换成等效的做法，并在总结里写明。
