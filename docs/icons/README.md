@@ -1,6 +1,6 @@
 # 技能图标与页面样式
 
-每个技能一个图标：`docs/icons/<技能名>.svg`，文件名等于 `skills/` 下的目录名。`scripts/skill-tree.py` 把图标内联进介绍页 `docs/index.html` 的技能区，并在 README 的技能表里引用；新增、删除、改名技能时图标跟着走，缺了或不合下面的画法，脚本和 CI 都会失败并说明原因。
+每个技能一个图标：`docs/icons/<技能名>.svg`，文件名等于 `skills/` 下的目录名。`scripts/skill-tree.py` 把图标画进技能树图 `docs/skill-tree.svg`（README 和介绍页都显示它），内联进介绍页 `docs/index.html` 的技能区，填进页面上写着 `data-skill="<技能名>"` 的图标位（流程图里就是这样放的），并在 README 的技能表里引用；新增、删除、改名技能时图标跟着走，缺了或不合下面的画法，脚本和 CI 都会失败并说明原因。
 
 ## 图标的画法
 
@@ -32,5 +32,7 @@
 - 赭橙（`#c96442`）只做点缀：技能数、链接提示、图标色块，不铺大面积。
 - 四种角色色：gstack 橄榄绿、rndstack 赭橙、pstack 灰蓝、人来定 暗金。
 - 页面是单个文件，不引外部字体、脚本和图片。颜色都在 `docs/index.html` 开头的 CSS 变量里改。
+
+页面上别处要放某个技能的图标，写一个空的 `<svg class="ico" data-skill="<技能名>" viewBox="0 0 48 48" aria-hidden="true"></svg>`，脚本会填上。流程图里 gstack、pstack 阶段的图标不是技能图标，直接写在页面里，画法相同。
 
 技能区（`skill-tree:start` 到 `skill-tree:end` 之间）由脚本生成，不手改；要改它的样子，改脚本里的 `html_block` 和页面里 `.skill`、`.ico` 的样式。

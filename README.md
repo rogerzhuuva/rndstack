@@ -36,7 +36,11 @@ gstack 或 pstack 的原址万一取不到（仓库删了、改成私有），�
 装好以后输入 `/rndstack:start`：它显示下面这棵技能树，检查 gstack 和 pstack 是否就绪，判断项目在哪个阶段，然后直接进入该阶段的技能。
 
 <!-- skill-tree:start（由 scripts/skill-tree.py 生成，不要手改；分组改 scripts/skill-tree.txt） -->
-当前 **16/66** 个技能（上限 66 个，规则见 `skills/distill/SKILL.md`）。方框是阶段或用途，圆角框是技能；方框里第二行是这一阶段用到的 gstack、pstack 技能。
+当前 **16/66** 个技能（上限 66 个，规则见 `skills/distill/SKILL.md`）。中间一列是阶段或用途，小字是这一阶段用到的 gstack、pstack 技能；右边一列是技能和它的图标。
+
+<img src="docs/skill-tree.svg" width="100%" alt="RnDStack 技能树，16/66 个技能">
+
+<details><summary>文字版（Mermaid）</summary>
 
 ```mermaid
 flowchart LR
@@ -70,6 +74,8 @@ flowchart LR
   g10 --> s_report_to_paper(["report-to-paper"])
 ```
 
+</details>
+
 | | 技能 | 归属 | 作用 |
 |---|---|---|---|
 | <img src="docs/icons/start.svg" width="28" height="28" alt=""> | `/rndstack:start` | 入口 | 一键启动：显示技能树，查前提，判断项目在哪个阶段，接上会话记录，直接进入该阶段的技能 |
@@ -90,7 +96,7 @@ flowchart LR
 | <img src="docs/icons/report-to-paper.svg" width="28" height="28" alt=""> | `/rndstack:report-to-paper` | 研究与论文 | 把已完成的研究报告改写成论文稿：文献先查证再引用，对照原始结果文件审一致性，如实交代 AI 的参与 |
 <!-- skill-tree:end -->
 
-技能树由 `scripts/skill-tree.py` 生成，同一棵树也出现在介绍页和 `start` 技能里。增删或改名技能、调整分组之后运行它；`scripts/skill-tree.py --check` 在三处有任何一处过期、或技能数超过 66 时失败，CI 会跑这一条。分组只在 `scripts/skill-tree.txt` 里改。每个技能的线条图标在 `docs/icons/<名称>.svg`，脚本把它内联进介绍页、在上表引用；缺图标或不合画法（见 `docs/icons/README.md`）时 `--check` 失败。
+技能树由 `scripts/skill-tree.py` 生成，同一棵树也出现在介绍页和 `start` 技能里；上面那张带图标的树图是 `docs/skill-tree.svg`，也由它生成。增删或改名技能、调整分组之后运行它；`scripts/skill-tree.py --check` 在三处有任何一处过期、或技能数超过 66 时失败，CI 会跑这一条。分组只在 `scripts/skill-tree.txt` 里改。每个技能的线条图标在 `docs/icons/<名称>.svg`，脚本把它画进树图、内联进介绍页（技能区和流程图里写着 `data-skill` 的图标位）、在上表引用；缺图标或不合画法（见 `docs/icons/README.md`）时 `--check` 失败。
 
 ## 与 gstack、pstack 的关系
 
