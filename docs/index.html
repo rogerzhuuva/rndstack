@@ -164,6 +164,21 @@ section.wrap { padding-top: 112px; }
 .skill b { display: block; font-family: var(--mono); font-weight: 500; font-size: 13.5px; color: var(--text); }
 .skill p { font-size: 14px; color: var(--muted); margin-top: 4px; line-height: 1.6; }
 .skills .none { grid-column: 1 / -1; font-size: 14.5px; color: var(--faint); padding: 4px 0; }
+.skill i { display: block; font: normal 11.5px var(--mono); color: var(--faint); margin-top: 2px; }
+.skills .slots { grid-column: 1 / -1; font-size: 13px; color: var(--faint); line-height: 2.1; }
+.skills .slots span { display: inline-block; margin: 0 6px 0 4px; padding: 0 10px; border: 1px dashed color-mix(in srgb, var(--faint) 60%, transparent); border-radius: 999px; font-family: var(--mono); font-size: 12px; line-height: 22px; cursor: help; }
+.combos-h { font-size: 21px; margin: 48px 0 8px; }
+.combos-p { font-size: 14.5px; color: var(--muted); margin-bottom: 18px; }
+.combos { display: grid; gap: 12px; }
+.combo { padding: 16px 18px; border-radius: 14px; background: var(--panel); }
+.combo h4 { font-family: var(--serif); font-weight: 400; font-size: 17px; }
+.combo h4 small { margin-left: 10px; font: 12.5px var(--sans); color: var(--faint); }
+.combo .chain { margin-top: 8px; line-height: 2.2; font-family: var(--mono); font-size: 12.5px; color: var(--text); }
+.combo .chain span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; vertical-align: middle; }
+.combo .chain .ico { width: 20px; height: 20px; color: var(--text); }
+.combo .chain .grey { color: var(--faint); padding: 0 8px; border: 1px dashed color-mix(in srgb, var(--faint) 60%, transparent); border-radius: 999px; line-height: 20px; }
+.combo .chain .ext { color: var(--muted); }
+.combo .chain i { font-style: normal; color: var(--faint); margin: 0 6px; vertical-align: middle; }
 @media (max-width: 760px) { .group { grid-template-columns: 1fr; gap: 16px; } .skills { grid-template-columns: 1fr; } }
 
 .stages .ico { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; color: var(--text); }
@@ -173,7 +188,8 @@ section.wrap { padding-top: 112px; }
 .tree .ln { fill: none; stroke: color-mix(in srgb, var(--faint) 55%, transparent); stroke-width: 1.4; }
 .tree .ink { fill: var(--text); } .tree .mute { fill: var(--faint); } .tree .clay { fill: var(--clay); }
 .tree .card { fill: var(--card); } .tree .serif { font-family: var(--serif); } .tree .mono { font-family: var(--mono); }
-.tree .ico { color: var(--text); width: 40px; height: 40px; }
+.tree .ico { color: var(--text); }
+.tree .slot { fill: none; stroke: color-mix(in srgb, var(--faint) 70%, transparent); stroke-width: 1.4; stroke-dasharray: 3 3; }
 
 /* 规则的出处 */
 .origins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -215,7 +231,7 @@ section.wrap { padding-top: 112px; }
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>RnDStack <small>0.11.17</small></a>
+    <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>RnDStack <small>0.11.21</small></a>
     <nav class="links" aria-label="页内导航">
       <a href="#flow">流程</a>
       <a href="#install">安装</a>
@@ -307,7 +323,7 @@ section.wrap { padding-top: 112px; }
       <div class="cmd"><span class="step">1</span><code class="wrap" id="c3">安装这个仓库的技能：https://github.com/rogerzhuuva/rndstack ，照仓库根目录 AGENTS.md 的“装到别的平台”一节做。</code><button class="copy" type="button" data-copy="c3">复制</button></div>
     </div>
     <div class="notes">
-      <p><strong>只贴 GitHub 地址行不行</strong>可能行，WorkBuddy 的代理会自己去读仓库。但这里有 16 个技能放在 <code>skills/</code> 下面一层，代理不一定知道要逐个注册、放哪个目录；带上上面那句话，它就照固定步骤做。</p>
+      <p><strong>只贴 GitHub 地址行不行</strong>可能行，WorkBuddy 的代理会自己去读仓库。但这里有 <!-- skill-count -->16<!-- /skill-count --> 个技能放在 <code>skills/</code> 下面一层，代理不一定知道要逐个注册、放哪个目录；带上上面那句话，它就照固定步骤做。</p>
       <p><strong>自己动手装</strong>克隆仓库后运行 <code>scripts/install.sh &lt;技能目录&gt;</code>。WorkBuddy 是 <code>~/.workbuddy/skills</code>，DeepSeek Harness 和 Codex 是 <code>~/.agents/skills</code>，CodeBuddy Code 是 <code>~/.codebuddy/skills</code>。装好的技能叫 <code>rndstack-&lt;名称&gt;</code>，入口是 <code>rndstack-start</code>。详见 <a href="https://github.com/rogerzhuuva/rndstack#安装">README</a>。</p>
       <p><strong>gstack 和 pstack</strong>gstack 支持 Claude Code、Codex 和一批实验性平台，其它平台用它的 <code>gstack-harness register generic</code> 注册；pstack 只有 Cursor 和 Claude Code 版。不在的那些步骤，代理按 <a href="https://github.com/rogerzhuuva/rndstack/blob/main/AGENTS.md">AGENTS.md</a> 的对照表手工做，并在总结里写明。</p>
       <p><strong>云端会话</strong>只针对 Claude Code：云端环境是临时的，工具要在每次会话开始时装好。做法见 <a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/cloud-setup/SKILL.md">cloud-setup</a>。</p>
@@ -317,203 +333,258 @@ section.wrap { padding-top: 112px; }
   <section class="wrap" id="skills">
     <div class="sec-head">
       <h2>技能树</h2>
-      <p>每个技能是一个文件，按“为什么、做法、规则”写成，开头说明它做什么、什么时候该用。在 Claude Code 里写作 <code>/rndstack:&lt;名称&gt;</code>，用安装脚本装到其它平台后是 <code>rndstack-&lt;名称&gt;</code>。下面按总流程的八个阶段分组，小字是这一阶段用到的 gstack、pstack 技能。</p>
+      <p>每个技能是一个文件，按“为什么、做法、规则”写成，开头说明它做什么、什么时候该用。在 Claude Code 里写作 <code>/rndstack:&lt;名称&gt;</code>，用安装脚本装到其它平台后是 <code>rndstack-&lt;名称&gt;</code>。下面像游戏的天赋树一样，按八个分支、三层排开：T1 被动在各阶段常驻，T2 主动要一个阶段产物，T3 进阶要前一招的产物。虚线的是灰格，规划好了，等真实工作里有了出处再写。几个技能按顺序串起来就是一套连招，列在最后。</p>
     </div>
     <!-- skill-tree:start（由 scripts/skill-tree.py 生成，不要手改；分组改 scripts/skill-tree.txt） -->
-    <p class="tree-count"><b>16</b>/66<span>个技能，上限 66 个</span></p>
+    <p class="tree-count"><b>16</b>/66<span>个技能，另有 44 个灰格待点亮；上限 66 个</span></p>
     <figure class="tree-fig">
-<svg class="tree" viewBox="0 0 980 1336" role="img" aria-label="RnDStack 技能树，16/66 个技能">
-<rect class="card" x="28" y="622" width="168" height="92" rx="14"/>
-<text class="ink serif" x="48" y="656" font-size="20">RnDStack</text>
-<text class="mute" x="48" y="680" font-size="13">技能树</text>
-<text class="clay serif" x="48" y="702" font-size="18">16<tspan class="mute" font-size="13">/66</tspan></text>
-<path class="ln" d="M196 668.0C213.0 668.0 213.0 87.0 238 87.0"/>
-<text class="ink serif" x="250" y="93.0" font-size="18">入口</text>
-<text class="mute" x="250" y="115.0" font-size="12.5">从这里开始</text>
-<path class="ln" d="M304 87.0H540"/>
-<path class="ln" d="M540 87.0C570 87.0 570 67.0 590 67.0"/>
-<svg class="ico" x="600" y="47.0" width="40" height="40" viewBox="0 0 48 48"><ellipse class="ac" cx="25" cy="38" rx="13" ry="4.5"/> <path d="M7 38.5c5.5-1.2 11-1.6 17-1.5s11.6.6 17 1.6"/> <path d="M24 37c.2-6.5-.3-12.2-1.4-17"/> <path d="M22.8 24c-4.8.6-9.4-2.4-10.6-7.6 5.4-.6 9.6 2.4 10.6 7.6z"/> <path d="M23 19.6c.8-5.2 5-8.8 10.8-8.6-.4 5.6-4.8 9.2-10.8 8.6z"/></svg>
-<text class="ink mono" x="652" y="65.0" font-size="14.5">start</text>
-<text class="mute" x="652" y="84.0" font-size="12.5">一键启动</text>
-<path class="ln" d="M540 87.0C570 87.0 570 121.0 590 121.0"/>
-<svg class="ico" x="600" y="101.0" width="40" height="40" viewBox="0 0 48 48"><circle class="ac" cx="37.5" cy="36.5" r="5.5"/> <circle cx="10" cy="11" r="3.2"/> <path d="M13.2 11.4c8 .6 15.6 1.6 15.4 6.2-.2 4.8-16.6 3.4-16.8 9 0 5 10.4 6.6 18.6 8.6"/> <circle cx="36" cy="35.6" r="3.2"/> <path d="M27 10l2.2 1.6-2 1.8"/></svg>
-<text class="ink mono" x="652" y="119.0" font-size="14.5">flow</text>
-<text class="mute" x="652" y="138.0" font-size="12.5">总流程</text>
-<path class="ln" d="M196 668.0C213.0 668.0 213.0 187.0 238 187.0"/>
-<text class="ink serif" x="250" y="193.0" font-size="18">1 定题</text>
-<text class="mute" x="250" y="215.0" font-size="12.5">gstack /office-hours、/spec</text>
-<text class="mute" x="600" y="193.0" font-size="13">直接用外部技能，不另加</text>
-<path class="ln" d="M196 668.0C213.0 668.0 213.0 261.0 238 261.0"/>
-<text class="ink serif" x="250" y="267.0" font-size="18">2 事实核对</text>
-<text class="mute" x="250" y="289.0" font-size="12.5">pstack how、why</text>
-<path class="ln" d="M360 261.0H540"/>
-<path class="ln" d="M540 261.0C570 261.0 570 267.0 590 267.0"/>
-<svg class="ico" x="600" y="247.0" width="40" height="40" viewBox="0 0 48 48"><circle class="ac" cx="31" cy="29" r="7.5"/> <path d="M11 6.5h15l7 7v6"/> <path d="M26 6.5v7h7"/> <path d="M11 6.5v33h11"/> <path d="M15.5 16h7M15.5 21.5h9M15.5 27h4"/> <circle cx="30" cy="30" r="7"/> <path d="M35.2 35.2l6.3 6.3"/></svg>
-<text class="ink mono" x="652" y="265.0" font-size="14.5">evidence-first</text>
-<text class="mute" x="652" y="284.0" font-size="12.5">设计依赖外部接口时</text>
-<path class="ln" d="M196 668.0C213.0 668.0 213.0 335.0 238 335.0"/>
-<text class="ink serif" x="250" y="341.0" font-size="18">3 评审</text>
-<text class="mute" x="250" y="363.0" font-size="12.5">gstack /autoplan、/codex</text>
-<path class="ln" d="M324 335.0H540"/>
-<path class="ln" d="M540 335.0C570 335.0 570 341.0 590 341.0"/>
-<svg class="ico" x="600" y="321.0" width="40" height="40" viewBox="0 0 48 48"><path class="ac" d="M25 9h13l4 4-4 4H25z"/> <path d="M24 42V6"/> <path d="M24 10h13l3.6 3.6L37 17.2H24"/> <path d="M24 21H12l-3.6 3.6L12 28.2h12"/> <path d="M17 42c2.6-.8 11.4-.8 14 0"/></svg>
-<text class="ink mono" x="652" y="339.0" font-size="14.5">decision-gate</text>
-<text class="mute" x="652" y="358.0" font-size="12.5">哪些事助手自己定</text>
-<path class="ln" d="M196 668.0C213.0 668.0 213.0 417.0 238 417.0"/>
-<text class="ink serif" x="250" y="423.0" font-size="18">4 定稿</text>
-<path class="ln" d="M324 417.0H540"/>
-<path class="ln" d="M540 417.0C570 417.0 570 415.0 590 415.0"/>
-<svg class="ico" x="600" y="395.0" width="40" height="40" viewBox="0 0 48 48"><rect class="ac" x="21" y="15" width="19" height="26" rx="2"/> <path d="M8 31V7.5A1.5 1.5 0 0 1 9.5 6H27v4"/> <path d="M14 36V12.5a1.5 1.5 0 0 1 1.5-1.5H33v3"/> <rect x="20" y="14" width="19" height="26" rx="2"/> <path d="M24.5 21.5h10M24.5 26.5h10M24.5 31.5h6"/></svg>
-<text class="ink mono" x="652" y="413.0" font-size="14.5">consolidate-spec</text>
-<text class="mute" x="652" y="432.0" font-size="12.5">评审后把设计文档合并成单一正文并…</text>
-<path class="ln" d="M196 668.0C213.0 668.0 213.0 481.0 238 481.0"/>
-<text class="ink serif" x="250" y="487.0" font-size="18">5 实现</text>
-<text class="mute" x="250" y="509.0" font-size="12.5">pstack poteto-mode、tdd、architect、</text>
-<text class="mute" x="250" y="527.0" font-size="12.5">swarm</text>
-<path class="ln" d="M324 481.0H540"/>
-<path class="ln" d="M540 481.0C570 481.0 570 487.0 590 487.0"/>
-<svg class="ico" x="600" y="467.0" width="40" height="40" viewBox="0 0 48 48"><circle class="ac" cx="35" cy="34" r="7.5"/> <path d="M7 16.5l14-6.5 14 6.5v9"/> <path d="M7 16.5v15.5l14 6.5 5-2.3"/> <path d="M7 16.5l14 6.5 14-6.5"/> <path d="M21 23v15.5"/> <path d="M14 13.2l14 6.5"/> <path d="M30.5 34.5l3 3 6-6.5"/></svg>
-<text class="ink mono" x="652" y="485.0" font-size="14.5">delegate-verify</text>
-<text class="mute" x="652" y="504.0" font-size="12.5">把实现交给子代理时怎样切分、写任…</text>
-<path class="ln" d="M196 668.0C213.0 668.0 213.0 573.0 238 573.0"/>
-<text class="ink serif" x="250" y="579.0" font-size="18">6 检查</text>
-<text class="mute" x="250" y="601.0" font-size="12.5">gstack /review、/qa；pstack</text>
-<text class="mute" x="250" y="619.0" font-size="12.5">interrogate、blast-radius</text>
-<text class="mute" x="600" y="579.0" font-size="13">直接用外部技能，不另加</text>
-<path class="ln" d="M196 668.0C213.0 668.0 213.0 665.0 238 665.0"/>
-<text class="ink serif" x="250" y="671.0" font-size="18">7 交付</text>
-<text class="mute" x="250" y="693.0" font-size="12.5">gstack /gstack-ship、/document-release</text>
-<text class="mute" x="600" y="671.0" font-size="13">直接用外部技能，不另加</text>
-<path class="ln" d="M196 668.0C213.0 668.0 213.0 739.0 238 739.0"/>
-<text class="ink serif" x="250" y="745.0" font-size="18">8 沉淀</text>
-<text class="mute" x="250" y="767.0" font-size="12.5">pstack reflect；gstack /retro</text>
-<path class="ln" d="M324 739.0H540"/>
-<path class="ln" d="M540 739.0C570 739.0 570 745.0 590 745.0"/>
-<svg class="ico" x="600" y="725.0" width="40" height="40" viewBox="0 0 48 48"><path class="ac" d="M8.5 31c1-4.6 4.8-7.6 9.5-7.6s8.4 3 9.4 7.6c.6 4.8-3.6 8-9.4 8s-10-3.2-9.5-8z"/> <path d="M18 21.5c-6 0-10.5 4.6-10.5 9.8 0 5.4 4.6 8.7 10.5 8.7s10.5-3.3 10.5-8.7c0-5.2-4.5-9.8-10.5-9.8z"/> <path d="M16 21.7V14h4v7.7"/> <path d="M18 14c0-4 3-6.5 7.5-6.5 4.8 0 8.4 2.8 11.5 8.5"/> <path d="M39 25.5c-1.6 2.6-2.4 4.2-2.4 5.4a2.4 2.4 0 0 0 4.8 0c0-1.2-.8-2.8-2.4-5.4z"/></svg>
-<text class="ink mono" x="652" y="743.0" font-size="14.5">distill</text>
-<text class="mute" x="652" y="762.0" font-size="12.5">把新的方法经验沉淀进这个仓库</text>
-<path class="ln" d="M196 668.0C213.0 668.0 213.0 857.0 238 857.0"/>
-<text class="ink serif" x="250" y="863.0" font-size="18">全程</text>
-<text class="mute" x="250" y="885.0" font-size="12.5">哪个阶段都可能用到；pstack</text>
-<text class="mute" x="250" y="903.0" font-size="12.5">show-me-your-work、recall、ketchup</text>
-<path class="ln" d="M304 857.0H540"/>
-<path class="ln" d="M540 857.0C570 857.0 570 819.0 590 819.0"/>
-<svg class="ico" x="600" y="799.0" width="40" height="40" viewBox="0 0 48 48"><path class="ac" d="M30 8h6v14l-3-2.4-3 2.4z"/> <path d="M24 12.5c-4.4-2.4-10-3.2-17-2.6v26.6c7-.6 12.6.2 17 2.6"/> <path d="M24 12.5c4.4-2.4 10-3.2 17-2.6v26.6c-7-.6-12.6.2-17 2.6z"/> <path d="M11 17c3.4-.2 6.4.2 9 1.2M11 22.5c3.4-.2 6.4.2 9 1.2M11 28c2.4 0 4.4.2 6 .6"/> <path d="M29 8.6v12.8l3-2.4 3 2.4V9"/></svg>
-<text class="ink mono" x="652" y="817.0" font-size="14.5">session-log</text>
-<text class="mute" x="652" y="836.0" font-size="12.5">把讨论和评审过程结构化地记进仓库</text>
-<path class="ln" d="M540 857.0C570 857.0 570 873.0 590 873.0"/>
-<svg class="ico" x="600" y="853.0" width="40" height="40" viewBox="0 0 48 48"><rect class="ac" x="15" y="6" width="10" height="5.5" rx="1.5"/> <path d="M14 9H9.5a1.5 1.5 0 0 0-1.5 1.5v28A1.5 1.5 0 0 0 9.5 40h21a1.5 1.5 0 0 0 1.5-1.5V30"/> <path d="M26 9h4.5a1.5 1.5 0 0 1 1.5 1.5v6"/> <rect x="14" y="6.5" width="12" height="5" rx="1.5"/> <path d="M13 19.5l1.8 1.8 3.2-3.4M21.5 20h5"/> <path d="M13 27.5l1.8 1.8 3.2-3.4M21.5 28h4"/> <path d="M13 34.5h3.5"/> <path d="M28 23h14M37.5 18.5L42 23l-4.5 4.5"/></svg>
-<text class="ink mono" x="652" y="871.0" font-size="14.5">handoff</text>
-<text class="mute" x="652" y="890.0" font-size="12.5">用户离开或挪到云端时怎样交接</text>
-<path class="ln" d="M540 857.0C570 857.0 570 927.0 590 927.0"/>
-<svg class="ico" x="600" y="907.0" width="40" height="40" viewBox="0 0 48 48"><circle class="ac" cx="26" cy="31" r="7.5"/> <path d="M14 33.5h-1.5C8.4 33.5 5.5 30.6 5.5 27c0-3.4 2.6-6.2 6-6.5.6-5.4 5-9.5 10.5-9.5 4.4 0 8.2 2.6 9.8 6.5 1-.4 2-.5 3.2-.5 4.6 0 8.4 3.6 8.4 8.2 0 4.4-3.6 8-8 8.3"/> <circle cx="25" cy="32" r="3"/> <path d="M25 24.5v2.3M25 37.2v2.3M17.5 32h2.3M30.2 32h2.3M19.7 26.7l1.6 1.6M28.7 35.7l1.6 1.6M19.7 37.3l1.6-1.6M28.7 28.3l1.6-1.6"/></svg>
-<text class="ink mono" x="652" y="925.0" font-size="14.5">cloud-setup</text>
-<text class="mute" x="652" y="944.0" font-size="12.5">云端会话里保持工具可用</text>
-<path class="ln" d="M196 668.0C213.0 668.0 213.0 1127.0 238 1127.0"/>
-<text class="ink serif" x="250" y="1133.0" font-size="18">研究与论文</text>
-<text class="mute" x="250" y="1155.0" font-size="12.5">质疑设计、写报告和论文时</text>
-<path class="ln" d="M358 1127.0H540"/>
-<path class="ln" d="M540 1127.0C570 1127.0 570 999.0 590 999.0"/>
-<svg class="ico" x="600" y="979.0" width="40" height="40" viewBox="0 0 48 48"><path class="ac" d="M21 26h10v9.5a5 5 0 0 1-10 0z"/> <path d="M20 9.5h12"/> <path d="M22 9.5v26a4 4 0 0 0 8 0v-26"/> <path d="M22 24.5h8"/> <circle cx="25" cy="30" r=".9"/> <circle cx="27.4" cy="34.2" r=".9"/> <path d="M35.5 11.5c.4-2.6 2.4-4 4.6-4 2.4 0 4.2 1.6 4.2 3.8 0 3-3.8 3.4-3.8 6.4"/> <circle cx="40.5" cy="21.6" r=".4"/></svg>
-<text class="ink mono" x="652" y="997.0" font-size="14.5">doubt-to-experiment</text>
-<text class="mute" x="652" y="1016.0" font-size="12.5">用实验回答对设计的质疑</text>
-<path class="ln" d="M540 1127.0C570 1127.0 570 1053.0 590 1053.0"/>
-<svg class="ico" x="600" y="1033.0" width="40" height="40" viewBox="0 0 48 48"><path class="ac" d="M26 9.5l13 4.5v10.5c0 7.8-5.4 13.4-13 16.5-7.6-3.1-13-8.7-13-16.5V14z"/> <path d="M24 7l14 4.8v11c0 8.4-5.8 14.4-14 17.7-8.2-3.3-14-9.3-14-17.7v-11z"/> <path d="M17.5 23.5l4.6 4.6 8.6-9"/></svg>
-<text class="ink mono" x="652" y="1051.0" font-size="14.5">verification-gate</text>
-<text class="mute" x="652" y="1070.0" font-size="12.5">给大模型参与推理的系统加硬性核验</text>
-<path class="ln" d="M540 1127.0C570 1127.0 570 1107.0 590 1107.0"/>
-<svg class="ico" x="600" y="1087.0" width="40" height="40" viewBox="0 0 48 48"><rect class="ac" x="13" y="20" width="26" height="7.5" rx="1.5"/> <path d="M8 40h32"/> <rect x="9" y="31.5" width="28" height="8.5" rx="1.5"/> <rect x="12" y="21" width="26" height="7.5" rx="1.5"/> <path d="M14 13.5l20.6-5.2 1.9 7.4-20.6 5.2z"/> <path d="M14 35.7h6M17 24.7h5"/></svg>
-<text class="ink mono" x="652" y="1105.0" font-size="14.5">literature-scan</text>
-<text class="mute" x="652" y="1124.0" font-size="12.5">改方向或写论文之前做一轮有据可查…</text>
-<path class="ln" d="M540 1127.0C570 1127.0 570 1161.0 590 1161.0"/>
-<svg class="ico" x="600" y="1141.0" width="40" height="40" viewBox="0 0 48 48"><ellipse class="ac" cx="22" cy="22" rx="9.5" ry="5"/> <path d="M9 6.5h17l7 7v27.5H9z"/> <path d="M26 6.5v7h7"/> <path d="M14 15h7M14 22h12M14 29h12M14 35h6"/> <path d="M12.5 22.6c.6-3.6 5.4-5.4 10.4-5 5.2.4 8.2 2.6 7.6 5.2-.6 2.8-6 4-11 3.4-3.6-.4-6.6-1.6-7-3.6"/> <path d="M36 30l5.5-5.5 2 2L38 32l-2.8.8z"/></svg>
-<text class="ink mono" x="652" y="1159.0" font-size="14.5">research-doc-review</text>
-<text class="mute" x="652" y="1178.0" font-size="12.5">评审科研项目文档</text>
-<path class="ln" d="M540 1127.0C570 1127.0 570 1215.0 590 1215.0"/>
-<svg class="ico" x="600" y="1195.0" width="40" height="40" viewBox="0 0 48 48"><rect class="ac" x="15" y="27" width="20" height="10" rx="1.5"/> <rect x="9" y="5.5" width="28" height="36" rx="2"/> <path d="M19.5 11.5h-6l3.6 4.2-3.6 4.2h6"/> <path d="M23 14h9M23 18h6"/> <path d="M14 26v10h18"/> <path d="M15 34c3-.4 4.6-5.6 7.4-5.6 2.6 0 3.4 3.6 5.8 3.6 1.6 0 2.6-1.6 3.4-3"/></svg>
-<text class="ink mono" x="652" y="1213.0" font-size="14.5">latex-report</text>
-<text class="mute" x="652" y="1232.0" font-size="12.5">把研究报告排成 LaTeX 并渲…</text>
-<path class="ln" d="M540 1127.0C570 1127.0 570 1269.0 590 1269.0"/>
-<svg class="ico" x="600" y="1249.0" width="40" height="40" viewBox="0 0 48 48"><rect class="ac" x="28" y="13" width="16" height="27" rx="1.5"/> <rect x="4.5" y="8" width="15" height="25" rx="1.5"/> <path d="M8 14h8M8 18.5h8M8 23h5"/> <path d="M20.5 22c2.4-.4 3.8-.4 5.6 0M24 19.6l2.2 2.4L24 24.4"/> <rect x="27" y="12" width="16" height="27" rx="1.5"/> <path d="M30 16.5h10"/> <path d="M30 21h4M30 25h4M30 29h4M30 33h4M36 21h4M36 25h4M36 29h4"/></svg>
-<text class="ink mono" x="652" y="1267.0" font-size="14.5">report-to-paper</text>
-<text class="mute" x="652" y="1286.0" font-size="12.5">把已完成的研究报告改写成论文稿</text>
+<svg class="tree" viewBox="0 0 1020 1220" role="img" aria-label="RnDStack 技能树，16/66 个技能，44 个灰格">
+<text class="ink serif" x="32" y="50" font-size="24">RnDStack 技能树</text>
+<text class="clay serif" x="228" y="50" font-size="22">16<tspan class="mute" font-size="14">/66　另有 44 个灰格</tspan></text>
+<rect class="card" x="24" y="76" width="972" height="56" rx="14"/>
+<text class="ink serif" x="40" y="110" font-size="18">T0 入口</text>
+<svg class="ico" x="222" y="88" width="32" height="32" viewBox="0 0 48 48"><ellipse class="ac" cx="25" cy="38" rx="13" ry="4.5"/> <path d="M7 38.5c5.5-1.2 11-1.6 17-1.5s11.6.6 17 1.6"/> <path d="M24 37c.2-6.5-.3-12.2-1.4-17"/> <path d="M22.8 24c-4.8.6-9.4-2.4-10.6-7.6 5.4-.6 9.6 2.4 10.6 7.6z"/> <path d="M23 19.6c.8-5.2 5-8.8 10.8-8.6-.4 5.6-4.8 9.2-10.8 8.6z"/></svg>
+<text class="ink mono" x="262" y="109" font-size="14">start</text>
+<svg class="ico" x="335.2" y="88" width="32" height="32" viewBox="0 0 48 48"><circle class="ac" cx="37.5" cy="36.5" r="5.5"/> <circle cx="10" cy="11" r="3.2"/> <path d="M13.2 11.4c8 .6 15.6 1.6 15.4 6.2-.2 4.8-16.6 3.4-16.8 9 0 5 10.4 6.6 18.6 8.6"/> <circle cx="36" cy="35.6" r="3.2"/> <path d="M27 10l2.2 1.6-2 1.8"/></svg>
+<text class="ink mono" x="375.2" y="109" font-size="14">flow</text>
+<text class="mute" x="604" y="109" font-size="13">判断在第几阶段，送进对应的连招</text>
+<text class="ink serif" x="222" y="162" font-size="16">T1 被动</text>
+<text class="mute" x="222" y="182" font-size="12">无硬前置，各阶段常驻</text>
+<text class="ink serif" x="410" y="162" font-size="16">T2 主动</text>
+<text class="mute" x="410" y="182" font-size="12">要一个阶段产物才解锁</text>
+<text class="ink serif" x="798" y="162" font-size="16">T3 进阶</text>
+<text class="mute" x="798" y="182" font-size="12">要前一招的产物，收束一套连招</text>
+<path class="ln" d="M32 198H988"/>
+<text class="ink serif" x="32" y="228" font-size="17">主线·流程</text>
+<text class="clay mono" x="32" y="248" font-size="12">4/10</text>
+<text class="mute" x="32" y="268" font-size="12">从想法到交付的骨架，</text>
+<text class="mute" x="32" y="284" font-size="12">各阶段由人把关的那一步</text>
+<svg class="ico" x="222" y="211" width="24" height="24" viewBox="0 0 48 48"><circle class="ac" cx="31" cy="29" r="7.5"/> <path d="M11 6.5h15l7 7v6"/> <path d="M26 6.5v7h7"/> <path d="M11 6.5v33h11"/> <path d="M15.5 16h7M15.5 21.5h9M15.5 27h4"/> <circle cx="30" cy="30" r="7"/> <path d="M35.2 35.2l6.3 6.3"/></svg>
+<text class="ink mono" x="252" y="228" font-size="12">evidence-first</text>
+<circle class="slot" cx="235" cy="258" r="7"/>
+<text class="mute mono" x="252" y="262" font-size="12">scope-guard</text>
+<circle class="slot" cx="235" cy="292" r="7"/>
+<text class="mute mono" x="252" y="296" font-size="12">cost-estimate</text>
+<circle class="slot" cx="423" cy="224" r="7"/>
+<text class="mute mono" x="440" y="228" font-size="12">spike</text>
+<svg class="ico" x="604" y="211" width="24" height="24" viewBox="0 0 48 48"><rect class="ac" x="21" y="15" width="19" height="26" rx="2"/> <path d="M8 31V7.5A1.5 1.5 0 0 1 9.5 6H27v4"/> <path d="M14 36V12.5a1.5 1.5 0 0 1 1.5-1.5H33v3"/> <rect x="20" y="14" width="19" height="26" rx="2"/> <path d="M24.5 21.5h10M24.5 26.5h10M24.5 31.5h6"/></svg>
+<text class="ink mono" x="634" y="228" font-size="12">consolidate-spec</text>
+<circle class="slot" cx="423" cy="258" r="7"/>
+<text class="mute mono" x="440" y="262" font-size="12">root-cause</text>
+<circle class="slot" cx="617" cy="258" r="7"/>
+<text class="mute mono" x="634" y="262" font-size="12">review-triage</text>
+<circle class="slot" cx="811" cy="224" r="7"/>
+<text class="mute mono" x="828" y="228" font-size="12">release-gate</text>
+<path class="ln" d="M32 318H988"/>
+<text class="ink serif" x="32" y="348" font-size="17">协作与决策</text>
+<text class="clay mono" x="32" y="368" font-size="12">2/6</text>
+<text class="mute" x="32" y="388" font-size="12">谁来定、人不在时怎么办、</text>
+<text class="mute" x="32" y="404" font-size="12">假设和变更怎么管</text>
+<svg class="ico" x="222" y="331" width="24" height="24" viewBox="0 0 48 48"><path class="ac" d="M25 9h13l4 4-4 4H25z"/> <path d="M24 42V6"/> <path d="M24 10h13l3.6 3.6L37 17.2H24"/> <path d="M24 21H12l-3.6 3.6L12 28.2h12"/> <path d="M17 42c2.6-.8 11.4-.8 14 0"/></svg>
+<text class="ink mono" x="252" y="348" font-size="12">decision-gate</text>
+<circle class="slot" cx="235" cy="378" r="7"/>
+<text class="mute mono" x="252" y="382" font-size="12">assumption-ledger</text>
+<circle class="slot" cx="235" cy="412" r="7"/>
+<text class="mute mono" x="252" y="416" font-size="12">glossary</text>
+<svg class="ico" x="410" y="331" width="24" height="24" viewBox="0 0 48 48"><rect class="ac" x="15" y="6" width="10" height="5.5" rx="1.5"/> <path d="M14 9H9.5a1.5 1.5 0 0 0-1.5 1.5v28A1.5 1.5 0 0 0 9.5 40h21a1.5 1.5 0 0 0 1.5-1.5V30"/> <path d="M26 9h4.5a1.5 1.5 0 0 1 1.5 1.5v6"/> <rect x="14" y="6.5" width="12" height="5" rx="1.5"/> <path d="M13 19.5l1.8 1.8 3.2-3.4M21.5 20h5"/> <path d="M13 27.5l1.8 1.8 3.2-3.4M21.5 28h4"/> <path d="M13 34.5h3.5"/> <path d="M28 23h14M37.5 18.5L42 23l-4.5 4.5"/></svg>
+<text class="ink mono" x="440" y="348" font-size="12">handoff</text>
+<circle class="slot" cx="617" cy="344" r="7"/>
+<text class="mute mono" x="634" y="348" font-size="12">change-request</text>
+<circle class="slot" cx="423" cy="378" r="7"/>
+<text class="mute mono" x="440" y="382" font-size="12">risk-register</text>
+<path class="ln" d="M32 438H988"/>
+<text class="ink serif" x="32" y="468" font-size="17">代理编排</text>
+<text class="clay mono" x="32" y="488" font-size="12">1/5</text>
+<text class="mute" x="32" y="508" font-size="12">把活交给子代理时怎样切分、</text>
+<text class="mute" x="32" y="524" font-size="12">并行、验收、止损</text>
+<circle class="slot" cx="235" cy="464" r="7"/>
+<text class="mute mono" x="252" y="468" font-size="12">model-routing</text>
+<svg class="ico" x="410" y="451" width="24" height="24" viewBox="0 0 48 48"><circle class="ac" cx="35" cy="34" r="7.5"/> <path d="M7 16.5l14-6.5 14 6.5v9"/> <path d="M7 16.5v15.5l14 6.5 5-2.3"/> <path d="M7 16.5l14 6.5 14-6.5"/> <path d="M21 23v15.5"/> <path d="M14 13.2l14 6.5"/> <path d="M30.5 34.5l3 3 6-6.5"/></svg>
+<text class="ink mono" x="440" y="468" font-size="12">delegate-verify</text>
+<circle class="slot" cx="617" cy="464" r="7"/>
+<text class="mute mono" x="634" y="468" font-size="12">review-panel</text>
+<circle class="slot" cx="423" cy="498" r="7"/>
+<text class="mute mono" x="440" y="502" font-size="12">long-run-guard</text>
+<circle class="slot" cx="811" cy="464" r="7"/>
+<text class="mute mono" x="828" y="468" font-size="12">merge-arbiter</text>
+<path class="ln" d="M32 558H988"/>
+<text class="ink serif" x="32" y="588" font-size="17">研究方法</text>
+<text class="clay mono" x="32" y="608" font-size="12">3/12</text>
+<text class="mute" x="32" y="628" font-size="12">质疑设计、做实验、对结论负责</text>
+<circle class="slot" cx="235" cy="584" r="7"/>
+<text class="mute mono" x="252" y="588" font-size="12">experiment-log</text>
+<circle class="slot" cx="235" cy="618" r="7"/>
+<text class="mute mono" x="252" y="622" font-size="12">data-provenance</text>
+<circle class="slot" cx="423" cy="584" r="7"/>
+<text class="mute mono" x="440" y="588" font-size="12">research-question</text>
+<svg class="ico" x="604" y="571" width="24" height="24" viewBox="0 0 48 48"><rect class="ac" x="13" y="20" width="26" height="7.5" rx="1.5"/> <path d="M8 40h32"/> <rect x="9" y="31.5" width="28" height="8.5" rx="1.5"/> <rect x="12" y="21" width="26" height="7.5" rx="1.5"/> <path d="M14 13.5l20.6-5.2 1.9 7.4-20.6 5.2z"/> <path d="M14 35.7h6M17 24.7h5"/></svg>
+<text class="ink mono" x="634" y="588" font-size="12">literature-scan</text>
+<circle class="slot" cx="423" cy="618" r="7"/>
+<text class="mute mono" x="440" y="622" font-size="12">baseline-first</text>
+<svg class="ico" x="604" y="605" width="24" height="24" viewBox="0 0 48 48"><path class="ac" d="M21 26h10v9.5a5 5 0 0 1-10 0z"/> <path d="M20 9.5h12"/> <path d="M22 9.5v26a4 4 0 0 0 8 0v-26"/> <path d="M22 24.5h8"/> <circle cx="25" cy="30" r=".9"/> <circle cx="27.4" cy="34.2" r=".9"/> <path d="M35.5 11.5c.4-2.6 2.4-4 4.6-4 2.4 0 4.2 1.6 4.2 3.8 0 3-3.8 3.4-3.8 6.4"/> <circle cx="40.5" cy="21.6" r=".4"/></svg>
+<text class="ink mono" x="634" y="622" font-size="12">doubt-to-experiment</text>
+<svg class="ico" x="410" y="639" width="24" height="24" viewBox="0 0 48 48"><path class="ac" d="M26 9.5l13 4.5v10.5c0 7.8-5.4 13.4-13 16.5-7.6-3.1-13-8.7-13-16.5V14z"/> <path d="M24 7l14 4.8v11c0 8.4-5.8 14.4-14 17.7-8.2-3.3-14-9.3-14-17.7v-11z"/> <path d="M17.5 23.5l4.6 4.6 8.6-9"/></svg>
+<text class="ink mono" x="440" y="656" font-size="12">verification-gate</text>
+<circle class="slot" cx="617" cy="652" r="7"/>
+<text class="mute mono" x="634" y="656" font-size="12">stats-check</text>
+<circle class="slot" cx="423" cy="686" r="7"/>
+<text class="mute mono" x="440" y="690" font-size="12">leakage-check</text>
+<circle class="slot" cx="617" cy="686" r="7"/>
+<text class="mute mono" x="634" y="690" font-size="12">field-test</text>
+<circle class="slot" cx="811" cy="584" r="7"/>
+<text class="mute mono" x="828" y="588" font-size="12">negative-result</text>
+<circle class="slot" cx="811" cy="618" r="7"/>
+<text class="mute mono" x="828" y="622" font-size="12">repro-package</text>
+<path class="ln" d="M32 712H988"/>
+<text class="ink serif" x="32" y="742" font-size="17">写作与发表</text>
+<text class="clay mono" x="32" y="762" font-size="12">2/8</text>
+<text class="mute" x="32" y="782" font-size="12">把结果写成报告和论文，</text>
+<text class="mute" x="32" y="798" font-size="12">投出去再改回来</text>
+<circle class="slot" cx="235" cy="738" r="7"/>
+<text class="mute mono" x="252" y="742" font-size="12">figure-from-script</text>
+<circle class="slot" cx="423" cy="738" r="7"/>
+<text class="mute mono" x="440" y="742" font-size="12">report-writing</text>
+<circle class="slot" cx="617" cy="738" r="7"/>
+<text class="mute mono" x="634" y="742" font-size="12">bilingual-sync</text>
+<svg class="ico" x="798" y="725" width="24" height="24" viewBox="0 0 48 48"><rect class="ac" x="28" y="13" width="16" height="27" rx="1.5"/> <rect x="4.5" y="8" width="15" height="25" rx="1.5"/> <path d="M8 14h8M8 18.5h8M8 23h5"/> <path d="M20.5 22c2.4-.4 3.8-.4 5.6 0M24 19.6l2.2 2.4L24 24.4"/> <rect x="27" y="12" width="16" height="27" rx="1.5"/> <path d="M30 16.5h10"/> <path d="M30 21h4M30 25h4M30 29h4M30 33h4M36 21h4M36 25h4M36 29h4"/></svg>
+<text class="ink mono" x="828" y="742" font-size="12">report-to-paper</text>
+<svg class="ico" x="798" y="759" width="24" height="24" viewBox="0 0 48 48"><rect class="ac" x="15" y="27" width="20" height="10" rx="1.5"/> <rect x="9" y="5.5" width="28" height="36" rx="2"/> <path d="M19.5 11.5h-6l3.6 4.2-3.6 4.2h6"/> <path d="M23 14h9M23 18h6"/> <path d="M14 26v10h18"/> <path d="M15 34c3-.4 4.6-5.6 7.4-5.6 2.6 0 3.4 3.6 5.8 3.6 1.6 0 2.6-1.6 3.4-3"/></svg>
+<text class="ink mono" x="828" y="776" font-size="12">latex-report</text>
+<circle class="slot" cx="811" cy="806" r="7"/>
+<text class="mute mono" x="828" y="810" font-size="12">slides-from-report</text>
+<circle class="slot" cx="811" cy="840" r="7"/>
+<text class="mute mono" x="828" y="844" font-size="12">submission-check</text>
+<circle class="slot" cx="811" cy="874" r="7"/>
+<text class="mute mono" x="828" y="878" font-size="12">rebuttal</text>
+<path class="ln" d="M32 900H988"/>
+<text class="ink serif" x="32" y="930" font-size="17">科研项目</text>
+<text class="clay mono" x="32" y="950" font-size="12">1/9</text>
+<text class="mute" x="32" y="970" font-size="12">立项、中期、结题、成果</text>
+<circle class="slot" cx="235" cy="926" r="7"/>
+<text class="mute mono" x="252" y="930" font-size="12">prior-work-ledger</text>
+<circle class="slot" cx="423" cy="926" r="7"/>
+<text class="mute mono" x="440" y="930" font-size="12">proposal-draft</text>
+<circle class="slot" cx="617" cy="926" r="7"/>
+<text class="mute mono" x="634" y="930" font-size="12">metric-plan</text>
+<svg class="ico" x="410" y="947" width="24" height="24" viewBox="0 0 48 48"><ellipse class="ac" cx="22" cy="22" rx="9.5" ry="5"/> <path d="M9 6.5h17l7 7v27.5H9z"/> <path d="M26 6.5v7h7"/> <path d="M14 15h7M14 22h12M14 29h12M14 35h6"/> <path d="M12.5 22.6c.6-3.6 5.4-5.4 10.4-5 5.2.4 8.2 2.6 7.6 5.2-.6 2.8-6 4-11 3.4-3.6-.4-6.6-1.6-7-3.6"/> <path d="M36 30l5.5-5.5 2 2L38 32l-2.8.8z"/></svg>
+<text class="ink mono" x="440" y="964" font-size="12">research-doc-review</text>
+<circle class="slot" cx="617" cy="960" r="7"/>
+<text class="mute mono" x="634" y="964" font-size="12">progress-report</text>
+<circle class="slot" cx="423" cy="994" r="7"/>
+<text class="mute mono" x="440" y="998" font-size="12">test-report</text>
+<circle class="slot" cx="617" cy="994" r="7"/>
+<text class="mute mono" x="634" y="998" font-size="12">ip-disclosure</text>
+<circle class="slot" cx="811" cy="926" r="7"/>
+<text class="mute mono" x="828" y="930" font-size="12">milestone-review</text>
+<circle class="slot" cx="811" cy="960" r="7"/>
+<text class="mute mono" x="828" y="964" font-size="12">acceptance-pack</text>
+<path class="ln" d="M32 1020H988"/>
+<text class="ink serif" x="32" y="1050" font-size="17">沉淀与记忆</text>
+<text class="clay mono" x="32" y="1070" font-size="12">2/6</text>
+<text class="mute" x="32" y="1090" font-size="12">把经验写成规则，让规则保持新鲜</text>
+<svg class="ico" x="222" y="1033" width="24" height="24" viewBox="0 0 48 48"><path class="ac" d="M30 8h6v14l-3-2.4-3 2.4z"/> <path d="M24 12.5c-4.4-2.4-10-3.2-17-2.6v26.6c7-.6 12.6.2 17 2.6"/> <path d="M24 12.5c4.4-2.4 10-3.2 17-2.6v26.6c-7-.6-12.6.2-17 2.6z"/> <path d="M11 17c3.4-.2 6.4.2 9 1.2M11 22.5c3.4-.2 6.4.2 9 1.2M11 28c2.4 0 4.4.2 6 .6"/> <path d="M29 8.6v12.8l3-2.4 3 2.4V9"/></svg>
+<text class="ink mono" x="252" y="1050" font-size="12">session-log</text>
+<circle class="slot" cx="235" cy="1080" r="7"/>
+<text class="mute mono" x="252" y="1084" font-size="12">decision-record</text>
+<circle class="slot" cx="423" cy="1046" r="7"/>
+<text class="mute mono" x="440" y="1050" font-size="12">incident-review</text>
+<circle class="slot" cx="617" cy="1046" r="7"/>
+<text class="mute mono" x="634" y="1050" font-size="12">project-memory</text>
+<svg class="ico" x="798" y="1033" width="24" height="24" viewBox="0 0 48 48"><path class="ac" d="M8.5 31c1-4.6 4.8-7.6 9.5-7.6s8.4 3 9.4 7.6c.6 4.8-3.6 8-9.4 8s-10-3.2-9.5-8z"/> <path d="M18 21.5c-6 0-10.5 4.6-10.5 9.8 0 5.4 4.6 8.7 10.5 8.7s10.5-3.3 10.5-8.7c0-5.2-4.5-9.8-10.5-9.8z"/> <path d="M16 21.7V14h4v7.7"/> <path d="M18 14c0-4 3-6.5 7.5-6.5 4.8 0 8.4 2.8 11.5 8.5"/> <path d="M39 25.5c-1.6 2.6-2.4 4.2-2.4 5.4a2.4 2.4 0 0 0 4.8 0c0-1.2-.8-2.8-2.4-5.4z"/></svg>
+<text class="ink mono" x="828" y="1050" font-size="12">distill</text>
+<circle class="slot" cx="811" cy="1080" r="7"/>
+<text class="mute mono" x="828" y="1084" font-size="12">skill-audit</text>
+<path class="ln" d="M32 1106H988"/>
+<text class="ink serif" x="32" y="1136" font-size="17">环境与工具</text>
+<text class="clay mono" x="32" y="1156" font-size="12">1/4</text>
+<text class="mute" x="32" y="1176" font-size="12">安装、云端、平台和仓库约定</text>
+<circle class="slot" cx="235" cy="1132" r="7"/>
+<text class="mute mono" x="252" y="1136" font-size="12">secrets-hygiene</text>
+<svg class="ico" x="410" y="1119" width="24" height="24" viewBox="0 0 48 48"><circle class="ac" cx="26" cy="31" r="7.5"/> <path d="M14 33.5h-1.5C8.4 33.5 5.5 30.6 5.5 27c0-3.4 2.6-6.2 6-6.5.6-5.4 5-9.5 10.5-9.5 4.4 0 8.2 2.6 9.8 6.5 1-.4 2-.5 3.2-.5 4.6 0 8.4 3.6 8.4 8.2 0 4.4-3.6 8-8 8.3"/> <circle cx="25" cy="32" r="3"/> <path d="M25 24.5v2.3M25 37.2v2.3M17.5 32h2.3M30.2 32h2.3M19.7 26.7l1.6 1.6M28.7 35.7l1.6 1.6M19.7 37.3l1.6-1.6M28.7 28.3l1.6-1.6"/></svg>
+<text class="ink mono" x="440" y="1136" font-size="12">cloud-setup</text>
+<circle class="slot" cx="617" cy="1132" r="7"/>
+<text class="mute mono" x="634" y="1136" font-size="12">platform-install</text>
+<circle class="slot" cx="423" cy="1166" r="7"/>
+<text class="mute mono" x="440" y="1170" font-size="12">repo-bootstrap</text>
+<path class="ln" d="M32 1192H988"/>
 </svg>
     </figure>
     <div class="groups">
       <div class="group">
-        <h3>入口<small>从这里开始</small></h3>
+        <h3>主线·流程<small>从想法到交付的骨架，各阶段由人把关的那一步</small></h3>
         <div class="skills">
-          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/start/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="ac" cx="25" cy="38" rx="13" ry="4.5"/> <path d="M7 38.5c5.5-1.2 11-1.6 17-1.5s11.6.6 17 1.6"/> <path d="M24 37c.2-6.5-.3-12.2-1.4-17"/> <path d="M22.8 24c-4.8.6-9.4-2.4-10.6-7.6 5.4-.6 9.6 2.4 10.6 7.6z"/> <path d="M23 19.6c.8-5.2 5-8.8 10.8-8.6-.4 5.6-4.8 9.2-10.8 8.6z"/></svg><div><b>start</b><p>一键启动：显示技能树，查前提，判断项目在哪个阶段，接上会话记录，直接进入该阶段的技能。</p></div></a>
-          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/flow/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="ac" cx="37.5" cy="36.5" r="5.5"/> <circle cx="10" cy="11" r="3.2"/> <path d="M13.2 11.4c8 .6 15.6 1.6 15.4 6.2-.2 4.8-16.6 3.4-16.8 9 0 5 10.4 6.6 18.6 8.6"/> <circle cx="36" cy="35.6" r="3.2"/> <path d="M27 10l2.2 1.6-2 1.8"/></svg><div><b>flow</b><p>总流程：从想法到交付的阶段、每个阶段用哪个工具。</p></div></a>
+          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/start/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="ac" cx="25" cy="38" rx="13" ry="4.5"/> <path d="M7 38.5c5.5-1.2 11-1.6 17-1.5s11.6.6 17 1.6"/> <path d="M24 37c.2-6.5-.3-12.2-1.4-17"/> <path d="M22.8 24c-4.8.6-9.4-2.4-10.6-7.6 5.4-.6 9.6 2.4 10.6 7.6z"/> <path d="M23 19.6c.8-5.2 5-8.8 10.8-8.6-.4 5.6-4.8 9.2-10.8 8.6z"/></svg><div><b>start</b><i>T0 入口 · 入口</i><p>一键启动：显示技能树，查前提，判断项目在哪个阶段，接上会话记录，直接进入该阶段的技能。</p></div></a>
+          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/flow/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="ac" cx="37.5" cy="36.5" r="5.5"/> <circle cx="10" cy="11" r="3.2"/> <path d="M13.2 11.4c8 .6 15.6 1.6 15.4 6.2-.2 4.8-16.6 3.4-16.8 9 0 5 10.4 6.6 18.6 8.6"/> <circle cx="36" cy="35.6" r="3.2"/> <path d="M27 10l2.2 1.6-2 1.8"/></svg><div><b>flow</b><i>T0 入口 · 入口</i><p>总流程：从想法到交付的阶段、每个阶段用哪个工具。</p></div></a>
+          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/evidence-first/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="ac" cx="31" cy="29" r="7.5"/> <path d="M11 6.5h15l7 7v6"/> <path d="M26 6.5v7h7"/> <path d="M11 6.5v33h11"/> <path d="M15.5 16h7M15.5 21.5h9M15.5 27h4"/> <circle cx="30" cy="30" r="7"/> <path d="M35.2 35.2l6.3 6.3"/></svg><div><b>evidence-first</b><i>T1 被动 · 2 事实核对</i><p>设计依赖外部接口时，先读真实代码并标注依据。</p></div></a>
+          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/consolidate-spec/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="21" y="15" width="19" height="26" rx="2"/> <path d="M8 31V7.5A1.5 1.5 0 0 1 9.5 6H27v4"/> <path d="M14 36V12.5a1.5 1.5 0 0 1 1.5-1.5H33v3"/> <rect x="20" y="14" width="19" height="26" rx="2"/> <path d="M24.5 21.5h10M24.5 26.5h10M24.5 31.5h6"/></svg><div><b>consolidate-spec</b><i>T2 主动 · 4 定稿</i><p>评审后把设计文档合并成单一正文并存档评审记录。</p></div></a>
+          <p class="slots">灰格：<span title="实现中发现范围在长时，停下来记账并留给关口">scope-guard</span><span title="重操作前估时间和用量，定止损点">cost-estimate</span><span title="限时预研：只回答一个问题，交结论不交代码">spike</span><span title="排障：复现、缩小、二分、找到根因再修">root-cause</span><span title="多个审查来源的发现去重、分级、定谁修">review-triage</span><span title="交付前的人工关口：写明验证证据、没做的事、回滚办法">release-gate</span></p>
         </div>
       </div>
       <div class="group">
-        <h3>1 定题<small>gstack /office-hours、/spec</small></h3>
+        <h3>协作与决策<small>谁来定、人不在时怎么办、假设和变更怎么管</small></h3>
         <div class="skills">
-          <p class="none">这一阶段直接用 gstack /office-hours、/spec，RnDStack 不另加技能。</p>
+          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/decision-gate/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M25 9h13l4 4-4 4H25z"/> <path d="M24 42V6"/> <path d="M24 10h13l3.6 3.6L37 17.2H24"/> <path d="M24 21H12l-3.6 3.6L12 28.2h12"/> <path d="M17 42c2.6-.8 11.4-.8 14 0"/></svg><div><b>decision-gate</b><i>T1 被动 · 3 评审</i><p>哪些事助手自己定，哪些必须用户拍板，怎么一次问清。</p></div></a>
+          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/handoff/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="15" y="6" width="10" height="5.5" rx="1.5"/> <path d="M14 9H9.5a1.5 1.5 0 0 0-1.5 1.5v28A1.5 1.5 0 0 0 9.5 40h21a1.5 1.5 0 0 0 1.5-1.5V30"/> <path d="M26 9h4.5a1.5 1.5 0 0 1 1.5 1.5v6"/> <rect x="14" y="6.5" width="12" height="5" rx="1.5"/> <path d="M13 19.5l1.8 1.8 3.2-3.4M21.5 20h5"/> <path d="M13 27.5l1.8 1.8 3.2-3.4M21.5 28h4"/> <path d="M13 34.5h3.5"/> <path d="M28 23h14M37.5 18.5L42 23l-4.5 4.5"/></svg><div><b>handoff</b><i>T2 主动 · 全程</i><p>用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单。</p></div></a>
+          <p class="slots">灰格：<span title="设计里的假设逐条登记，写明到期复核的时间和办法">assumption-ledger</span><span title="术语表：多份文件、多个代理用同一套叫法">glossary</span><span title="定稿后中途改需求：评估影响，判断退回哪个阶段">change-request</span><span title="风险登记，写明触发条件和应对">risk-register</span></p>
         </div>
       </div>
       <div class="group">
-        <h3>2 事实核对<small>pstack how、why</small></h3>
+        <h3>代理编排<small>把活交给子代理时怎样切分、并行、验收、止损</small></h3>
         <div class="skills">
-          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/evidence-first/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="ac" cx="31" cy="29" r="7.5"/> <path d="M11 6.5h15l7 7v6"/> <path d="M26 6.5v7h7"/> <path d="M11 6.5v33h11"/> <path d="M15.5 16h7M15.5 21.5h9M15.5 27h4"/> <circle cx="30" cy="30" r="7"/> <path d="M35.2 35.2l6.3 6.3"/></svg><div><b>evidence-first</b><p>设计依赖外部接口时，先读真实代码并标注依据。</p></div></a>
+          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/delegate-verify/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="ac" cx="35" cy="34" r="7.5"/> <path d="M7 16.5l14-6.5 14 6.5v9"/> <path d="M7 16.5v15.5l14 6.5 5-2.3"/> <path d="M7 16.5l14 6.5 14-6.5"/> <path d="M21 23v15.5"/> <path d="M14 13.2l14 6.5"/> <path d="M30.5 34.5l3 3 6-6.5"/></svg><div><b>delegate-verify</b><i>T2 主动 · 5 实现</i><p>把实现交给子代理时怎样切分、写任务说明和验收。</p></div></a>
+          <p class="slots">灰格：<span title="什么活用什么模型，什么时候要换模型交叉验证">model-routing</span><span title="按角度并行评审、各存一份、主持方裁决">review-panel</span><span title="无人值守的长时间运行：检查点、预算上限、止损条件">long-run-guard</span><span title="并行产出在内容上冲突时怎样裁决和合并">merge-arbiter</span></p>
         </div>
       </div>
       <div class="group">
-        <h3>3 评审<small>gstack /autoplan、/codex</small></h3>
+        <h3>研究方法<small>质疑设计、做实验、对结论负责</small></h3>
         <div class="skills">
-          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/decision-gate/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M25 9h13l4 4-4 4H25z"/> <path d="M24 42V6"/> <path d="M24 10h13l3.6 3.6L37 17.2H24"/> <path d="M24 21H12l-3.6 3.6L12 28.2h12"/> <path d="M17 42c2.6-.8 11.4-.8 14 0"/></svg><div><b>decision-gate</b><p>哪些事助手自己定，哪些必须用户拍板，怎么一次问清。</p></div></a>
+          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/literature-scan/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="13" y="20" width="26" height="7.5" rx="1.5"/> <path d="M8 40h32"/> <rect x="9" y="31.5" width="28" height="8.5" rx="1.5"/> <rect x="12" y="21" width="26" height="7.5" rx="1.5"/> <path d="M14 13.5l20.6-5.2 1.9 7.4-20.6 5.2z"/> <path d="M14 35.7h6M17 24.7h5"/></svg><div><b>literature-scan</b><i>T2 主动 · 1 定题</i><p>改方向或写论文之前做一轮有据可查的文献检索：分路检索、脚本逐条核对、综述与方向分开、“没找到”和“没有”分开写。</p></div></a>
+          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/doubt-to-experiment/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M21 26h10v9.5a5 5 0 0 1-10 0z"/> <path d="M20 9.5h12"/> <path d="M22 9.5v26a4 4 0 0 0 8 0v-26"/> <path d="M22 24.5h8"/> <circle cx="25" cy="30" r=".9"/> <circle cx="27.4" cy="34.2" r=".9"/> <path d="M35.5 11.5c.4-2.6 2.4-4 4.6-4 2.4 0 4.2 1.6 4.2 3.8 0 3-3.8 3.4-3.8 6.4"/> <circle cx="40.5" cy="21.6" r=".4"/></svg><div><b>doubt-to-experiment</b><i>T2 主动 · 3 评审</i><p>用实验回答对设计的质疑：预先登记、开发集与测试集分开、测试集只跑一次、报告加可调用代码。</p></div></a>
+          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/verification-gate/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M26 9.5l13 4.5v10.5c0 7.8-5.4 13.4-13 16.5-7.6-3.1-13-8.7-13-16.5V14z"/> <path d="M24 7l14 4.8v11c0 8.4-5.8 14.4-14 17.7-8.2-3.3-14-9.3-14-17.7v-11z"/> <path d="M17.5 23.5l4.6 4.6 8.6-9"/></svg><div><b>verification-gate</b><i>T2 主动 · 5 实现</i><p>给大模型参与推理的系统加硬性核验：模型只形式化和讲解，程序算结论，过确定性闸门，不过就不下结论；配重放命令和错误注入表。</p></div></a>
+          <p class="slots">灰格：<span title="每次运行记配置、种子、数据版本、结果和结论，失败也记">experiment-log</span><span title="数据来源、版本、划分和处理步骤写成数据卡">data-provenance</span><span title="把模糊课题收敛成可检验的问题和假设树，写明不研究什么">research-question</span><span title="先立最简单的基线和对照，再谈改进">baseline-first</span><span title="样本量、置信区间、多重比较、效应量的核对">stats-check</span><span title="评测集泄漏、数据污染、训练测试重叠的排查">leakage-check</span><span title="实物或现场测试的计划、记录，以及仿真与实测的差距">field-test</span><span title="负结果如实记录，按预先写好的停止规则收手">negative-result</span><span title="复现包：环境锁定、一键重跑、结果比对">repro-package</span></p>
         </div>
       </div>
       <div class="group">
-        <h3>4 定稿</h3>
+        <h3>写作与发表<small>把结果写成报告和论文，投出去再改回来</small></h3>
         <div class="skills">
-          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/consolidate-spec/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="21" y="15" width="19" height="26" rx="2"/> <path d="M8 31V7.5A1.5 1.5 0 0 1 9.5 6H27v4"/> <path d="M14 36V12.5a1.5 1.5 0 0 1 1.5-1.5H33v3"/> <rect x="20" y="14" width="19" height="26" rx="2"/> <path d="M24.5 21.5h10M24.5 26.5h10M24.5 31.5h6"/></svg><div><b>consolidate-spec</b><p>评审后把设计文档合并成单一正文并存档评审记录。</p></div></a>
+          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/report-to-paper/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="28" y="13" width="16" height="27" rx="1.5"/> <rect x="4.5" y="8" width="15" height="25" rx="1.5"/> <path d="M8 14h8M8 18.5h8M8 23h5"/> <path d="M20.5 22c2.4-.4 3.8-.4 5.6 0M24 19.6l2.2 2.4L24 24.4"/> <rect x="27" y="12" width="16" height="27" rx="1.5"/> <path d="M30 16.5h10"/> <path d="M30 21h4M30 25h4M30 29h4M30 33h4M36 21h4M36 25h4M36 29h4"/></svg><div><b>report-to-paper</b><i>T3 进阶 · 7 交付</i><p>把已完成的研究报告改写成论文稿：文献先查证再引用，对照原始结果文件审一致性，如实交代 AI 的参与。</p></div></a>
+          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/latex-report/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="15" y="27" width="20" height="10" rx="1.5"/> <rect x="9" y="5.5" width="28" height="36" rx="2"/> <path d="M19.5 11.5h-6l3.6 4.2-3.6 4.2h6"/> <path d="M23 14h9M23 18h6"/> <path d="M14 26v10h18"/> <path d="M15 34c3-.4 4.6-5.6 7.4-5.6 2.6 0 3.4 3.6 5.8 3.6 1.6 0 2.6-1.6 3.4-3"/></svg><div><b>latex-report</b><i>T3 进阶 · 7 交付</i><p>把研究报告排成 LaTeX 并渲染成 PDF：正本仍是 Markdown，转换不改数字，交付前做静态检查。</p></div></a>
+          <p class="slots">灰格：<span title="图表一律由脚本从结果文件生成，正文数字与图对账">figure-from-script</span><span title="研究报告的写法：结论分级、限定语、证据链">report-writing</span><span title="中英两版对照维护，不改数字和限定语">bilingual-sync</span><span title="汇报或答辩幻灯，每个数字指回报告">slides-from-report</span><span title="投稿前检查：格式、声明、AI 参与披露、补充材料">submission-check</span><span title="审稿意见逐条回复，改稿位置一一对应">rebuttal</span></p>
         </div>
       </div>
       <div class="group">
-        <h3>5 实现<small>pstack poteto-mode、tdd、architect、swarm</small></h3>
+        <h3>科研项目<small>立项、中期、结题、成果</small></h3>
         <div class="skills">
-          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/delegate-verify/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="ac" cx="35" cy="34" r="7.5"/> <path d="M7 16.5l14-6.5 14 6.5v9"/> <path d="M7 16.5v15.5l14 6.5 5-2.3"/> <path d="M7 16.5l14 6.5 14-6.5"/> <path d="M21 23v15.5"/> <path d="M14 13.2l14 6.5"/> <path d="M30.5 34.5l3 3 6-6.5"/></svg><div><b>delegate-verify</b><p>把实现交给子代理时怎样切分、写任务说明和验收。</p></div></a>
+          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/research-doc-review/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="ac" cx="22" cy="22" rx="9.5" ry="5"/> <path d="M9 6.5h17l7 7v27.5H9z"/> <path d="M26 6.5v7h7"/> <path d="M14 15h7M14 22h12M14 29h12M14 35h6"/> <path d="M12.5 22.6c.6-3.6 5.4-5.4 10.4-5 5.2.4 8.2 2.6 7.6 5.2-.6 2.8-6 4-11 3.4-3.6-.4-6.6-1.6-7-3.6"/> <path d="M36 30l5.5-5.5 2 2L38 32l-2.8.8z"/></svg><div><b>research-doc-review</b><i>T2 主动 · 3 评审</i><p>评审科研项目文档：论证、验证、跨文件一致性、前期继承、知识产权覆盖。</p></div></a>
+          <p class="slots">灰格：<span title="前期成果台账：哪些是继承的、出处在哪">prior-work-ledger</span><span title="申报书、立项书：指标可测，技术路线、进度、预算互相对得上">proposal-draft</span><span title="考核指标、测试方法、证据文件的对照表，立项时就定">metric-plan</span><span title="阶段报告：先写完成度和证据，再写计划">progress-report</span><span title="第三方能照着复测的测试报告">test-report</span><span title="专利交底书、软著材料：从创新点出发写保护范围">ip-disclosure</span><span title="中期检查：逐条对指标和证据，提前暴露缺口">milestone-review</span><span title="结题验收材料包，跨文件一致性核对">acceptance-pack</span></p>
         </div>
       </div>
       <div class="group">
-        <h3>6 检查<small>gstack /review、/qa；pstack interrogate、blast-radius</small></h3>
+        <h3>沉淀与记忆<small>把经验写成规则，让规则保持新鲜</small></h3>
         <div class="skills">
-          <p class="none">这一阶段直接用 gstack /review、/qa；pstack interrogate、blast-radius，RnDStack 不另加技能。</p>
+          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/session-log/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M30 8h6v14l-3-2.4-3 2.4z"/> <path d="M24 12.5c-4.4-2.4-10-3.2-17-2.6v26.6c7-.6 12.6.2 17 2.6"/> <path d="M24 12.5c4.4-2.4 10-3.2 17-2.6v26.6c-7-.6-12.6.2-17 2.6z"/> <path d="M11 17c3.4-.2 6.4.2 9 1.2M11 22.5c3.4-.2 6.4.2 9 1.2M11 28c2.4 0 4.4.2 6 .6"/> <path d="M29 8.6v12.8l3-2.4 3 2.4V9"/></svg><div><b>session-log</b><i>T1 被动 · 全程</i><p>把讨论和评审过程结构化地记进仓库。</p></div></a>
+          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/distill/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M8.5 31c1-4.6 4.8-7.6 9.5-7.6s8.4 3 9.4 7.6c.6 4.8-3.6 8-9.4 8s-10-3.2-9.5-8z"/> <path d="M18 21.5c-6 0-10.5 4.6-10.5 9.8 0 5.4 4.6 8.7 10.5 8.7s10.5-3.3 10.5-8.7c0-5.2-4.5-9.8-10.5-9.8z"/> <path d="M16 21.7V14h4v7.7"/> <path d="M18 14c0-4 3-6.5 7.5-6.5 4.8 0 8.4 2.8 11.5 8.5"/> <path d="M39 25.5c-1.6 2.6-2.4 4.2-2.4 5.4a2.4 2.4 0 0 0 4.8 0c0-1.2-.8-2.8-2.4-5.4z"/></svg><div><b>distill</b><i>T3 进阶 · 8 沉淀</i><p>把新的方法经验沉淀进这个仓库。</p></div></a>
+          <p class="slots">灰格：<span title="决策记录：为什么这样定、否决了什么">decision-record</span><span title="事故复盘，产出交给 distill">incident-review</span><span title="长期记忆和项目说明文件写什么、何时清理">project-memory</span><span title="按会话记录统计技能用量，落实“半年没用就删”">skill-audit</span></p>
         </div>
       </div>
       <div class="group">
-        <h3>7 交付<small>gstack /gstack-ship、/document-release</small></h3>
+        <h3>环境与工具<small>安装、云端、平台和仓库约定</small></h3>
         <div class="skills">
-          <p class="none">这一阶段直接用 gstack /gstack-ship、/document-release，RnDStack 不另加技能。</p>
+          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/cloud-setup/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="ac" cx="26" cy="31" r="7.5"/> <path d="M14 33.5h-1.5C8.4 33.5 5.5 30.6 5.5 27c0-3.4 2.6-6.2 6-6.5.6-5.4 5-9.5 10.5-9.5 4.4 0 8.2 2.6 9.8 6.5 1-.4 2-.5 3.2-.5 4.6 0 8.4 3.6 8.4 8.2 0 4.4-3.6 8-8 8.3"/> <circle cx="25" cy="32" r="3"/> <path d="M25 24.5v2.3M25 37.2v2.3M17.5 32h2.3M30.2 32h2.3M19.7 26.7l1.6 1.6M28.7 35.7l1.6 1.6M19.7 37.3l1.6-1.6M28.7 28.3l1.6-1.6"/></svg><div><b>cloud-setup</b><i>T2 主动 · 全程</i><p>云端会话里保持工具可用，以及常见问题的处理。</p></div></a>
+          <p class="slots">灰格：<span title="秘密和内部地址不进仓库：提交前扫描，泄漏后怎么办">secrets-hygiene</span><span title="在 WorkBuddy、DeepSeek Harness 等平台上安装并自检">platform-install</span><span title="新项目按约定建目录，让 start 能判断阶段">repo-bootstrap</span></p>
         </div>
       </div>
-      <div class="group">
-        <h3>8 沉淀<small>pstack reflect；gstack /retro</small></h3>
-        <div class="skills">
-          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/distill/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M8.5 31c1-4.6 4.8-7.6 9.5-7.6s8.4 3 9.4 7.6c.6 4.8-3.6 8-9.4 8s-10-3.2-9.5-8z"/> <path d="M18 21.5c-6 0-10.5 4.6-10.5 9.8 0 5.4 4.6 8.7 10.5 8.7s10.5-3.3 10.5-8.7c0-5.2-4.5-9.8-10.5-9.8z"/> <path d="M16 21.7V14h4v7.7"/> <path d="M18 14c0-4 3-6.5 7.5-6.5 4.8 0 8.4 2.8 11.5 8.5"/> <path d="M39 25.5c-1.6 2.6-2.4 4.2-2.4 5.4a2.4 2.4 0 0 0 4.8 0c0-1.2-.8-2.8-2.4-5.4z"/></svg><div><b>distill</b><p>把新的方法经验沉淀进这个仓库。</p></div></a>
-        </div>
-      </div>
-      <div class="group">
-        <h3>全程<small>哪个阶段都可能用到；pstack show-me-your-work、recall、ketchup</small></h3>
-        <div class="skills">
-          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/session-log/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M30 8h6v14l-3-2.4-3 2.4z"/> <path d="M24 12.5c-4.4-2.4-10-3.2-17-2.6v26.6c7-.6 12.6.2 17 2.6"/> <path d="M24 12.5c4.4-2.4 10-3.2 17-2.6v26.6c-7-.6-12.6.2-17 2.6z"/> <path d="M11 17c3.4-.2 6.4.2 9 1.2M11 22.5c3.4-.2 6.4.2 9 1.2M11 28c2.4 0 4.4.2 6 .6"/> <path d="M29 8.6v12.8l3-2.4 3 2.4V9"/></svg><div><b>session-log</b><p>把讨论和评审过程结构化地记进仓库。</p></div></a>
-          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/handoff/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="15" y="6" width="10" height="5.5" rx="1.5"/> <path d="M14 9H9.5a1.5 1.5 0 0 0-1.5 1.5v28A1.5 1.5 0 0 0 9.5 40h21a1.5 1.5 0 0 0 1.5-1.5V30"/> <path d="M26 9h4.5a1.5 1.5 0 0 1 1.5 1.5v6"/> <rect x="14" y="6.5" width="12" height="5" rx="1.5"/> <path d="M13 19.5l1.8 1.8 3.2-3.4M21.5 20h5"/> <path d="M13 27.5l1.8 1.8 3.2-3.4M21.5 28h4"/> <path d="M13 34.5h3.5"/> <path d="M28 23h14M37.5 18.5L42 23l-4.5 4.5"/></svg><div><b>handoff</b><p>用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单。</p></div></a>
-          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/cloud-setup/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="ac" cx="26" cy="31" r="7.5"/> <path d="M14 33.5h-1.5C8.4 33.5 5.5 30.6 5.5 27c0-3.4 2.6-6.2 6-6.5.6-5.4 5-9.5 10.5-9.5 4.4 0 8.2 2.6 9.8 6.5 1-.4 2-.5 3.2-.5 4.6 0 8.4 3.6 8.4 8.2 0 4.4-3.6 8-8 8.3"/> <circle cx="25" cy="32" r="3"/> <path d="M25 24.5v2.3M25 37.2v2.3M17.5 32h2.3M30.2 32h2.3M19.7 26.7l1.6 1.6M28.7 35.7l1.6 1.6M19.7 37.3l1.6-1.6M28.7 28.3l1.6-1.6"/></svg><div><b>cloud-setup</b><p>云端会话里保持工具可用，以及常见问题的处理。</p></div></a>
-        </div>
-      </div>
-      <div class="group">
-        <h3>研究与论文<small>质疑设计、写报告和论文时</small></h3>
-        <div class="skills">
-          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/doubt-to-experiment/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M21 26h10v9.5a5 5 0 0 1-10 0z"/> <path d="M20 9.5h12"/> <path d="M22 9.5v26a4 4 0 0 0 8 0v-26"/> <path d="M22 24.5h8"/> <circle cx="25" cy="30" r=".9"/> <circle cx="27.4" cy="34.2" r=".9"/> <path d="M35.5 11.5c.4-2.6 2.4-4 4.6-4 2.4 0 4.2 1.6 4.2 3.8 0 3-3.8 3.4-3.8 6.4"/> <circle cx="40.5" cy="21.6" r=".4"/></svg><div><b>doubt-to-experiment</b><p>用实验回答对设计的质疑：预先登记、开发集与测试集分开、测试集只跑一次、报告加可调用代码。</p></div></a>
-          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/verification-gate/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M26 9.5l13 4.5v10.5c0 7.8-5.4 13.4-13 16.5-7.6-3.1-13-8.7-13-16.5V14z"/> <path d="M24 7l14 4.8v11c0 8.4-5.8 14.4-14 17.7-8.2-3.3-14-9.3-14-17.7v-11z"/> <path d="M17.5 23.5l4.6 4.6 8.6-9"/></svg><div><b>verification-gate</b><p>给大模型参与推理的系统加硬性核验：模型只形式化和讲解，程序算结论，过确定性闸门，不过就不下结论；配重放命令和错误注入表。</p></div></a>
-          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/literature-scan/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="13" y="20" width="26" height="7.5" rx="1.5"/> <path d="M8 40h32"/> <rect x="9" y="31.5" width="28" height="8.5" rx="1.5"/> <rect x="12" y="21" width="26" height="7.5" rx="1.5"/> <path d="M14 13.5l20.6-5.2 1.9 7.4-20.6 5.2z"/> <path d="M14 35.7h6M17 24.7h5"/></svg><div><b>literature-scan</b><p>改方向或写论文之前做一轮有据可查的文献检索：分路检索、脚本逐条核对、综述与方向分开、“没找到”和“没有”分开写。</p></div></a>
-          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/research-doc-review/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="ac" cx="22" cy="22" rx="9.5" ry="5"/> <path d="M9 6.5h17l7 7v27.5H9z"/> <path d="M26 6.5v7h7"/> <path d="M14 15h7M14 22h12M14 29h12M14 35h6"/> <path d="M12.5 22.6c.6-3.6 5.4-5.4 10.4-5 5.2.4 8.2 2.6 7.6 5.2-.6 2.8-6 4-11 3.4-3.6-.4-6.6-1.6-7-3.6"/> <path d="M36 30l5.5-5.5 2 2L38 32l-2.8.8z"/></svg><div><b>research-doc-review</b><p>评审科研项目文档：论证、验证、跨文件一致性、前期继承、知识产权覆盖。</p></div></a>
-          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/latex-report/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="15" y="27" width="20" height="10" rx="1.5"/> <rect x="9" y="5.5" width="28" height="36" rx="2"/> <path d="M19.5 11.5h-6l3.6 4.2-3.6 4.2h6"/> <path d="M23 14h9M23 18h6"/> <path d="M14 26v10h18"/> <path d="M15 34c3-.4 4.6-5.6 7.4-5.6 2.6 0 3.4 3.6 5.8 3.6 1.6 0 2.6-1.6 3.4-3"/></svg><div><b>latex-report</b><p>把研究报告排成 LaTeX 并渲染成 PDF：正本仍是 Markdown，转换不改数字，交付前做静态检查。</p></div></a>
-          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/report-to-paper/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="28" y="13" width="16" height="27" rx="1.5"/> <rect x="4.5" y="8" width="15" height="25" rx="1.5"/> <path d="M8 14h8M8 18.5h8M8 23h5"/> <path d="M20.5 22c2.4-.4 3.8-.4 5.6 0M24 19.6l2.2 2.4L24 24.4"/> <rect x="27" y="12" width="16" height="27" rx="1.5"/> <path d="M30 16.5h10"/> <path d="M30 21h4M30 25h4M30 29h4M30 33h4M36 21h4M36 25h4M36 29h4"/></svg><div><b>report-to-paper</b><p>把已完成的研究报告改写成论文稿：文献先查证再引用，对照原始结果文件审一致性，如实交代 AI 的参与。</p></div></a>
-        </div>
-      </div>
+    </div>
+    <h3 class="combos-h">连招</h3>
+    <p class="combos-p">一串有固定顺序的技能，前一招交出的产物是后一招的前置；缺了哪一招的产物，就回到交出它的那一招。</p>
+    <div class="combos">
+      <div class="combo"><h4>想法到 PR<small>新功能、新项目</small></h4><p class="chain"><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="ac" cx="25" cy="38" rx="13" ry="4.5"/> <path d="M7 38.5c5.5-1.2 11-1.6 17-1.5s11.6.6 17 1.6"/> <path d="M24 37c.2-6.5-.3-12.2-1.4-17"/> <path d="M22.8 24c-4.8.6-9.4-2.4-10.6-7.6 5.4-.6 9.6 2.4 10.6 7.6z"/> <path d="M23 19.6c.8-5.2 5-8.8 10.8-8.6-.4 5.6-4.8 9.2-10.8 8.6z"/></svg>start</span><i>→</i><span class="ext">/office-hours</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="ac" cx="31" cy="29" r="7.5"/> <path d="M11 6.5h15l7 7v6"/> <path d="M26 6.5v7h7"/> <path d="M11 6.5v33h11"/> <path d="M15.5 16h7M15.5 21.5h9M15.5 27h4"/> <circle cx="30" cy="30" r="7"/> <path d="M35.2 35.2l6.3 6.3"/></svg>evidence-first</span><i>→</i><span class="ext">/autoplan</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M25 9h13l4 4-4 4H25z"/> <path d="M24 42V6"/> <path d="M24 10h13l3.6 3.6L37 17.2H24"/> <path d="M24 21H12l-3.6 3.6L12 28.2h12"/> <path d="M17 42c2.6-.8 11.4-.8 14 0"/></svg>decision-gate</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="21" y="15" width="19" height="26" rx="2"/> <path d="M8 31V7.5A1.5 1.5 0 0 1 9.5 6H27v4"/> <path d="M14 36V12.5a1.5 1.5 0 0 1 1.5-1.5H33v3"/> <rect x="20" y="14" width="19" height="26" rx="2"/> <path d="M24.5 21.5h10M24.5 26.5h10M24.5 31.5h6"/></svg>consolidate-spec</span><i>→</i><span class="ext">pstack poteto-mode</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="ac" cx="35" cy="34" r="7.5"/> <path d="M7 16.5l14-6.5 14 6.5v9"/> <path d="M7 16.5v15.5l14 6.5 5-2.3"/> <path d="M7 16.5l14 6.5 14-6.5"/> <path d="M21 23v15.5"/> <path d="M14 13.2l14 6.5"/> <path d="M30.5 34.5l3 3 6-6.5"/></svg>delegate-verify</span><i>→</i><span class="ext">/review</span><i>→</i><span class="grey">review-triage</span><i>→</i><span class="grey">release-gate</span><i>→</i><span class="ext">/gstack-ship</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M8.5 31c1-4.6 4.8-7.6 9.5-7.6s8.4 3 9.4 7.6c.6 4.8-3.6 8-9.4 8s-10-3.2-9.5-8z"/> <path d="M18 21.5c-6 0-10.5 4.6-10.5 9.8 0 5.4 4.6 8.7 10.5 8.7s10.5-3.3 10.5-8.7c0-5.2-4.5-9.8-10.5-9.8z"/> <path d="M16 21.7V14h4v7.7"/> <path d="M18 14c0-4 3-6.5 7.5-6.5 4.8 0 8.4 2.8 11.5 8.5"/> <path d="M39 25.5c-1.6 2.6-2.4 4.2-2.4 5.4a2.4 2.4 0 0 0 4.8 0c0-1.2-.8-2.8-2.4-5.4z"/></svg>distill</span></p></div>
+      <div class="combo"><h4>离开再回来<small>用户要离开、电脑会离线、挪到云端</small></h4><p class="chain"><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M30 8h6v14l-3-2.4-3 2.4z"/> <path d="M24 12.5c-4.4-2.4-10-3.2-17-2.6v26.6c7-.6 12.6.2 17 2.6"/> <path d="M24 12.5c4.4-2.4 10-3.2 17-2.6v26.6c-7-.6-12.6.2-17 2.6z"/> <path d="M11 17c3.4-.2 6.4.2 9 1.2M11 22.5c3.4-.2 6.4.2 9 1.2M11 28c2.4 0 4.4.2 6 .6"/> <path d="M29 8.6v12.8l3-2.4 3 2.4V9"/></svg>session-log</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="15" y="6" width="10" height="5.5" rx="1.5"/> <path d="M14 9H9.5a1.5 1.5 0 0 0-1.5 1.5v28A1.5 1.5 0 0 0 9.5 40h21a1.5 1.5 0 0 0 1.5-1.5V30"/> <path d="M26 9h4.5a1.5 1.5 0 0 1 1.5 1.5v6"/> <rect x="14" y="6.5" width="12" height="5" rx="1.5"/> <path d="M13 19.5l1.8 1.8 3.2-3.4M21.5 20h5"/> <path d="M13 27.5l1.8 1.8 3.2-3.4M21.5 28h4"/> <path d="M13 34.5h3.5"/> <path d="M28 23h14M37.5 18.5L42 23l-4.5 4.5"/></svg>handoff</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="ac" cx="26" cy="31" r="7.5"/> <path d="M14 33.5h-1.5C8.4 33.5 5.5 30.6 5.5 27c0-3.4 2.6-6.2 6-6.5.6-5.4 5-9.5 10.5-9.5 4.4 0 8.2 2.6 9.8 6.5 1-.4 2-.5 3.2-.5 4.6 0 8.4 3.6 8.4 8.2 0 4.4-3.6 8-8 8.3"/> <circle cx="25" cy="32" r="3"/> <path d="M25 24.5v2.3M25 37.2v2.3M17.5 32h2.3M30.2 32h2.3M19.7 26.7l1.6 1.6M28.7 35.7l1.6 1.6M19.7 37.3l1.6-1.6M28.7 28.3l1.6-1.6"/></svg>cloud-setup</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="ac" cx="25" cy="38" rx="13" ry="4.5"/> <path d="M7 38.5c5.5-1.2 11-1.6 17-1.5s11.6.6 17 1.6"/> <path d="M24 37c.2-6.5-.3-12.2-1.4-17"/> <path d="M22.8 24c-4.8.6-9.4-2.4-10.6-7.6 5.4-.6 9.6 2.4 10.6 7.6z"/> <path d="M23 19.6c.8-5.2 5-8.8 10.8-8.6-.4 5.6-4.8 9.2-10.8 8.6z"/></svg>start</span></p></div>
+      <div class="combo"><h4>用实验回答质疑<small>有人质疑算法、阈值、数字</small></h4><p class="chain"><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M21 26h10v9.5a5 5 0 0 1-10 0z"/> <path d="M20 9.5h12"/> <path d="M22 9.5v26a4 4 0 0 0 8 0v-26"/> <path d="M22 24.5h8"/> <circle cx="25" cy="30" r=".9"/> <circle cx="27.4" cy="34.2" r=".9"/> <path d="M35.5 11.5c.4-2.6 2.4-4 4.6-4 2.4 0 4.2 1.6 4.2 3.8 0 3-3.8 3.4-3.8 6.4"/> <circle cx="40.5" cy="21.6" r=".4"/></svg>doubt-to-experiment</span><i>→</i><span class="grey">baseline-first</span><i>→</i><span class="grey">experiment-log</span><i>→</i><span class="grey">stats-check</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M26 9.5l13 4.5v10.5c0 7.8-5.4 13.4-13 16.5-7.6-3.1-13-8.7-13-16.5V14z"/> <path d="M24 7l14 4.8v11c0 8.4-5.8 14.4-14 17.7-8.2-3.3-14-9.3-14-17.7v-11z"/> <path d="M17.5 23.5l4.6 4.6 8.6-9"/></svg>verification-gate</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M25 9h13l4 4-4 4H25z"/> <path d="M24 42V6"/> <path d="M24 10h13l3.6 3.6L37 17.2H24"/> <path d="M24 21H12l-3.6 3.6L12 28.2h12"/> <path d="M17 42c2.6-.8 11.4-.8 14 0"/></svg>decision-gate</span></p></div>
+      <div class="combo"><h4>报告到投稿<small>研究做完要发表</small></h4><p class="chain"><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="13" y="20" width="26" height="7.5" rx="1.5"/> <path d="M8 40h32"/> <rect x="9" y="31.5" width="28" height="8.5" rx="1.5"/> <rect x="12" y="21" width="26" height="7.5" rx="1.5"/> <path d="M14 13.5l20.6-5.2 1.9 7.4-20.6 5.2z"/> <path d="M14 35.7h6M17 24.7h5"/></svg>literature-scan</span><i>→</i><span class="grey">report-writing</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="28" y="13" width="16" height="27" rx="1.5"/> <rect x="4.5" y="8" width="15" height="25" rx="1.5"/> <path d="M8 14h8M8 18.5h8M8 23h5"/> <path d="M20.5 22c2.4-.4 3.8-.4 5.6 0M24 19.6l2.2 2.4L24 24.4"/> <rect x="27" y="12" width="16" height="27" rx="1.5"/> <path d="M30 16.5h10"/> <path d="M30 21h4M30 25h4M30 29h4M30 33h4M36 21h4M36 25h4M36 29h4"/></svg>report-to-paper</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="ac" cx="22" cy="22" rx="9.5" ry="5"/> <path d="M9 6.5h17l7 7v27.5H9z"/> <path d="M26 6.5v7h7"/> <path d="M14 15h7M14 22h12M14 29h12M14 35h6"/> <path d="M12.5 22.6c.6-3.6 5.4-5.4 10.4-5 5.2.4 8.2 2.6 7.6 5.2-.6 2.8-6 4-11 3.4-3.6-.4-6.6-1.6-7-3.6"/> <path d="M36 30l5.5-5.5 2 2L38 32l-2.8.8z"/></svg>research-doc-review</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="15" y="27" width="20" height="10" rx="1.5"/> <rect x="9" y="5.5" width="28" height="36" rx="2"/> <path d="M19.5 11.5h-6l3.6 4.2-3.6 4.2h6"/> <path d="M23 14h9M23 18h6"/> <path d="M14 26v10h18"/> <path d="M15 34c3-.4 4.6-5.6 7.4-5.6 2.6 0 3.4 3.6 5.8 3.6 1.6 0 2.6-1.6 3.4-3"/></svg>latex-report</span><i>→</i><span class="grey">submission-check</span><i>→</i><span class="grey">rebuttal</span></p></div>
+      <div class="combo"><h4>立项到验收<small>申报或承接科研项目</small></h4><p class="chain"><span class="grey">research-question</span><i>→</i><span class="grey">proposal-draft</span><i>→</i><span class="grey">metric-plan</span><i>→</i><span class="grey">progress-report</span><i>→</i><span class="grey">milestone-review</span><i>→</i><span class="grey">test-report</span><i>→</i><span class="grey">acceptance-pack</span></p></div>
+      <div class="combo"><h4>定稿后的新要求<small>已有定稿，用户又提一批要求</small></h4><p class="chain"><span class="grey">change-request</span><i>→</i><span class="grey">review-panel</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M25 9h13l4 4-4 4H25z"/> <path d="M24 42V6"/> <path d="M24 10h13l3.6 3.6L37 17.2H24"/> <path d="M24 21H12l-3.6 3.6L12 28.2h12"/> <path d="M17 42c2.6-.8 11.4-.8 14 0"/></svg>decision-gate</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="21" y="15" width="19" height="26" rx="2"/> <path d="M8 31V7.5A1.5 1.5 0 0 1 9.5 6H27v4"/> <path d="M14 36V12.5a1.5 1.5 0 0 1 1.5-1.5H33v3"/> <rect x="20" y="14" width="19" height="26" rx="2"/> <path d="M24.5 21.5h10M24.5 26.5h10M24.5 31.5h6"/></svg>consolidate-spec</span></p></div>
+      <div class="combo"><h4>出错到规则<small>故障、实验翻车、返工</small></h4><p class="chain"><span class="grey">root-cause</span><i>→</i><span class="grey">incident-review</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M8.5 31c1-4.6 4.8-7.6 9.5-7.6s8.4 3 9.4 7.6c.6 4.8-3.6 8-9.4 8s-10-3.2-9.5-8z"/> <path d="M18 21.5c-6 0-10.5 4.6-10.5 9.8 0 5.4 4.6 8.7 10.5 8.7s10.5-3.3 10.5-8.7c0-5.2-4.5-9.8-10.5-9.8z"/> <path d="M16 21.7V14h4v7.7"/> <path d="M18 14c0-4 3-6.5 7.5-6.5 4.8 0 8.4 2.8 11.5 8.5"/> <path d="M39 25.5c-1.6 2.6-2.4 4.2-2.4 5.4a2.4 2.4 0 0 0 4.8 0c0-1.2-.8-2.8-2.4-5.4z"/></svg>distill</span><i>→</i><span class="grey">skill-audit</span></p></div>
     </div>
     <!-- skill-tree:end -->
   </section>
@@ -585,6 +656,10 @@ section.wrap { padding-top: 112px; }
       <p>新增技能改次版本号，修改现有技能改修订号。每条都写明来源是返工、意外还是被纠正。</p>
     </div>
     <div class="log">
+      <div class="row"><span class="v">0.11.21</span><p>技能树改成分层结构：八个分支 × 三层，规划中的 44 个技能先作为灰格登记，等有了出处再点亮；技能之间的前置和七套连招由脚本画出来，并写进每个技能的末尾。</p></div>
+      <div class="row"><span class="v">0.11.20</span><p>决定关口技能新增一条：收尾汇报里顺带列的待定事项也要每项写出推荐。</p></div>
+      <div class="row"><span class="v">0.11.19</span><p>决定关口技能新增一条：给放宽门槛的数据加标记前，先把显示这类数据的出口列全。</p></div>
+      <div class="row"><span class="v">0.11.18</span><p>决定关口技能新增一条：用户放宽自己定过的质量门槛时，把放宽做成带标记的状态，不悄悄绕过。</p></div>
       <div class="row"><span class="v">0.11.17</span><p>报告改论文技能新增三条：批量替换限定语前逐处核对；改稿先列出文字的所有副本；处理表如实分档，复核做完再写“已复核”。</p></div>
       <div class="row"><span class="v">0.11.16</span><p>事实先行技能新增一条：引规范性文件之前先查它是否还有效。</p></div>
       <div class="row"><span class="v">0.11.15</span><p>核验闸门技能新增一条：拿中间产物与参照比结构时，先排除写法和只差代号这两种假差别。</p></div>

@@ -74,3 +74,11 @@ RnDStack 不重复 gstack 和 pstack 已有的能力，只规定三件事：按�
 
 - 开工用 `rndstack:start`。工具是否装好、gstack 的可选包、pstack 的模型配置，检查清单只在那里，这里不重复。
 - 先估算代价再开始重流程：`/autoplan` 完整跑一遍要读几千行评审方法并派出多个独立审阅，耗时和用量都明显高于它自己给出的估计。小改动直接用 `/review` 即可。
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：主线·流程 · 层：T0 入口 · 主要阶段：入口
+
+- 入口技能，不在连招里：它把你送进各个连招。
+<!-- skill-links:end -->

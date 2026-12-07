@@ -98,3 +98,13 @@ description: 给“大模型参与推理”的系统加硬性核验。大模型�
 - 有一张错误注入表，并明确列出通过了全部闸门而答案变了的那几类错。
 - 公开数据集上的不一致逐类查明，无法解释的为零；验证命令重跑两遍输出逐位相同。
 - 机制没验证的部分单独列出，尤其是：没有在线调用之前，不说它“提升了质量”。
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：研究方法 · 层：T2 主动 · 主要阶段：5 实现
+
+- 前置：`rndstack:doubt-to-experiment`，交来预先登记的假设和判定规则（推荐先做，没有就在这里补）
+- 协同：`rndstack:delegate-verify`，子代理交回的结论用程序核验，不靠读报告
+- 连招“用实验回答质疑”第 5/6 招：上一招 stats-check（灰格，还没写）；下一招 `rndstack:decision-gate`
+<!-- skill-links:end -->

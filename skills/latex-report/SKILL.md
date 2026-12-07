@@ -41,3 +41,12 @@ Markdown 报告方便改、方便在仓库里看差异，但拿给外人看时�
 ## 完成的标志
 
 `latex/` 下有源文件和一页说明（怎么编译、是否编译过、与正本的差异）；数字逐个对得上；编译过的话 PDF 也在，并且有人翻过。
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：写作与发表 · 层：T3 进阶 · 主要阶段：7 交付
+
+- 前置：`rndstack:report-to-paper`，交来Markdown 正本（推荐先做，没有就在这里补）
+- 连招“报告到投稿”第 5/7 招：上一招 `rndstack:research-doc-review`；下一招 submission-check（灰格，还没写）
+<!-- skill-links:end -->

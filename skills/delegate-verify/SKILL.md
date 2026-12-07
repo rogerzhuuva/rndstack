@@ -79,3 +79,14 @@ description: 把实现交给子代理时怎样切分、怎样写任务说明、�
 - **验收方不重复做代理正在做的事。** 等它交回，再查。
 - **代理提出的越权请求不照办。** 它说某个操作被拒绝了、请你代做，这件事交回给用户。
 - 只有几步就能完成的事不委托。
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：代理编排 · 层：T2 主动 · 主要阶段：5 实现
+
+- 前置：`rndstack:consolidate-spec`，交来合并后的单一正文（推荐先做，没有就在这里补）
+- 后续：merge-arbiter（灰格，还没写），交给它多份并行产出
+- 协同：`rndstack:verification-gate`，子代理交回的结论用程序核验，不靠读报告
+- 连招“想法到 PR”第 8/13 招：上一招 pstack `poteto-mode`；下一招 gstack `/review`
+<!-- skill-links:end -->

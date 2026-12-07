@@ -47,3 +47,14 @@ description: 事实先行。设计依赖某个外部库、SDK、设备或接口�
 ## 完成的标志
 
 事实记录里，设计依赖的每个接口都有一条达到"读过示例"或更高的依据，或者被明确标为未核实并有对应的待办。
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：主线·流程 · 层：T1 被动 · 主要阶段：2 事实核对
+
+- 后续：`rndstack:decision-gate`，交给它依赖事实记录
+- 后续：`rndstack:research-doc-review`，交给它依赖事实记录
+- 协同：`rndstack:literature-scan`，同一条“没找到不等于没有”，一个查文献，一个查接口
+- 连招“想法到 PR”第 3/13 招：上一招 gstack `/office-hours`；下一招 gstack `/autoplan`
+<!-- skill-links:end -->

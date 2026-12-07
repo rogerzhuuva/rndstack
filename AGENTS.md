@@ -53,7 +53,7 @@
 - 没有核实过的说法标"未核实"。
 - 秘密、内部地址、客户信息不进这个仓库。
 - 技能里新点名 gstack、pstack 的技能，登记进 `scripts/external-skills.txt` 并在上表补一行；提交前 `scripts/external-skills.py` 要通过。
-- 往这个仓库加新经验按 `skills/distill/SKILL.md`。技能总数上限 66 个；增删或改名技能后运行 `scripts/skill-tree.py`，提交前 `scripts/skill-tree.py --check` 要通过。每个技能有一个线条图标 `docs/icons/<名称>.svg`，新技能照 `docs/icons/README.md` 画；介绍页 `docs/index.html` 的样式也以那份说明为准。
+- 往这个仓库加新经验按 `skills/distill/SKILL.md`。技能总数上限 66 个；技能的分支、层、前置、连招和灰格只在 `scripts/skill-tree.txt` 里改；增删或改名技能后运行 `scripts/skill-tree.py`，提交前 `scripts/skill-tree.py --check` 要通过。每个技能有一个线条图标 `docs/icons/<名称>.svg`，新技能照 `docs/icons/README.md` 画；介绍页 `docs/index.html` 的样式也以那份说明为准。
 
 ## 上游备份
 
@@ -70,7 +70,7 @@ gstack、pstack 默认从原址装。原址取不到时，从本仓库的发布 
 用户把这个仓库的地址交给你、要你"装上这些技能"时，照下面做。Claude Code 不走这里，用插件装（见 README）。
 
 1. 把仓库克隆到一个长期保留的位置，例如 `git clone https://github.com/rogerzhuuva/rndstack.git ~/rndstack`；已经有了就在里面 `git pull`。装好的技能会引用这份克隆里的 `AGENTS.md`，克隆不能删。
-2. 按你所在的平台选技能目录，运行 `sh ~/rndstack/scripts/install.sh <技能目录>`。它把 16 个技能复制成 `rndstack-<名称>`，并把技能之间的互相指称改成装好后的名字。
+2. 按你所在的平台选技能目录，运行 `sh ~/rndstack/scripts/install.sh <技能目录>`。它把 <!-- skill-count -->16<!-- /skill-count --> 个技能复制成 `rndstack-<名称>`，并把技能之间的互相指称改成装好后的名字。
 
 | 平台 | 技能目录 | 依据 |
 |---|---|---|
@@ -84,6 +84,6 @@ gstack、pstack 默认从原址装。原址取不到时，从本仓库的发布 
 3. 装 gstack（可选，没有就按上面的对照表手工做）：gstack 自己支持 Claude Code、Codex 和十来个实验性平台（`./setup --host <平台>`，列表见 gstack 的 `docs/hosts.md`）。不在列表里的平台（WorkBuddy、DeepSeek Harness 都不在），克隆 gstack 后在检出目录里运行 `./setup --pack ops,dev-tools,release`，再运行 `bin/gstack-harness register generic --skills-dir <技能目录>`，它在技能目录里放一个列出其余 gstack 技能的路由技能 `gstack`。这一步依赖 bun，未在这两个平台上实测。
 4. pstack 只出了 Cursor 和 Claude Code 两个版本，别的平台装不上，按上面的对照表手工做。
 5. 告诉用户：装了哪些、装在哪；入口是 `rndstack-start`（能用斜杠命令的平台输入 `/rndstack-start`）；gstack、pstack 哪个没装、改成手工做；`rndstack-cloud-setup` 只适用于 Claude Code 的云端会话，别的平台用不上。
-6. 更新：在克隆里 `git pull`，再跑一次第 2 步。
+6. 更新：在克隆里 `git pull`，再跑一次第 2 步；改了名或删掉的技能会被清掉。卸载：`sh ~/rndstack/scripts/install.sh --uninstall <技能目录>`。
 
 技能里写的 `~/.claude/...` 路径和 `claude plugin ...` 命令是 Claude Code 上的做法；在别的平台遇到时，按这一节和上面的对照表换成等效的做法，并在总结里写明。

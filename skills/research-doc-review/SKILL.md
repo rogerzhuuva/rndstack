@@ -48,3 +48,12 @@ gstack 的 `/plan-ceo-review`（前提、范围、替代方案）和 `/plan-eng-
 ## 完成的标志
 
 评估文件里每份被评文件都有论证和验证两项评价；跨文件不一致逐条带页码；每条改进建议都指向自己文档的具体章节，并标了优先级。
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：科研项目 · 层：T2 主动 · 主要阶段：3 评审
+
+- 前置：`rndstack:evidence-first`，交来依赖事实记录（推荐先做，没有就在这里补）
+- 连招“报告到投稿”第 4/7 招：上一招 `rndstack:report-to-paper`；下一招 `rndstack:latex-report`
+<!-- skill-links:end -->

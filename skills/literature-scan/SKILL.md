@@ -37,3 +37,13 @@ description: 在动手改方向或写论文之前，对一个研究问题做一�
 ## 完成的标志
 
 仓库里有：任务说明、各路检索文件、核对脚本与输出、合并的文献表、综述、方向、审查后的裁决与逐条处理表、一页决策摘要、进度说明。方向没有被执行，等做决定的人看过再动。
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：研究方法 · 层：T2 主动 · 主要阶段：1 定题
+
+- 后续：`rndstack:report-to-paper`，交给它核对过的文献清单
+- 协同：`rndstack:evidence-first`，同一条“没找到不等于没有”，一个查文献，一个查接口
+- 连招“报告到投稿”第 1/7 招：起手；下一招 report-writing（灰格，还没写）
+<!-- skill-links:end -->

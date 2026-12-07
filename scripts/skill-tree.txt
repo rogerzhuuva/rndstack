@@ -1,35 +1,154 @@
-# RnDStack 技能树的分组。技能归哪一组、每组叫什么、每个技能的一句话说明，只在这一个文件里改。
-# 改完运行 scripts/skill-tree.py，它会重写 README.md、docs/index.html、skills/start/SKILL.md 里的技能树。
+# RnDStack 技能树的数据。分支、层、阶段、前置、连招、灰格都只在这一个文件里改。
+# 改完运行 scripts/skill-tree.py，它重写 README.md、docs/index.html、skills/start/SKILL.md 里的技能树、
+# docs/skill-tree.svg，以及每个 skills/*/SKILL.md 末尾"在技能树里的位置"一节。
 #
-# 两种行，字段用 " | " 分开，顺序就是显示顺序：
-#   group | 组标识 | 组名 | 附注（这一阶段用到的外部工具，或一句说明；没有技能的组必须写）
-#   skill | 组标识 | 技能名（等于 skills/ 下的目录名） | 一句话说明
+# 两条轴：阶段是时间（flow 的八个阶段，相当于主线任务），分支是学科（相当于天赋树的分系）。
+# 每个技能属于一个分支、一层、一个主要阶段。字段用 " | " 分开，顺序就是显示顺序。
+#
+#   stage   | 阶段号 | 阶段名 | 这一阶段用到的 gstack、pstack 技能
+#             阶段号：0 入口，1 到 8，all 全程
+#   branch  | 分支标识 | 分支名 | 一句话
+#   skill   | 分支 | 技能名（等于 skills/ 下的目录名） | 层 | 阶段号 | 一句话说明
+#   slot    | 分支 | 技能名 | 层 | 阶段号 | 一句话说明
+#             灰格：规划好、还没写的技能。等真实工作里有了出处（见 skills/distill/SKILL.md）再点亮：
+#             把 slot 改成 skill，写 skills/<名>/SKILL.md，画图标。灰格不需要图标，但和已有技能一起计入上限。
+#   needs   | 后一个 | 前一个 | hard 或 soft | 前一个交给后一个的产物
+#             hard：没有这个产物就先回去做前一个；soft：推荐先做，没有也能在后一个里补
+#   synergy | 技能 | 技能 | 一起用为什么更好
+#   combo   | 连招标识 | 连招名 | 什么时候起手 | 招式，用 " > " 分开
+#             招式是本仓库的技能或灰格；gstack 的技能写成 /名，pstack 的写成 pstack 名（都要已登记在 scripts/external-skills.txt）
+#
+# 层：T0 入口（只路由）；T1 被动（没有硬前置，规则在各阶段常驻）；T2 主动（要一个阶段产物）；
+#     T3 进阶（至少一个前置，通常收束一套连招）。
 
-group | entry | 入口 | 从这里开始
-group | s1 | 1 定题 | gstack /office-hours、/spec
-group | s2 | 2 事实核对 | pstack how、why
-group | s3 | 3 评审 | gstack /autoplan、/codex
-group | s4 | 4 定稿 |
-group | s5 | 5 实现 | pstack poteto-mode、tdd、architect、swarm
-group | s6 | 6 检查 | gstack /review、/qa；pstack interrogate、blast-radius
-group | s7 | 7 交付 | gstack /gstack-ship、/document-release
-group | s8 | 8 沉淀 | pstack reflect；gstack /retro
-group | cross | 全程 | 哪个阶段都可能用到；pstack show-me-your-work、recall、ketchup
-group | research | 研究与论文 | 质疑设计、写报告和论文时
+stage | 0 | 入口 | 从这里开始
+stage | 1 | 定题 | gstack /office-hours、/spec
+stage | 2 | 事实核对 | pstack how、why
+stage | 3 | 评审 | gstack /autoplan、/codex
+stage | 4 | 定稿 |
+stage | 5 | 实现 | pstack poteto-mode、tdd、architect、swarm
+stage | 6 | 检查 | gstack /review、/qa；pstack interrogate、blast-radius
+stage | 7 | 交付 | gstack /gstack-ship、/document-release
+stage | 8 | 沉淀 | pstack reflect；gstack /retro
+stage | all | 全程 | pstack show-me-your-work、recall、ketchup
 
-skill | entry | start | 一键启动：显示技能树，查前提，判断项目在哪个阶段，接上会话记录，直接进入该阶段的技能
-skill | entry | flow | 总流程：从想法到交付的阶段、每个阶段用哪个工具
-skill | s2 | evidence-first | 设计依赖外部接口时，先读真实代码并标注依据
-skill | s3 | decision-gate | 哪些事助手自己定，哪些必须用户拍板，怎么一次问清
-skill | s4 | consolidate-spec | 评审后把设计文档合并成单一正文并存档评审记录
-skill | s5 | delegate-verify | 把实现交给子代理时怎样切分、写任务说明和验收
-skill | s8 | distill | 把新的方法经验沉淀进这个仓库
-skill | cross | session-log | 把讨论和评审过程结构化地记进仓库
-skill | cross | handoff | 用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单
-skill | cross | cloud-setup | 云端会话里保持工具可用，以及常见问题的处理
-skill | research | doubt-to-experiment | 用实验回答对设计的质疑：预先登记、开发集与测试集分开、测试集只跑一次、报告加可调用代码
-skill | research | verification-gate | 给大模型参与推理的系统加硬性核验：模型只形式化和讲解，程序算结论，过确定性闸门，不过就不下结论；配重放命令和错误注入表
-skill | research | literature-scan | 改方向或写论文之前做一轮有据可查的文献检索：分路检索、脚本逐条核对、综述与方向分开、“没找到”和“没有”分开写
-skill | research | research-doc-review | 评审科研项目文档：论证、验证、跨文件一致性、前期继承、知识产权覆盖
-skill | research | latex-report | 把研究报告排成 LaTeX 并渲染成 PDF：正本仍是 Markdown，转换不改数字，交付前做静态检查
-skill | research | report-to-paper | 把已完成的研究报告改写成论文稿：文献先查证再引用，对照原始结果文件审一致性，如实交代 AI 的参与
+branch | main | 主线·流程 | 从想法到交付的骨架，各阶段由人把关的那一步
+branch | collab | 协作与决策 | 谁来定、人不在时怎么办、假设和变更怎么管
+branch | agents | 代理编排 | 把活交给子代理时怎样切分、并行、验收、止损
+branch | research | 研究方法 | 质疑设计、做实验、对结论负责
+branch | writing | 写作与发表 | 把结果写成报告和论文，投出去再改回来
+branch | project | 科研项目 | 立项、中期、结题、成果
+branch | memory | 沉淀与记忆 | 把经验写成规则，让规则保持新鲜
+branch | env | 环境与工具 | 安装、云端、平台和仓库约定
+
+skill | main | start | T0 | 0 | 一键启动：显示技能树，查前提，判断项目在哪个阶段，接上会话记录，直接进入该阶段的技能
+skill | main | flow | T0 | 0 | 总流程：从想法到交付的阶段、每个阶段用哪个工具
+skill | main | evidence-first | T1 | 2 | 设计依赖外部接口时，先读真实代码并标注依据
+slot | main | scope-guard | T1 | 5 | 实现中发现范围在长时，停下来记账并留给关口
+slot | main | cost-estimate | T1 | all | 重操作前估时间和用量，定止损点
+slot | main | spike | T2 | 2 | 限时预研：只回答一个问题，交结论不交代码
+skill | main | consolidate-spec | T2 | 4 | 评审后把设计文档合并成单一正文并存档评审记录
+slot | main | root-cause | T2 | 5 | 排障：复现、缩小、二分、找到根因再修
+slot | main | review-triage | T2 | 6 | 多个审查来源的发现去重、分级、定谁修
+slot | main | release-gate | T3 | 7 | 交付前的人工关口：写明验证证据、没做的事、回滚办法
+
+skill | collab | decision-gate | T1 | 3 | 哪些事助手自己定，哪些必须用户拍板，怎么一次问清
+slot | collab | assumption-ledger | T1 | all | 设计里的假设逐条登记，写明到期复核的时间和办法
+slot | collab | glossary | T1 | all | 术语表：多份文件、多个代理用同一套叫法
+skill | collab | handoff | T2 | all | 用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单
+slot | collab | change-request | T2 | 3 | 定稿后中途改需求：评估影响，判断退回哪个阶段
+slot | collab | risk-register | T2 | 3 | 风险登记，写明触发条件和应对
+
+slot | agents | model-routing | T1 | all | 什么活用什么模型，什么时候要换模型交叉验证
+skill | agents | delegate-verify | T2 | 5 | 把实现交给子代理时怎样切分、写任务说明和验收
+slot | agents | review-panel | T2 | 3 | 按角度并行评审、各存一份、主持方裁决
+slot | agents | long-run-guard | T2 | all | 无人值守的长时间运行：检查点、预算上限、止损条件
+slot | agents | merge-arbiter | T3 | 5 | 并行产出在内容上冲突时怎样裁决和合并
+
+slot | research | experiment-log | T1 | all | 每次运行记配置、种子、数据版本、结果和结论，失败也记
+slot | research | data-provenance | T1 | all | 数据来源、版本、划分和处理步骤写成数据卡
+slot | research | research-question | T2 | 1 | 把模糊课题收敛成可检验的问题和假设树，写明不研究什么
+skill | research | literature-scan | T2 | 1 | 改方向或写论文之前做一轮有据可查的文献检索：分路检索、脚本逐条核对、综述与方向分开、“没找到”和“没有”分开写
+slot | research | baseline-first | T2 | 3 | 先立最简单的基线和对照，再谈改进
+skill | research | doubt-to-experiment | T2 | 3 | 用实验回答对设计的质疑：预先登记、开发集与测试集分开、测试集只跑一次、报告加可调用代码
+skill | research | verification-gate | T2 | 5 | 给大模型参与推理的系统加硬性核验：模型只形式化和讲解，程序算结论，过确定性闸门，不过就不下结论；配重放命令和错误注入表
+slot | research | stats-check | T2 | 6 | 样本量、置信区间、多重比较、效应量的核对
+slot | research | leakage-check | T2 | 6 | 评测集泄漏、数据污染、训练测试重叠的排查
+slot | research | field-test | T2 | 6 | 实物或现场测试的计划、记录，以及仿真与实测的差距
+slot | research | negative-result | T3 | 8 | 负结果如实记录，按预先写好的停止规则收手
+slot | research | repro-package | T3 | 7 | 复现包：环境锁定、一键重跑、结果比对
+
+slot | writing | figure-from-script | T1 | all | 图表一律由脚本从结果文件生成，正文数字与图对账
+slot | writing | report-writing | T2 | 7 | 研究报告的写法：结论分级、限定语、证据链
+slot | writing | bilingual-sync | T2 | 7 | 中英两版对照维护，不改数字和限定语
+skill | writing | report-to-paper | T3 | 7 | 把已完成的研究报告改写成论文稿：文献先查证再引用，对照原始结果文件审一致性，如实交代 AI 的参与
+skill | writing | latex-report | T3 | 7 | 把研究报告排成 LaTeX 并渲染成 PDF：正本仍是 Markdown，转换不改数字，交付前做静态检查
+slot | writing | slides-from-report | T3 | 7 | 汇报或答辩幻灯，每个数字指回报告
+slot | writing | submission-check | T3 | 7 | 投稿前检查：格式、声明、AI 参与披露、补充材料
+slot | writing | rebuttal | T3 | 7 | 审稿意见逐条回复，改稿位置一一对应
+
+slot | project | prior-work-ledger | T1 | all | 前期成果台账：哪些是继承的、出处在哪
+slot | project | proposal-draft | T2 | 1 | 申报书、立项书：指标可测，技术路线、进度、预算互相对得上
+slot | project | metric-plan | T2 | 1 | 考核指标、测试方法、证据文件的对照表，立项时就定
+skill | project | research-doc-review | T2 | 3 | 评审科研项目文档：论证、验证、跨文件一致性、前期继承、知识产权覆盖
+slot | project | progress-report | T2 | 6 | 阶段报告：先写完成度和证据，再写计划
+slot | project | test-report | T2 | 6 | 第三方能照着复测的测试报告
+slot | project | ip-disclosure | T2 | 4 | 专利交底书、软著材料：从创新点出发写保护范围
+slot | project | milestone-review | T3 | 6 | 中期检查：逐条对指标和证据，提前暴露缺口
+slot | project | acceptance-pack | T3 | 7 | 结题验收材料包，跨文件一致性核对
+
+skill | memory | session-log | T1 | all | 把讨论和评审过程结构化地记进仓库
+slot | memory | decision-record | T1 | all | 决策记录：为什么这样定、否决了什么
+slot | memory | incident-review | T2 | 8 | 事故复盘，产出交给 distill
+slot | memory | project-memory | T2 | all | 长期记忆和项目说明文件写什么、何时清理
+skill | memory | distill | T3 | 8 | 把新的方法经验沉淀进这个仓库
+slot | memory | skill-audit | T3 | 8 | 按会话记录统计技能用量，落实“半年没用就删”
+
+slot | env | secrets-hygiene | T1 | all | 秘密和内部地址不进仓库：提交前扫描，泄漏后怎么办
+skill | env | cloud-setup | T2 | all | 云端会话里保持工具可用，以及常见问题的处理
+slot | env | platform-install | T2 | all | 在 WorkBuddy、DeepSeek Harness 等平台上安装并自检
+slot | env | repo-bootstrap | T2 | 1 | 新项目按约定建目录，让 start 能判断阶段
+
+needs | decision-gate | evidence-first | soft | 依赖事实记录
+needs | consolidate-spec | decision-gate | hard | 用户对待决事项的答复
+needs | delegate-verify | consolidate-spec | soft | 合并后的单一正文
+needs | handoff | session-log | soft | 会话记录
+needs | cloud-setup | handoff | soft | 交接说明
+needs | verification-gate | doubt-to-experiment | soft | 预先登记的假设和判定规则
+needs | research-doc-review | evidence-first | soft | 依赖事实记录
+needs | report-to-paper | literature-scan | soft | 核对过的文献清单
+needs | report-to-paper | doubt-to-experiment | soft | 实验报告
+needs | latex-report | report-to-paper | soft | Markdown 正本
+needs | distill | session-log | soft | 返工、意外、被纠正的记录
+needs | release-gate | review-triage | hard | 分级后的审查结论
+needs | merge-arbiter | delegate-verify | hard | 多份并行产出
+needs | baseline-first | research-question | soft | 可检验的研究问题
+needs | stats-check | experiment-log | hard | 实验记录
+needs | leakage-check | data-provenance | hard | 数据卡
+needs | negative-result | experiment-log | hard | 实验记录
+needs | repro-package | experiment-log | hard | 实验记录
+needs | repro-package | data-provenance | hard | 数据卡
+needs | report-writing | experiment-log | soft | 实验记录
+needs | slides-from-report | report-writing | hard | 研究报告
+needs | submission-check | report-to-paper | hard | 论文稿
+needs | rebuttal | submission-check | hard | 投出的稿件和审稿意见
+needs | metric-plan | proposal-draft | soft | 申报书草稿
+needs | progress-report | metric-plan | hard | 指标对照表
+needs | test-report | metric-plan | hard | 指标对照表
+needs | milestone-review | progress-report | hard | 阶段报告
+needs | acceptance-pack | test-report | hard | 测试报告
+needs | incident-review | root-cause | soft | 根因结论
+needs | skill-audit | session-log | hard | 会话记录里的技能用量
+needs | change-request | consolidate-spec | hard | 已定稿的设计
+
+synergy | delegate-verify | verification-gate | 子代理交回的结论用程序核验，不靠读报告
+synergy | literature-scan | evidence-first | 同一条“没找到不等于没有”，一个查文献，一个查接口
+synergy | handoff | cloud-setup | 挪到云端时一个管交接，一个管工具在不在
+
+combo | mainline | 想法到 PR | 新功能、新项目 | start > /office-hours > evidence-first > /autoplan > decision-gate > consolidate-spec > pstack poteto-mode > delegate-verify > /review > review-triage > release-gate > /gstack-ship > distill
+combo | relay | 离开再回来 | 用户要离开、电脑会离线、挪到云端 | session-log > handoff > cloud-setup > start
+combo | doubt | 用实验回答质疑 | 有人质疑算法、阈值、数字 | doubt-to-experiment > baseline-first > experiment-log > stats-check > verification-gate > decision-gate
+combo | paper | 报告到投稿 | 研究做完要发表 | literature-scan > report-writing > report-to-paper > research-doc-review > latex-report > submission-check > rebuttal
+combo | project | 立项到验收 | 申报或承接科研项目 | research-question > proposal-draft > metric-plan > progress-report > milestone-review > test-report > acceptance-pack
+combo | revise | 定稿后的新要求 | 已有定稿，用户又提一批要求 | change-request > review-panel > decision-gate > consolidate-spec
+combo | incident | 出错到规则 | 故障、实验翻车、返工 | root-cause > incident-review > distill > skill-audit

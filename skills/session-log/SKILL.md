@@ -36,3 +36,14 @@ description: 把一次讨论或评审的过程以结构化的方式记进 git �
 - **没有回答的问题照实记。** 写"未给出"，不替用户补答案。
 - **只记过程，不放秘密。** 密码、密钥、内部地址不进记录。
 - 状态行随进展更新，让人打开文件第一眼就知道到哪一步了。
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：沉淀与记忆 · 层：T1 被动 · 主要阶段：全程
+
+- 后续：`rndstack:handoff`，交给它会话记录
+- 后续：`rndstack:distill`，交给它返工、意外、被纠正的记录
+- 后续：skill-audit（灰格，还没写），交给它会话记录里的技能用量
+- 连招“离开再回来”第 1/4 招：起手；下一招 `rndstack:handoff`
+<!-- skill-links:end -->
