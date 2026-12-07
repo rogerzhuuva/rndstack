@@ -80,3 +80,13 @@ description: 用实验回答对设计的质疑。有人质疑某个算法、公�
 ## 完成的标志
 
 每条质疑在报告里有一个三选一的答复：成立、不成立、本实验回答不了；每个答复后面跟着数字、区间和重跑命令。
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：研究方法 · 层：T2 主动 · 主要阶段：3 评审
+
+- 后续：`rndstack:verification-gate`，交给它预先登记的假设和判定规则
+- 后续：`rndstack:report-to-paper`，交给它实验报告
+- 连招“用实验回答质疑”第 1/6 招：起手；下一招 baseline-first（灰格，还没写）
+<!-- skill-links:end -->

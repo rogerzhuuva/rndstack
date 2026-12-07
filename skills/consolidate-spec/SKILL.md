@@ -40,3 +40,15 @@ description: 评审结束后把设计文档定稿。把评审中接受的全部�
 - **合并后的文档没有经过独立审阅，要明说。** 它是整理出来的，不是评审过的。"单列一节"的补充细节里有改动数据结构或接口的，交给 gstack `/plan-eng-review` 只审那一节，结果记进存档旁边的评审目录。
 - 存档文件不再修改。
 - 提交信息写明这是合并定稿，方便以后在历史里找到分界点。
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：主线·流程 · 层：T2 主动 · 主要阶段：4 定稿
+
+- 前置：`rndstack:decision-gate`，交来用户对待决事项的答复（必须先有）
+- 后续：`rndstack:delegate-verify`，交给它合并后的单一正文
+- 后续：change-request（灰格，还没写），交给它已定稿的设计
+- 连招“想法到 PR”第 6/13 招：上一招 `rndstack:decision-gate`；下一招 pstack `poteto-mode`
+- 连招“定稿后的新要求”第 4/4 招：上一招 `rndstack:decision-gate`；收招
+<!-- skill-links:end -->

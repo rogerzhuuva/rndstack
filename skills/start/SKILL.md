@@ -21,35 +21,33 @@ description: 一键启动 RnDStack。显示技能树和当前技能数，检查 
 
 <!-- skill-tree:start（由 scripts/skill-tree.py 生成，不要手改；分组改 scripts/skill-tree.txt） -->
 ```text
-RnDStack 技能树  16/66
-├─ 入口（从这里开始）
-│  ├─ start
-│  └─ flow
-├─ 1 定题（gstack /office-hours、/spec）
-├─ 2 事实核对（pstack how、why）
-│  └─ evidence-first
-├─ 3 评审（gstack /autoplan、/codex）
-│  └─ decision-gate
-├─ 4 定稿
-│  └─ consolidate-spec
-├─ 5 实现（pstack poteto-mode、tdd、architect、swarm）
-│  └─ delegate-verify
-├─ 6 检查（gstack /review、/qa；pstack interrogate、blast-radius）
-├─ 7 交付（gstack /gstack-ship、/document-release）
-├─ 8 沉淀（pstack reflect；gstack /retro）
-│  └─ distill
-├─ 全程（哪个阶段都可能用到；pstack show-me-your-work、recall、ketchup）
-│  ├─ session-log
-│  ├─ handoff
-│  └─ cloud-setup
-└─ 研究与论文（质疑设计、写报告和论文时）
-   ├─ doubt-to-experiment
-   ├─ verification-gate
-   ├─ literature-scan
-   ├─ research-doc-review
-   ├─ latex-report
-   └─ report-to-paper
+RnDStack 技能树  16/66（另有 44 个灰格待点亮）
+├─ 入口：start、flow
+├─ 主线·流程（从想法到交付的骨架，各阶段由人把关的那一步；灰格 6）
+│  ├─ T1 evidence-first
+│  └─ T2 consolidate-spec
+├─ 协作与决策（谁来定、人不在时怎么办、假设和变更怎么管；灰格 4）
+│  ├─ T1 decision-gate
+│  └─ T2 handoff
+├─ 代理编排（把活交给子代理时怎样切分、并行、验收、止损；灰格 4）
+│  └─ T2 delegate-verify
+├─ 研究方法（质疑设计、做实验、对结论负责；灰格 9）
+│  ├─ T2 literature-scan
+│  ├─ T2 doubt-to-experiment
+│  └─ T2 verification-gate
+├─ 写作与发表（把结果写成报告和论文，投出去再改回来；灰格 6）
+│  ├─ T3 report-to-paper
+│  └─ T3 latex-report
+├─ 科研项目（立项、中期、结题、成果；灰格 8）
+│  └─ T2 research-doc-review
+├─ 沉淀与记忆（把经验写成规则，让规则保持新鲜；灰格 4）
+│  ├─ T1 session-log
+│  └─ T3 distill
+└─ 环境与工具（安装、云端、平台和仓库约定；灰格 3）
+   └─ T2 cloud-setup
 ```
+
+连招：想法到 PR、离开再回来、用实验回答质疑、报告到投稿、立项到验收、定稿后的新要求、出错到规则。每套的招式见 README 或各技能末尾的“在技能树里的位置”。
 <!-- skill-tree:end -->
 
 括号里是这一阶段用到的 gstack、pstack 技能。这棵树由 `scripts/skill-tree.py` 生成，不手改。
@@ -90,7 +88,7 @@ RnDStack 技能树  16/66
 
 - 八个阶段都走完了，就是新一轮，从第 1 阶段开始；项目已有定稿而用户带来的是一批新要求时，走 `rndstack:flow` 的增量改版路线。
 - 用户带来的是对某个算法或数字的质疑，不是功能，走 `rndstack:flow` 指向的 `rndstack:doubt-to-experiment`，不套这张表。
-- 判断完说出依据："在第几阶段，因为查到了什么、没查到什么"。
+- 判断完说出依据："在第几阶段，因为查到了什么、没查到什么"。再按技能树的连招说一句"在哪套连招的第几招，下一招是什么"：各技能末尾的“在技能树里的位置”写着它所在的连招和上下招。下一招是灰格（还没写成技能）时照常往下做，并说明这一步没有现成的技能。
 
 ### 4. 接上会话记录
 
@@ -109,3 +107,12 @@ RnDStack 技能树  16/66
 - **只读着判断。** 第 3 步只读文件和 git 历史，不改任何东西；跑测试之外不执行项目代码。
 - **不重复 flow。** 阶段怎么做、交接什么，去读 `rndstack:flow` 和对应的技能，不在这里另写一套。两处说法不一致时以 `rndstack:flow` 为准，并提出来修正这个文件。
 - **代价大的阶段先提醒。** 要进入的是第 3 阶段时，先按 `rndstack:flow`"开始之前"里估算代价的那一条说明代价，小改动改用 `/review`。这是进入前唯一要等用户回话的情形。
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：主线·流程 · 层：T0 入口 · 主要阶段：入口
+
+- 连招“想法到 PR”第 1/13 招：起手；下一招 gstack `/office-hours`
+- 连招“离开再回来”第 4/4 招：上一招 `rndstack:cloud-setup`；收招
+<!-- skill-links:end -->

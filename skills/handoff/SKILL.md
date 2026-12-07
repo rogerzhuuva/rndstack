@@ -38,3 +38,14 @@ description: 用户要离开、电脑会离线或要把工作挪到云端时，�
 - **不能验证的事不写成已完成。** 例如在线模型没有真实调用过，就在每一次总结里都这样写，直到它被验证。
 - 只在用户要求时才把工作挪到云端。
 - **gstack `/context-save` 存的东西只在本机。** 它写进 gstack 自己的状态目录，不进仓库，云端和另一台电脑都看不到。在同一台机器上隔天接着做，用它和 `/context-restore` 合适；交给云端或别的机器时，一切以推送到仓库的为准，不拿它代替第 1、2 步。
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：协作与决策 · 层：T2 主动 · 主要阶段：全程
+
+- 前置：`rndstack:session-log`，交来会话记录（推荐先做，没有就在这里补）
+- 后续：`rndstack:cloud-setup`，交给它交接说明
+- 协同：`rndstack:cloud-setup`，挪到云端时一个管交接，一个管工具在不在
+- 连招“离开再回来”第 2/4 招：上一招 `rndstack:session-log`；下一招 `rndstack:cloud-setup`
+<!-- skill-links:end -->

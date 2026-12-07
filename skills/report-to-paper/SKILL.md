@@ -40,3 +40,15 @@ description: 把一份已完成的内部研究报告改写成带引言、相关�
 ## 完成的标志
 
 仓库里有：查证过的文献表、源稿与生成脚本、两种稿和编译出的 PDF、数字核对脚本、裁决、逐条意见处理表、报告的更正。交付说明里列出替用户做的选择、没做到的、只有作者能补的。
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：写作与发表 · 层：T3 进阶 · 主要阶段：7 交付
+
+- 前置：`rndstack:literature-scan`，交来核对过的文献清单（推荐先做，没有就在这里补）
+- 前置：`rndstack:doubt-to-experiment`，交来实验报告（推荐先做，没有就在这里补）
+- 后续：`rndstack:latex-report`，交给它Markdown 正本
+- 后续：submission-check（灰格，还没写），交给它论文稿
+- 连招“报告到投稿”第 3/7 招：上一招 report-writing（灰格，还没写）；下一招 `rndstack:research-doc-review`
+<!-- skill-links:end -->

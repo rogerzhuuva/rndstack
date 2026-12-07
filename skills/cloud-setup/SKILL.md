@@ -66,3 +66,13 @@ gstack 自带的浏览器下载可能被网络策略拦截。安装时加 `--no-
 - 不替用户合并 PR，除非用户明确要求。
 - 本地电脑上的安装云端改不到，把要运行的命令给用户。
 - 从本机把工作交给云端、以及回来后怎样接回，见 `rndstack:handoff`。
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：环境与工具 · 层：T2 主动 · 主要阶段：全程
+
+- 前置：`rndstack:handoff`，交来交接说明（推荐先做，没有就在这里补）
+- 协同：`rndstack:handoff`，挪到云端时一个管交接，一个管工具在不在
+- 连招“离开再回来”第 3/4 招：上一招 `rndstack:handoff`；下一招 `rndstack:start`
+<!-- skill-links:end -->

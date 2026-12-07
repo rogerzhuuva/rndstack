@@ -42,7 +42,7 @@ gstack、pstack 不在时，技能照样能用：`AGENTS.md` 的对照表写了�
 安装这个仓库的技能：https://github.com/rogerzhuuva/rndstack ，照仓库根目录 AGENTS.md 的"装到别的平台"一节做。
 ```
 
-只贴一个 GitHub 地址也可能装上（WorkBuddy 的代理会自己去读仓库），但这个仓库有 16 个技能，放在 `skills/` 下面一层，代理不一定知道要逐个注册、该放哪个目录；带上这句话，它就照固定的步骤做。
+只贴一个 GitHub 地址也可能装上（WorkBuddy 的代理会自己去读仓库），但这个仓库有 <!-- skill-count -->16<!-- /skill-count --> 个技能，放在 `skills/` 下面一层，代理不一定知道要逐个注册、该放哪个目录；带上这句话，它就照固定的步骤做。
 
 自己动手装：
 
@@ -59,7 +59,7 @@ sh ~/rndstack/scripts/install.sh <技能目录>
 | Codex | `~/.agents/skills` |
 | Cursor | `<项目>/.cursor/skills` |
 
-安装脚本把每个技能复制成 `rndstack-<名称>`（比如 `rndstack-start`），并把技能之间的互相指称改成这个名字；克隆要留着，技能里引用的 `AGENTS.md` 在那里。更新：在克隆里 `git pull` 后重跑一次脚本。
+安装脚本把每个技能复制成 `rndstack-<名称>`（比如 `rndstack-start`），并把技能之间的互相指称改成这个名字；克隆要留着，技能里引用的 `AGENTS.md` 在那里。更新：在克隆里 `git pull` 后重跑一次脚本，改了名或删掉的技能会顺带从技能目录里清掉（装过哪些记在技能目录的 `.rndstack-installed` 里）。卸载：`sh ~/rndstack/scripts/install.sh --uninstall <技能目录>`。
 
 在这些平台上要知道的几点：
 
@@ -74,70 +74,222 @@ gstack 或 pstack 的原址万一取不到（仓库删了、改成私有），�
 
 ## 技能
 
-装好以后输入 `/rndstack:start`（其它平台是 `/rndstack-start`）：它显示下面这棵技能树，检查 gstack 和 pstack 是否就绪，判断项目在哪个阶段，然后直接进入该阶段的技能。
+装好以后输入 `/rndstack:start`（其它平台是 `/rndstack-start`）：它显示下面这棵技能树，检查 gstack 和 pstack 是否就绪，判断项目在哪个阶段、在哪套连招的第几招，然后直接进入该阶段的技能。
 
 <!-- skill-tree:start（由 scripts/skill-tree.py 生成，不要手改；分组改 scripts/skill-tree.txt） -->
-当前 **16/66** 个技能（上限 66 个，规则见 `skills/distill/SKILL.md`）。中间一列是阶段或用途，小字是这一阶段用到的 gstack、pstack 技能；右边一列是技能和它的图标。
+当前 **16/66** 个技能，另有 44 个灰格（规划好、等有了真实出处再写的技能，规则见 `skills/distill/SKILL.md`）。每一行是一个分支，每一列是一层：T1 被动（各阶段常驻）、T2 主动（要一个阶段产物）、T3 进阶（要前一招的产物）。虚线圈是灰格。
 
-<img src="docs/skill-tree.svg" width="100%" alt="RnDStack 技能树，16/66 个技能">
+<img src="docs/skill-tree.svg" width="100%" alt="RnDStack 技能树，16/66 个技能，44 个灰格">
 
-<details><summary>文字版（Mermaid）</summary>
+<details><summary>文字版（Mermaid，粗箭头是硬前置）</summary>
 
 ```mermaid
 flowchart LR
   root(["RnDStack 技能树<br/>16/66"])
-  root --> g0["入口<br/>从这里开始"]
-  g0 --> s_start(["start"])
-  g0 --> s_flow(["flow"])
-  root --> g1["1 定题<br/>gstack /office-hours、/spec"]
-  root --> g2["2 事实核对<br/>pstack how、why"]
-  g2 --> s_evidence_first(["evidence-first"])
-  root --> g3["3 评审<br/>gstack /autoplan、/codex"]
-  g3 --> s_decision_gate(["decision-gate"])
-  root --> g4["4 定稿"]
-  g4 --> s_consolidate_spec(["consolidate-spec"])
-  root --> g5["5 实现<br/>pstack poteto-mode、tdd、architect、swarm"]
-  g5 --> s_delegate_verify(["delegate-verify"])
-  root --> g6["6 检查<br/>gstack /review、/qa；pstack interrogate、blast-radius"]
-  root --> g7["7 交付<br/>gstack /gstack-ship、/document-release"]
-  root --> g8["8 沉淀<br/>pstack reflect；gstack /retro"]
-  g8 --> s_distill(["distill"])
-  root --> g9["全程<br/>哪个阶段都可能用到；pstack show-me-your-work、recall、ketchup"]
-  g9 --> s_session_log(["session-log"])
-  g9 --> s_handoff(["handoff"])
-  g9 --> s_cloud_setup(["cloud-setup"])
-  root --> g10["研究与论文<br/>质疑设计、写报告和论文时"]
-  g10 --> s_doubt_to_experiment(["doubt-to-experiment"])
-  g10 --> s_verification_gate(["verification-gate"])
-  g10 --> s_literature_scan(["literature-scan"])
-  g10 --> s_research_doc_review(["research-doc-review"])
-  g10 --> s_latex_report(["latex-report"])
-  g10 --> s_report_to_paper(["report-to-paper"])
+  root --> b_main["主线·流程"]
+  b_main --> s_start(["T0 start"])
+  b_main --> s_flow(["T0 flow"])
+  b_main --> s_evidence_first(["T1 evidence-first"])
+  b_main -.- s_scope_guard["T1 scope-guard"]:::slot
+  b_main -.- s_cost_estimate["T1 cost-estimate"]:::slot
+  b_main -.- s_spike["T2 spike"]:::slot
+  b_main --> s_consolidate_spec(["T2 consolidate-spec"])
+  b_main -.- s_root_cause["T2 root-cause"]:::slot
+  b_main -.- s_review_triage["T2 review-triage"]:::slot
+  b_main -.- s_release_gate["T3 release-gate"]:::slot
+  root --> b_collab["协作与决策"]
+  b_collab --> s_decision_gate(["T1 decision-gate"])
+  b_collab -.- s_assumption_ledger["T1 assumption-ledger"]:::slot
+  b_collab -.- s_glossary["T1 glossary"]:::slot
+  b_collab --> s_handoff(["T2 handoff"])
+  b_collab -.- s_change_request["T2 change-request"]:::slot
+  b_collab -.- s_risk_register["T2 risk-register"]:::slot
+  root --> b_agents["代理编排"]
+  b_agents -.- s_model_routing["T1 model-routing"]:::slot
+  b_agents --> s_delegate_verify(["T2 delegate-verify"])
+  b_agents -.- s_review_panel["T2 review-panel"]:::slot
+  b_agents -.- s_long_run_guard["T2 long-run-guard"]:::slot
+  b_agents -.- s_merge_arbiter["T3 merge-arbiter"]:::slot
+  root --> b_research["研究方法"]
+  b_research -.- s_experiment_log["T1 experiment-log"]:::slot
+  b_research -.- s_data_provenance["T1 data-provenance"]:::slot
+  b_research -.- s_research_question["T2 research-question"]:::slot
+  b_research --> s_literature_scan(["T2 literature-scan"])
+  b_research -.- s_baseline_first["T2 baseline-first"]:::slot
+  b_research --> s_doubt_to_experiment(["T2 doubt-to-experiment"])
+  b_research --> s_verification_gate(["T2 verification-gate"])
+  b_research -.- s_stats_check["T2 stats-check"]:::slot
+  b_research -.- s_leakage_check["T2 leakage-check"]:::slot
+  b_research -.- s_field_test["T2 field-test"]:::slot
+  b_research -.- s_negative_result["T3 negative-result"]:::slot
+  b_research -.- s_repro_package["T3 repro-package"]:::slot
+  root --> b_writing["写作与发表"]
+  b_writing -.- s_figure_from_script["T1 figure-from-script"]:::slot
+  b_writing -.- s_report_writing["T2 report-writing"]:::slot
+  b_writing -.- s_bilingual_sync["T2 bilingual-sync"]:::slot
+  b_writing --> s_report_to_paper(["T3 report-to-paper"])
+  b_writing --> s_latex_report(["T3 latex-report"])
+  b_writing -.- s_slides_from_report["T3 slides-from-report"]:::slot
+  b_writing -.- s_submission_check["T3 submission-check"]:::slot
+  b_writing -.- s_rebuttal["T3 rebuttal"]:::slot
+  root --> b_project["科研项目"]
+  b_project -.- s_prior_work_ledger["T1 prior-work-ledger"]:::slot
+  b_project -.- s_proposal_draft["T2 proposal-draft"]:::slot
+  b_project -.- s_metric_plan["T2 metric-plan"]:::slot
+  b_project --> s_research_doc_review(["T2 research-doc-review"])
+  b_project -.- s_progress_report["T2 progress-report"]:::slot
+  b_project -.- s_test_report["T2 test-report"]:::slot
+  b_project -.- s_ip_disclosure["T2 ip-disclosure"]:::slot
+  b_project -.- s_milestone_review["T3 milestone-review"]:::slot
+  b_project -.- s_acceptance_pack["T3 acceptance-pack"]:::slot
+  root --> b_memory["沉淀与记忆"]
+  b_memory --> s_session_log(["T1 session-log"])
+  b_memory -.- s_decision_record["T1 decision-record"]:::slot
+  b_memory -.- s_incident_review["T2 incident-review"]:::slot
+  b_memory -.- s_project_memory["T2 project-memory"]:::slot
+  b_memory --> s_distill(["T3 distill"])
+  b_memory -.- s_skill_audit["T3 skill-audit"]:::slot
+  root --> b_env["环境与工具"]
+  b_env -.- s_secrets_hygiene["T1 secrets-hygiene"]:::slot
+  b_env --> s_cloud_setup(["T2 cloud-setup"])
+  b_env -.- s_platform_install["T2 platform-install"]:::slot
+  b_env -.- s_repo_bootstrap["T2 repo-bootstrap"]:::slot
+  s_evidence_first --> s_decision_gate
+  s_decision_gate ==> s_consolidate_spec
+  s_consolidate_spec --> s_delegate_verify
+  s_session_log --> s_handoff
+  s_handoff --> s_cloud_setup
+  s_doubt_to_experiment --> s_verification_gate
+  s_evidence_first --> s_research_doc_review
+  s_literature_scan --> s_report_to_paper
+  s_doubt_to_experiment --> s_report_to_paper
+  s_report_to_paper --> s_latex_report
+  s_session_log --> s_distill
+  s_review_triage ==> s_release_gate
+  s_delegate_verify ==> s_merge_arbiter
+  s_research_question --> s_baseline_first
+  s_experiment_log ==> s_stats_check
+  s_data_provenance ==> s_leakage_check
+  s_experiment_log ==> s_negative_result
+  s_experiment_log ==> s_repro_package
+  s_data_provenance ==> s_repro_package
+  s_experiment_log --> s_report_writing
+  s_report_writing ==> s_slides_from_report
+  s_report_to_paper ==> s_submission_check
+  s_submission_check ==> s_rebuttal
+  s_proposal_draft --> s_metric_plan
+  s_metric_plan ==> s_progress_report
+  s_metric_plan ==> s_test_report
+  s_progress_report ==> s_milestone_review
+  s_test_report ==> s_acceptance_pack
+  s_root_cause --> s_incident_review
+  s_session_log ==> s_skill_audit
+  s_consolidate_spec ==> s_change_request
+  classDef slot stroke-dasharray: 4 3,color:#8a887f
 ```
 
 </details>
 
-| | 技能 | 归属 | 作用 |
-|---|---|---|---|
-| <img src="docs/icons/start.svg" width="28" height="28" alt=""> | `/rndstack:start` | 入口 | 一键启动：显示技能树，查前提，判断项目在哪个阶段，接上会话记录，直接进入该阶段的技能 |
-| <img src="docs/icons/flow.svg" width="28" height="28" alt=""> | `/rndstack:flow` | 入口 | 总流程：从想法到交付的阶段、每个阶段用哪个工具 |
-| <img src="docs/icons/evidence-first.svg" width="28" height="28" alt=""> | `/rndstack:evidence-first` | 2 事实核对 | 设计依赖外部接口时，先读真实代码并标注依据 |
-| <img src="docs/icons/decision-gate.svg" width="28" height="28" alt=""> | `/rndstack:decision-gate` | 3 评审 | 哪些事助手自己定，哪些必须用户拍板，怎么一次问清 |
-| <img src="docs/icons/consolidate-spec.svg" width="28" height="28" alt=""> | `/rndstack:consolidate-spec` | 4 定稿 | 评审后把设计文档合并成单一正文并存档评审记录 |
-| <img src="docs/icons/delegate-verify.svg" width="28" height="28" alt=""> | `/rndstack:delegate-verify` | 5 实现 | 把实现交给子代理时怎样切分、写任务说明和验收 |
-| <img src="docs/icons/distill.svg" width="28" height="28" alt=""> | `/rndstack:distill` | 8 沉淀 | 把新的方法经验沉淀进这个仓库 |
-| <img src="docs/icons/session-log.svg" width="28" height="28" alt=""> | `/rndstack:session-log` | 全程 | 把讨论和评审过程结构化地记进仓库 |
-| <img src="docs/icons/handoff.svg" width="28" height="28" alt=""> | `/rndstack:handoff` | 全程 | 用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单 |
-| <img src="docs/icons/cloud-setup.svg" width="28" height="28" alt=""> | `/rndstack:cloud-setup` | 全程 | 云端会话里保持工具可用，以及常见问题的处理 |
-| <img src="docs/icons/doubt-to-experiment.svg" width="28" height="28" alt=""> | `/rndstack:doubt-to-experiment` | 研究与论文 | 用实验回答对设计的质疑：预先登记、开发集与测试集分开、测试集只跑一次、报告加可调用代码 |
-| <img src="docs/icons/verification-gate.svg" width="28" height="28" alt=""> | `/rndstack:verification-gate` | 研究与论文 | 给大模型参与推理的系统加硬性核验：模型只形式化和讲解，程序算结论，过确定性闸门，不过就不下结论；配重放命令和错误注入表 |
-| <img src="docs/icons/literature-scan.svg" width="28" height="28" alt=""> | `/rndstack:literature-scan` | 研究与论文 | 改方向或写论文之前做一轮有据可查的文献检索：分路检索、脚本逐条核对、综述与方向分开、“没找到”和“没有”分开写 |
-| <img src="docs/icons/research-doc-review.svg" width="28" height="28" alt=""> | `/rndstack:research-doc-review` | 研究与论文 | 评审科研项目文档：论证、验证、跨文件一致性、前期继承、知识产权覆盖 |
-| <img src="docs/icons/latex-report.svg" width="28" height="28" alt=""> | `/rndstack:latex-report` | 研究与论文 | 把研究报告排成 LaTeX 并渲染成 PDF：正本仍是 Markdown，转换不改数字，交付前做静态检查 |
-| <img src="docs/icons/report-to-paper.svg" width="28" height="28" alt=""> | `/rndstack:report-to-paper` | 研究与论文 | 把已完成的研究报告改写成论文稿：文献先查证再引用，对照原始结果文件审一致性，如实交代 AI 的参与 |
+| | 技能 | 分支 | 层 | 主要阶段 | 作用 |
+|---|---|---|---|---|---|
+| <img src="docs/icons/start.svg" width="28" height="28" alt=""> | `/rndstack:start` | 主线·流程 | T0 入口 | 入口 | 一键启动：显示技能树，查前提，判断项目在哪个阶段，接上会话记录，直接进入该阶段的技能 |
+| <img src="docs/icons/flow.svg" width="28" height="28" alt=""> | `/rndstack:flow` | 主线·流程 | T0 入口 | 入口 | 总流程：从想法到交付的阶段、每个阶段用哪个工具 |
+| <img src="docs/icons/evidence-first.svg" width="28" height="28" alt=""> | `/rndstack:evidence-first` | 主线·流程 | T1 被动 | 2 事实核对 | 设计依赖外部接口时，先读真实代码并标注依据 |
+| <img src="docs/icons/consolidate-spec.svg" width="28" height="28" alt=""> | `/rndstack:consolidate-spec` | 主线·流程 | T2 主动 | 4 定稿 | 评审后把设计文档合并成单一正文并存档评审记录 |
+| <img src="docs/icons/decision-gate.svg" width="28" height="28" alt=""> | `/rndstack:decision-gate` | 协作与决策 | T1 被动 | 3 评审 | 哪些事助手自己定，哪些必须用户拍板，怎么一次问清 |
+| <img src="docs/icons/handoff.svg" width="28" height="28" alt=""> | `/rndstack:handoff` | 协作与决策 | T2 主动 | 全程 | 用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单 |
+| <img src="docs/icons/delegate-verify.svg" width="28" height="28" alt=""> | `/rndstack:delegate-verify` | 代理编排 | T2 主动 | 5 实现 | 把实现交给子代理时怎样切分、写任务说明和验收 |
+| <img src="docs/icons/literature-scan.svg" width="28" height="28" alt=""> | `/rndstack:literature-scan` | 研究方法 | T2 主动 | 1 定题 | 改方向或写论文之前做一轮有据可查的文献检索：分路检索、脚本逐条核对、综述与方向分开、“没找到”和“没有”分开写 |
+| <img src="docs/icons/doubt-to-experiment.svg" width="28" height="28" alt=""> | `/rndstack:doubt-to-experiment` | 研究方法 | T2 主动 | 3 评审 | 用实验回答对设计的质疑：预先登记、开发集与测试集分开、测试集只跑一次、报告加可调用代码 |
+| <img src="docs/icons/verification-gate.svg" width="28" height="28" alt=""> | `/rndstack:verification-gate` | 研究方法 | T2 主动 | 5 实现 | 给大模型参与推理的系统加硬性核验：模型只形式化和讲解，程序算结论，过确定性闸门，不过就不下结论；配重放命令和错误注入表 |
+| <img src="docs/icons/report-to-paper.svg" width="28" height="28" alt=""> | `/rndstack:report-to-paper` | 写作与发表 | T3 进阶 | 7 交付 | 把已完成的研究报告改写成论文稿：文献先查证再引用，对照原始结果文件审一致性，如实交代 AI 的参与 |
+| <img src="docs/icons/latex-report.svg" width="28" height="28" alt=""> | `/rndstack:latex-report` | 写作与发表 | T3 进阶 | 7 交付 | 把研究报告排成 LaTeX 并渲染成 PDF：正本仍是 Markdown，转换不改数字，交付前做静态检查 |
+| <img src="docs/icons/research-doc-review.svg" width="28" height="28" alt=""> | `/rndstack:research-doc-review` | 科研项目 | T2 主动 | 3 评审 | 评审科研项目文档：论证、验证、跨文件一致性、前期继承、知识产权覆盖 |
+| <img src="docs/icons/session-log.svg" width="28" height="28" alt=""> | `/rndstack:session-log` | 沉淀与记忆 | T1 被动 | 全程 | 把讨论和评审过程结构化地记进仓库 |
+| <img src="docs/icons/distill.svg" width="28" height="28" alt=""> | `/rndstack:distill` | 沉淀与记忆 | T3 进阶 | 8 沉淀 | 把新的方法经验沉淀进这个仓库 |
+| <img src="docs/icons/cloud-setup.svg" width="28" height="28" alt=""> | `/rndstack:cloud-setup` | 环境与工具 | T2 主动 | 全程 | 云端会话里保持工具可用，以及常见问题的处理 |
+
+### 连招
+
+一串有固定顺序的技能，前一招交出的产物是后一招的前置。缺了某一招的产物，就回到交出它的那一招。
+
+| 连招 | 什么时候起手 | 招式 |
+|---|---|---|
+| 想法到 PR | 新功能、新项目 | `start` → gstack `/office-hours` → `evidence-first` → gstack `/autoplan` → `decision-gate` → `consolidate-spec` → pstack `poteto-mode` → `delegate-verify` → gstack `/review` → review-triage（灰格） → release-gate（灰格） → gstack `/gstack-ship` → `distill` |
+| 离开再回来 | 用户要离开、电脑会离线、挪到云端 | `session-log` → `handoff` → `cloud-setup` → `start` |
+| 用实验回答质疑 | 有人质疑算法、阈值、数字 | `doubt-to-experiment` → baseline-first（灰格） → experiment-log（灰格） → stats-check（灰格） → `verification-gate` → `decision-gate` |
+| 报告到投稿 | 研究做完要发表 | `literature-scan` → report-writing（灰格） → `report-to-paper` → `research-doc-review` → `latex-report` → submission-check（灰格） → rebuttal（灰格） |
+| 立项到验收 | 申报或承接科研项目 | research-question（灰格） → proposal-draft（灰格） → metric-plan（灰格） → progress-report（灰格） → milestone-review（灰格） → test-report（灰格） → acceptance-pack（灰格） |
+| 定稿后的新要求 | 已有定稿，用户又提一批要求 | change-request（灰格） → review-panel（灰格） → `decision-gate` → `consolidate-spec` |
+| 出错到规则 | 故障、实验翻车、返工 | root-cause（灰格） → incident-review（灰格） → `distill` → skill-audit（灰格） |
+
+### 按阶段看
+
+| 阶段 | 用到的 gstack、pstack | 主要在这一阶段的技能 |
+|---|---|---|
+| 1 定题 | gstack /office-hours、/spec | `literature-scan` |
+| 2 事实核对 | pstack how、why | `evidence-first` |
+| 3 评审 | gstack /autoplan、/codex | `decision-gate`、`doubt-to-experiment`、`research-doc-review` |
+| 4 定稿 |  | `consolidate-spec` |
+| 5 实现 | pstack poteto-mode、tdd、architect、swarm | `delegate-verify`、`verification-gate` |
+| 6 检查 | gstack /review、/qa；pstack interrogate、blast-radius |  |
+| 7 交付 | gstack /gstack-ship、/document-release | `report-to-paper`、`latex-report` |
+| 8 沉淀 | pstack reflect；gstack /retro | `distill` |
+| 全程 | pstack show-me-your-work、recall、ketchup | `handoff`、`session-log`、`cloud-setup` |
+
+<details><summary>44 个灰格</summary>
+
+| 灰格 | 分支 | 层 | 主要阶段 | 打算做什么 |
+|---|---|---|---|---|
+| scope-guard | 主线·流程 | T1 | 5 实现 | 实现中发现范围在长时，停下来记账并留给关口 |
+| cost-estimate | 主线·流程 | T1 | 全程 | 重操作前估时间和用量，定止损点 |
+| spike | 主线·流程 | T2 | 2 事实核对 | 限时预研：只回答一个问题，交结论不交代码 |
+| root-cause | 主线·流程 | T2 | 5 实现 | 排障：复现、缩小、二分、找到根因再修 |
+| review-triage | 主线·流程 | T2 | 6 检查 | 多个审查来源的发现去重、分级、定谁修 |
+| release-gate | 主线·流程 | T3 | 7 交付 | 交付前的人工关口：写明验证证据、没做的事、回滚办法 |
+| assumption-ledger | 协作与决策 | T1 | 全程 | 设计里的假设逐条登记，写明到期复核的时间和办法 |
+| glossary | 协作与决策 | T1 | 全程 | 术语表：多份文件、多个代理用同一套叫法 |
+| change-request | 协作与决策 | T2 | 3 评审 | 定稿后中途改需求：评估影响，判断退回哪个阶段 |
+| risk-register | 协作与决策 | T2 | 3 评审 | 风险登记，写明触发条件和应对 |
+| model-routing | 代理编排 | T1 | 全程 | 什么活用什么模型，什么时候要换模型交叉验证 |
+| review-panel | 代理编排 | T2 | 3 评审 | 按角度并行评审、各存一份、主持方裁决 |
+| long-run-guard | 代理编排 | T2 | 全程 | 无人值守的长时间运行：检查点、预算上限、止损条件 |
+| merge-arbiter | 代理编排 | T3 | 5 实现 | 并行产出在内容上冲突时怎样裁决和合并 |
+| experiment-log | 研究方法 | T1 | 全程 | 每次运行记配置、种子、数据版本、结果和结论，失败也记 |
+| data-provenance | 研究方法 | T1 | 全程 | 数据来源、版本、划分和处理步骤写成数据卡 |
+| research-question | 研究方法 | T2 | 1 定题 | 把模糊课题收敛成可检验的问题和假设树，写明不研究什么 |
+| baseline-first | 研究方法 | T2 | 3 评审 | 先立最简单的基线和对照，再谈改进 |
+| stats-check | 研究方法 | T2 | 6 检查 | 样本量、置信区间、多重比较、效应量的核对 |
+| leakage-check | 研究方法 | T2 | 6 检查 | 评测集泄漏、数据污染、训练测试重叠的排查 |
+| field-test | 研究方法 | T2 | 6 检查 | 实物或现场测试的计划、记录，以及仿真与实测的差距 |
+| negative-result | 研究方法 | T3 | 8 沉淀 | 负结果如实记录，按预先写好的停止规则收手 |
+| repro-package | 研究方法 | T3 | 7 交付 | 复现包：环境锁定、一键重跑、结果比对 |
+| figure-from-script | 写作与发表 | T1 | 全程 | 图表一律由脚本从结果文件生成，正文数字与图对账 |
+| report-writing | 写作与发表 | T2 | 7 交付 | 研究报告的写法：结论分级、限定语、证据链 |
+| bilingual-sync | 写作与发表 | T2 | 7 交付 | 中英两版对照维护，不改数字和限定语 |
+| slides-from-report | 写作与发表 | T3 | 7 交付 | 汇报或答辩幻灯，每个数字指回报告 |
+| submission-check | 写作与发表 | T3 | 7 交付 | 投稿前检查：格式、声明、AI 参与披露、补充材料 |
+| rebuttal | 写作与发表 | T3 | 7 交付 | 审稿意见逐条回复，改稿位置一一对应 |
+| prior-work-ledger | 科研项目 | T1 | 全程 | 前期成果台账：哪些是继承的、出处在哪 |
+| proposal-draft | 科研项目 | T2 | 1 定题 | 申报书、立项书：指标可测，技术路线、进度、预算互相对得上 |
+| metric-plan | 科研项目 | T2 | 1 定题 | 考核指标、测试方法、证据文件的对照表，立项时就定 |
+| progress-report | 科研项目 | T2 | 6 检查 | 阶段报告：先写完成度和证据，再写计划 |
+| test-report | 科研项目 | T2 | 6 检查 | 第三方能照着复测的测试报告 |
+| ip-disclosure | 科研项目 | T2 | 4 定稿 | 专利交底书、软著材料：从创新点出发写保护范围 |
+| milestone-review | 科研项目 | T3 | 6 检查 | 中期检查：逐条对指标和证据，提前暴露缺口 |
+| acceptance-pack | 科研项目 | T3 | 7 交付 | 结题验收材料包，跨文件一致性核对 |
+| decision-record | 沉淀与记忆 | T1 | 全程 | 决策记录：为什么这样定、否决了什么 |
+| incident-review | 沉淀与记忆 | T2 | 8 沉淀 | 事故复盘，产出交给 distill |
+| project-memory | 沉淀与记忆 | T2 | 全程 | 长期记忆和项目说明文件写什么、何时清理 |
+| skill-audit | 沉淀与记忆 | T3 | 8 沉淀 | 按会话记录统计技能用量，落实“半年没用就删” |
+| secrets-hygiene | 环境与工具 | T1 | 全程 | 秘密和内部地址不进仓库：提交前扫描，泄漏后怎么办 |
+| platform-install | 环境与工具 | T2 | 全程 | 在 WorkBuddy、DeepSeek Harness 等平台上安装并自检 |
+| repo-bootstrap | 环境与工具 | T2 | 1 定题 | 新项目按约定建目录，让 start 能判断阶段 |
+
+</details>
 <!-- skill-tree:end -->
 
-技能树由 `scripts/skill-tree.py` 生成，同一棵树也出现在介绍页和 `start` 技能里；上面那张带图标的树图是 `docs/skill-tree.svg`，也由它生成。增删或改名技能、调整分组之后运行它；`scripts/skill-tree.py --check` 在三处有任何一处过期、或技能数超过 66 时失败，CI 会跑这一条。分组只在 `scripts/skill-tree.txt` 里改。每个技能的线条图标在 `docs/icons/<名称>.svg`，脚本把它画进树图、内联进介绍页（技能区和流程图里写着 `data-skill` 的图标位）、在上表引用；缺图标或不合画法（见 `docs/icons/README.md`）时 `--check` 失败。
+技能树由 `scripts/skill-tree.py` 生成，数据只在 `scripts/skill-tree.txt` 里改：每个技能属于哪个分支、哪一层、主要在哪个阶段，技能之间的前置（`needs`）、连招（`combo`）、协同（`synergy`），以及还没写的灰格（`slot`）。同一棵树出现在这里、介绍页和 `start` 技能里，树图是 `docs/skill-tree.svg`；每个技能末尾的“在技能树里的位置”、上面几处写的技能数、介绍页顶栏的版本号也由它生成。`scripts/skill-tree.py --check` 在这些地方有一处过期时失败，CI 会跑这一条；它同时查：技能加灰格不超过 66 个，前置不成环、前置的层不高于后一个，每个技能都在某套连招里，正文里的 `rndstack:<名称>` 都指向现有技能，description 不超过 200 字。每个技能的线条图标在 `docs/icons/<名称>.svg`，脚本把它画进树图、内联进介绍页（技能区和流程图里写着 `data-skill` 的图标位）、在上表引用；缺图标或不合画法（见 `docs/icons/README.md`）时 `--check` 失败。灰格不需要图标，点亮时再画。
 
 ## 与 gstack、pstack 的关系
 
