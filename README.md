@@ -74,7 +74,7 @@ gstack 或 pstack 的原址万一取不到（仓库删了、改成私有），�
 
 ## 技能
 
-装好以后输入 `/rndstack:start`（其它平台是 `/rndstack-start`）：它显示下面这棵技能树，检查 gstack 和 pstack 是否就绪，判断项目在哪个阶段、在哪套连招的第几招，然后直接进入该阶段的技能。
+装好以后输入 `/rndstack:start`（其它平台是 `/rndstack-start`）：它显示下面这棵技能树，检查 gstack 和 pstack 是否就绪，判断项目在哪个阶段、在哪套连招的第几招，然后直接进入该阶段的技能。要直接走某一套连招，在后面加上它的标识，比如 `/rndstack:start paper`（连招列表见下）。
 
 <!-- skill-tree:start（由 scripts/skill-tree.py 生成，不要手改；分组改 scripts/skill-tree.txt） -->
 当前 **16/66** 个技能，另有 44 个灰格（规划好、等有了真实出处再写的技能，规则见 `skills/distill/SKILL.md`）。每一行是一个分支，每一列是一层：T1 被动（各阶段常驻）、T2 主动（要一个阶段产物）、T3 进阶（要前一招的产物）。虚线圈是灰格。
@@ -211,17 +211,17 @@ flowchart LR
 
 ### 连招
 
-一串有固定顺序的技能，前一招交出的产物是后一招的前置。缺了某一招的产物，就回到交出它的那一招。
+一串有固定顺序的技能，前一招交出的产物是后一招的前置。缺了某一招的产物，就回到交出它的那一招。一句话启动：`/rndstack:start <标识>`（其它平台 `/rndstack-start <标识>`），或者说“走<连招名>这套连招”；之后每招做完会提示并进入下一招，要你拍板、代价大或停在 PR 时停下等你。
 
-| 连招 | 什么时候起手 | 招式 |
-|---|---|---|
-| 想法到 PR | 新功能、新项目 | `start` → gstack `/office-hours` → `evidence-first` → gstack `/autoplan` → `decision-gate` → `consolidate-spec` → pstack `poteto-mode` → `delegate-verify` → gstack `/review` → review-triage（灰格） → release-gate（灰格） → gstack `/gstack-ship` → `distill` |
-| 离开再回来 | 用户要离开、电脑会离线、挪到云端 | `session-log` → `handoff` → `cloud-setup` → `start` |
-| 用实验回答质疑 | 有人质疑算法、阈值、数字 | `doubt-to-experiment` → baseline-first（灰格） → experiment-log（灰格） → stats-check（灰格） → `verification-gate` → `decision-gate` |
-| 报告到投稿 | 研究做完要发表 | `literature-scan` → report-writing（灰格） → `report-to-paper` → `research-doc-review` → `latex-report` → submission-check（灰格） → rebuttal（灰格） |
-| 立项到验收 | 申报或承接科研项目 | research-question（灰格） → proposal-draft（灰格） → metric-plan（灰格） → progress-report（灰格） → milestone-review（灰格） → test-report（灰格） → acceptance-pack（灰格） |
-| 定稿后的新要求 | 已有定稿，用户又提一批要求 | change-request（灰格） → review-panel（灰格） → `decision-gate` → `consolidate-spec` |
-| 出错到规则 | 故障、实验翻车、返工 | root-cause（灰格） → incident-review（灰格） → `distill` → skill-audit（灰格） |
+| 连招 | 标识 | 什么时候起手 | 招式 |
+|---|---|---|---|
+| 想法到 PR | `mainline` | 新功能、新项目 | `start` → gstack `/office-hours` → `evidence-first` → gstack `/autoplan` → `decision-gate` → `consolidate-spec` → pstack `poteto-mode` → `delegate-verify` → gstack `/review` → review-triage（灰格） → release-gate（灰格） → gstack `/gstack-ship` → `distill` |
+| 离开再回来 | `relay` | 用户要离开、电脑会离线、挪到云端 | `session-log` → `handoff` → `cloud-setup` → `start` |
+| 用实验回答质疑 | `doubt` | 有人质疑算法、阈值、数字 | `doubt-to-experiment` → baseline-first（灰格） → experiment-log（灰格） → stats-check（灰格） → `verification-gate` → `decision-gate` |
+| 报告到投稿 | `paper` | 研究做完要发表 | `literature-scan` → report-writing（灰格） → `report-to-paper` → `research-doc-review` → `latex-report` → submission-check（灰格） → rebuttal（灰格） |
+| 立项到验收 | `project` | 申报或承接科研项目 | research-question（灰格） → proposal-draft（灰格） → metric-plan（灰格） → progress-report（灰格） → milestone-review（灰格） → test-report（灰格） → acceptance-pack（灰格） |
+| 定稿后的新要求 | `revise` | 已有定稿，用户又提一批要求 | change-request（灰格） → review-panel（灰格） → `decision-gate` → `consolidate-spec` |
+| 出错到规则 | `incident` | 故障、实验翻车、返工 | root-cause（灰格） → incident-review（灰格） → `distill` → skill-audit（灰格） |
 
 ### 按阶段看
 

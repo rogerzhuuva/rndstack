@@ -315,8 +315,11 @@ def text_tree(t, count):
         for j, s in enumerate(skills):
             it = t.items[s]
             out.append(f"{pad}{'└─' if j == len(skills) - 1 else '├─'} {it['tier']} {s}")
-    combos = "、".join(name for _, name, _, _ in t.combos)
-    return "```text\n" + "\n".join(out) + "\n```\n\n" + f"连招：{combos}。每套的招式见 README 或各技能末尾的“在技能树里的位置”。\n"
+    rows = ["", "连招（`/rndstack:start <标识或名称>` 一句话启动，做法见下面“按连招启动”；带“灰格”的招式还没写成技能，照 `scripts/skill-tree.txt` 里它的一句话说明手工做）：", ""]
+    for cid, name, when, steps in t.combos:
+        chain = " → ".join(s if s not in t.items or t.items[s]["kind"] == "skill" else f"{s}（灰格）" for s in steps)
+        rows.append(f"- **{name}**（`{cid}`），{when}：{chain}")
+    return "```text\n" + "\n".join(out) + "\n```\n" + "\n".join(rows) + "\n"
 
 
 def mermaid(t, count):
@@ -381,10 +384,13 @@ def readme_block(t, count, icons):
                 f'| <img src="docs/icons/{s}.svg" width="28" height="28" alt=""> | `/rndstack:{s}` | {bname[bid]} '
                 f"| {it['tier']} {TIERS[it['tier']]} | {t.stage_label(it['stage'])} | {it['blurb'].replace('|', '&#124;')} |"
             )
-    out += ["", "### 连招", "", "一串有固定顺序的技能，前一招交出的产物是后一招的前置。缺了某一招的产物，就回到交出它的那一招。", "",
-            "| 连招 | 什么时候起手 | 招式 |", "|---|---|---|"]
-    for _, name, when, steps in t.combos:
-        out.append(f"| {name} | {when} | {' → '.join(step_md(t, s) for s in steps)} |")
+    out += ["", "### 连招", "",
+            "一串有固定顺序的技能，前一招交出的产物是后一招的前置。缺了某一招的产物，就回到交出它的那一招。"
+            "一句话启动：`/rndstack:start <标识>`（其它平台 `/rndstack-start <标识>`），或者说“走<连招名>这套连招”；"
+            "之后每招做完会提示并进入下一招，要你拍板、代价大或停在 PR 时停下等你。", "",
+            "| 连招 | 标识 | 什么时候起手 | 招式 |", "|---|---|---|---|"]
+    for cid, name, when, steps in t.combos:
+        out.append(f"| {name} | `{cid}` | {when} | {' → '.join(step_md(t, s) for s in steps)} |")
     out += ["", "### 按阶段看", "", "| 阶段 | 用到的 gstack、pstack | 主要在这一阶段的技能 |", "|---|---|---|"]
     for sid, (name, note) in t.stages.items():
         if sid == "0":
@@ -431,6 +437,11 @@ def links_block(t, s):
             prev = f"上一招 {step_md(t, steps[i - 1]) if steps[i - 1] not in t.items else ref(steps[i - 1])}" if i else "起手"
             nxt = f"下一招 {step_md(t, steps[i + 1]) if steps[i + 1] not in t.items else ref(steps[i + 1])}" if i + 1 < len(steps) else "收招"
             rows.append(f"- 连招“{name}”第 {i + 1}/{len(steps)} 招：{prev}；{nxt}")
+    if s != "start" and any(s in steps for *_, steps in t.combos):
+        rows.append(
+            "- 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；"
+            "下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 的“按连招启动”。"
+        )
     if not rows:
         rows.append("- 入口技能，不在连招里：它把你送进各个连招。")
     return "\n".join(out + rows) + "\n"
@@ -580,9 +591,9 @@ def html_block(t, count, icons):
         out.append("      </div>")
     out.append("    </div>")
     out.append('    <h3 class="combos-h">连招</h3>')
-    out.append('    <p class="combos-p">一串有固定顺序的技能，前一招交出的产物是后一招的前置；缺了哪一招的产物，就回到交出它的那一招。</p>')
+    out.append('    <p class="combos-p">一串有固定顺序的技能，前一招交出的产物是后一招的前置；缺了哪一招的产物，就回到交出它的那一招。输入 <code>/rndstack:start &lt;标识&gt;</code> 一句话启动，之后每招做完会提示并进入下一招。</p>')
     out.append('    <div class="combos">')
-    for _, name, when, steps in t.combos:
+    for cid, name, when, steps in t.combos:
         chips = []
         for s in steps:
             if s.startswith("/") or s.startswith("pstack "):
@@ -591,7 +602,7 @@ def html_block(t, count, icons):
                 chips.append(f'<span class="grey">{s}</span>')
             else:
                 chips.append(f'<span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">{icons[s]}</svg>{s}</span>')
-        out.append(f'      <div class="combo"><h4>{e(name)}<small>{e(when)}</small></h4><p class="chain">{"<i>→</i>".join(chips)}</p></div>')
+        out.append(f'      <div class="combo"><h4>{e(name)}<small>{e(when)}　·　/rndstack:start {cid}</small></h4><p class="chain">{"<i>→</i>".join(chips)}</p></div>')
     out.append("    </div>")
     return "\n".join(out) + "\n"
 

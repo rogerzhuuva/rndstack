@@ -64,4 +64,5 @@ description: 把一次项目工作中得到的方法经验沉淀成 RnDStack 技
 - 前置：`rndstack:session-log`，交来返工、意外、被纠正的记录（推荐先做，没有就在这里补）
 - 连招“想法到 PR”第 13/13 招：上一招 gstack `/gstack-ship`；收招
 - 连招“出错到规则”第 3/4 招：上一招 incident-review（灰格，还没写）；下一招 skill-audit（灰格，还没写）
+- 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 的“按连招启动”。
 <!-- skill-links:end -->

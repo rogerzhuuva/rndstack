@@ -1,6 +1,6 @@
 ---
 name: start
-description: 一键启动 RnDStack。显示技能树和当前技能数，检查 gstack、pstack 和模型配置是否就绪，从仓库里的证据判断项目处在总流程的哪个阶段，接上会话记录，然后直接进入该阶段的技能。用户说"一键启动""开始工作""用 rndstack 开始""接着上次做"，或输入 /rndstack:start 时使用。只想了解流程本身时用 rndstack:flow。
+description: 一键启动 RnDStack：显示技能树，查 gstack、pstack 是否就绪，判断项目在哪个阶段、在哪套连招的第几招，接上会话记录，直接进入该做的技能。用户说"一键启动""开始工作""接着上次做""走某某连招"，或输入 /rndstack:start（可带连招名）时使用。只想了解流程用 rndstack:flow。
 ---
 
 # 一键启动
@@ -47,7 +47,15 @@ RnDStack 技能树  16/66（另有 44 个灰格待点亮）
    └─ T2 cloud-setup
 ```
 
-连招：想法到 PR、离开再回来、用实验回答质疑、报告到投稿、立项到验收、定稿后的新要求、出错到规则。每套的招式见 README 或各技能末尾的“在技能树里的位置”。
+连招（`/rndstack:start <标识或名称>` 一句话启动，做法见下面“按连招启动”；带“灰格”的招式还没写成技能，照 `scripts/skill-tree.txt` 里它的一句话说明手工做）：
+
+- **想法到 PR**（`mainline`），新功能、新项目：start → /office-hours → evidence-first → /autoplan → decision-gate → consolidate-spec → pstack poteto-mode → delegate-verify → /review → review-triage（灰格） → release-gate（灰格） → /gstack-ship → distill
+- **离开再回来**（`relay`），用户要离开、电脑会离线、挪到云端：session-log → handoff → cloud-setup → start
+- **用实验回答质疑**（`doubt`），有人质疑算法、阈值、数字：doubt-to-experiment → baseline-first（灰格） → experiment-log（灰格） → stats-check（灰格） → verification-gate → decision-gate
+- **报告到投稿**（`paper`），研究做完要发表：literature-scan → report-writing（灰格） → report-to-paper → research-doc-review → latex-report → submission-check（灰格） → rebuttal（灰格）
+- **立项到验收**（`project`），申报或承接科研项目：research-question（灰格） → proposal-draft（灰格） → metric-plan（灰格） → progress-report（灰格） → milestone-review（灰格） → test-report（灰格） → acceptance-pack（灰格）
+- **定稿后的新要求**（`revise`），已有定稿，用户又提一批要求：change-request（灰格） → review-panel（灰格） → decision-gate → consolidate-spec
+- **出错到规则**（`incident`），故障、实验翻车、返工：root-cause（灰格） → incident-review（灰格） → distill → skill-audit（灰格）
 <!-- skill-tree:end -->
 
 括号里是这一阶段用到的 gstack、pstack 技能。这棵树由 `scripts/skill-tree.py` 生成，不手改。
@@ -72,6 +80,8 @@ RnDStack 技能树  16/66（另有 44 个灰格待点亮）
 - gstack 装了但技能调不起来，先跑 `~/.claude/skills/gstack/bin/gstack-doctor`，它逐项给出修法。
 
 ### 3. 判断项目在哪个阶段
+
+用户点名了一套连招时（例如 `/rndstack:start paper`、"走报告到投稿这套连招"），不按下表判断，改按下面“按连招启动”一节做。
 
 先读最近一份会话记录开头的阶段和状态（位置见 `rndstack:session-log`），再用下表的证据核对。从第 1 阶段往下查，停在第一个"还没走完"的阶段。
 
@@ -99,6 +109,22 @@ RnDStack 技能树  16/66（另有 44 个灰格待点亮）
 ### 5. 宣布阶段，直接进入
 
 用一句话告诉用户"现在是第几阶段，接下来用哪个技能"，然后马上调用 `rndstack:flow` 阶段表里那个阶段对应的技能，不停下来等确认。那个技能不在时，按 `AGENTS.md` 的对照表手工做，并说明是手工做的。
+
+## 按连招启动
+
+连招是第 1 步技能树下面列的那几套：每套是一串固定顺序的技能，前一招交出的产物是后一招的前置。用户一句话就能启动一套，之后一招接一招往下走。
+
+1. **认出是哪一套。** 用户说了连招名（“报告到投稿”）、标识（`paper`，可以跟在 `/rndstack:start` 后面），或描述的情况正好是某一套的起手条件。对不上，或者有两套都像，把连招列表摆出来问一次，不猜。
+2. **第 1、2 步照做**：显示技能树，检查前提。
+3. **定从第几招开始。** 默认从第一招开始。仓库里已经有前面几招的产物时（每个技能末尾“在技能树里的位置”的“前置”一行写着要什么产物），从第一招往后查，停在第一个产物还没有的那一招。拿不准就往前判，和第 3 步一样只读不改。用户说“从头开始”就从第一招开始。第一招是 `start` 本身的（想法到 PR），这一招就是现在这一步，从第二招算起。
+4. **第 4 步照做**，会话记录的状态行里写上“连招：<名称>，第 i/n 招”。
+5. **宣布并进入。** 一句话说清“走<名称>，共 n 招，从第 i 招 <技能> 开始，之后依次是……”，然后直接进入那一招，不等确认。招式是 gstack、pstack 的技能就调用它，不在时按 `AGENTS.md` 的对照表手工做；是灰格（还没写成技能），就按它的一句话说明手工做（说明在本仓库 `scripts/skill-tree.txt` 的 `slot` 行，README 的灰格清单里也有），并说明这一步没有现成的技能。
+6. **一招做完，提示并进入下一招。** 每个技能末尾“在技能树里的位置”写着这套连招的下一招。说一句“第 i 招完成，交出了<产物>；下一招是<技能>”，然后直接进入。遇到下面几种情况停下来等用户，并把“连招：<名称>，第几招”记进会话记录，下次 `start` 从这里接上：
+   - 下一招要用户拍板（`rndstack:decision-gate` 的关口）；
+   - 下一招代价大（例如 `/autoplan`，按下面“代价大的阶段先提醒”）；
+   - 交付停在 PR，等用户合并；
+   - 用户说先停。
+7. **收招。** 最后一招做完，说“<名称>走完”，列出这一路交出的产物。这套连招里没有 `rndstack:distill` 的，问一句要不要沉淀这一轮的经验。
 
 ## 规则
 

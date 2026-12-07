@@ -107,4 +107,5 @@ description: 给“大模型参与推理”的系统加硬性核验。大模型�
 - 前置：`rndstack:doubt-to-experiment`，交来预先登记的假设和判定规则（推荐先做，没有就在这里补）
 - 协同：`rndstack:delegate-verify`，子代理交回的结论用程序核验，不靠读报告
 - 连招“用实验回答质疑”第 5/6 招：上一招 stats-check（灰格，还没写）；下一招 `rndstack:decision-gate`
+- 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 的“按连招启动”。
 <!-- skill-links:end -->
