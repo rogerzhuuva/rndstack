@@ -89,4 +89,5 @@ description: 用实验回答对设计的质疑。有人质疑某个算法、公�
 - 后续：`rndstack:verification-gate`，交给它预先登记的假设和判定规则
 - 后续：`rndstack:report-to-paper`，交给它实验报告
 - 连招“用实验回答质疑”第 1/6 招：起手；下一招 baseline-first（灰格，还没写）
+- 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 的“按连招启动”。
 <!-- skill-links:end -->
