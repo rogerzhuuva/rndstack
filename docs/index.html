@@ -98,19 +98,31 @@ nav.links a:hover { color: var(--text); }
 .key { display: inline-flex; align-items: center; gap: 7px; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
 .gs { --c: var(--g); } .rs { --c: var(--r); } .ps { --c: var(--p); } .hu { --c: var(--h); }
-ol.stages { list-style: none; margin: 0; padding: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+ol.stages { list-style: none; margin: 0; padding: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 22px; }
 ol.stages li { position: relative; padding: 18px 18px 20px; border-radius: 12px; background: var(--card); min-height: 138px; }
+/* 阶段之间的箭头：同一行里指向右边，一行的最后一张指向下一行开头 */
+ol.stages li::after { content: ""; position: absolute; top: 50%; right: -16px; width: 7px; height: 7px; border: solid var(--faint); border-width: 1.75px 1.75px 0 0; transform: translateY(-50%) rotate(45deg); }
+ol.stages li:nth-child(4n)::after, ol.stages li:last-child::after { display: none; }
 .stages .n { font-family: var(--mono); font-size: 12px; color: var(--faint); }
 .stages h3 { font-size: 22px; margin-top: 4px; }
 .stages .tool { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-family: var(--mono); font-size: 12.5px; color: var(--c); overflow-wrap: anywhere; }
 .stages .out { margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.6; }
-.stages li.gate { background: color-mix(in srgb, var(--h) 13%, var(--card)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--h) 45%, transparent); }
-.stages li.gate .n { color: var(--h); }
+.stages li.gate { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--h) 45%, transparent); }
+.gate-tag { display: flex; gap: 8px; align-items: flex-start; margin: 12px -8px -10px; padding: 9px 10px; border-radius: 9px; background: color-mix(in srgb, var(--h) 13%, var(--card)); font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+.gate-tag b { font-weight: 600; color: var(--h); margin-right: 6px; }
+.gate-tag code { color: var(--h); }
+.stages .gate-tag .ico { position: static; width: 22px; height: 22px; margin-top: 1px; color: var(--h); }
 .flow-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 14px 14px; font-size: 13.5px; color: var(--muted); }
 .flow-foot div { padding: 12px 18px; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; border-radius: 12px; border: 1px dashed var(--line); }
 .flow-foot code { color: var(--r); }
-@media (max-width: 860px) { ol.stages { grid-template-columns: 1fr 1fr; } ol.stages li { min-height: 0; } }
-@media (max-width: 480px) { ol.stages { grid-template-columns: 1fr; } .flow-foot { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { ol.stages { grid-template-columns: 1fr 1fr; } ol.stages li { min-height: 0; } ol.stages li:nth-child(4n)::after { display: block; } ol.stages li:nth-child(2n)::after { display: none; } }
+@media (max-width: 480px) {
+  ol.stages { grid-template-columns: 1fr; gap: 20px; }
+  ol.stages li:nth-child(n)::after { display: block; top: auto; bottom: -14px; right: auto; left: 50%; transform: translateX(-50%) rotate(135deg); }
+  ol.stages li:last-child::after { display: none; }
+  .flow-foot { grid-template-columns: 1fr; }
+  .flow-head b { flex-basis: 100%; }
+}
 
 /* 通用小节 */
 section.wrap { padding-top: 112px; }
@@ -231,7 +243,7 @@ section.wrap { padding-top: 112px; }
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>RnDStack <small>0.11.23</small></a>
+    <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>RnDStack <small>0.11.24</small></a>
     <nav class="links" aria-label="页内导航">
       <a href="#flow">流程</a>
       <a href="#install">安装</a>
@@ -286,16 +298,16 @@ section.wrap { padding-top: 112px; }
       <ol class="stages">
         <li class="gs"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="ac" cx="25" cy="20" r="10"/><path d="M18 27c-2.6-2.2-4-5.2-4-8.6C14 12.6 18.6 8 24 8s10 4.6 10 10.4c0 3.4-1.4 6.4-4 8.6-1.4 1.2-2 2.8-2 4.6v1.4h-8v-1.4c0-1.8-.6-3.4-2-4.6z"/><path d="M20 37h8M21.5 41h5"/><path d="M24 4v.5M38 10l-.4.4M10 10l.4.4"/></svg><span class="n">01</span><h3>定题</h3><div class="tool"><i class="dot"></i>/office-hours</div><p class="out">设计文档，用户批准后往下走</p></li>
         <li class="rs"><svg class="ico" data-skill="evidence-first" viewBox="0 0 48 48" aria-hidden="true"><circle class="ac" cx="31" cy="29" r="7.5"/> <path d="M11 6.5h15l7 7v6"/> <path d="M26 6.5v7h7"/> <path d="M11 6.5v33h11"/> <path d="M15.5 16h7M15.5 21.5h9M15.5 27h4"/> <circle cx="30" cy="30" r="7"/> <path d="M35.2 35.2l6.3 6.3"/></svg><span class="n">02</span><h3>事实核对</h3><div class="tool"><i class="dot"></i>evidence-first</div><p class="out">一页依赖事实记录，每条有依据</p></li>
-        <li class="gs"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M22 18h19v14h-4v5l-6-5h-9z"/><path d="M7 9h22v14H17l-6 5v-5H7z"/><path d="M33 17h8v14h-4v5l-6-5h-9v-4"/><path d="M12 14.5h12M12 18.5h7"/></svg><span class="n">03</span><h3>评审</h3><div class="tool"><i class="dot"></i>/autoplan</div><p class="out">评审记录和待决事项</p></li>
-        <li class="hu gate"><svg class="ico" data-skill="decision-gate" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M25 9h13l4 4-4 4H25z"/> <path d="M24 42V6"/> <path d="M24 10h13l3.6 3.6L37 17.2H24"/> <path d="M24 21H12l-3.6 3.6L12 28.2h12"/> <path d="M17 42c2.6-.8 11.4-.8 14 0"/></svg><span class="n">关口</span><h3>用户拍板</h3><div class="tool"><i class="dot"></i>decision-gate</div><p class="out">改变已定方向的建议在这里一次问完</p></li>
+        <li class="gs gate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M22 18h19v14h-4v5l-6-5h-9z"/><path d="M7 9h22v14H17l-6 5v-5H7z"/><path d="M33 17h8v14h-4v5l-6-5h-9v-4"/><path d="M12 14.5h12M12 18.5h7"/></svg><span class="n">03</span><h3>评审</h3><div class="tool"><i class="dot"></i>/autoplan</div><p class="out">评审记录和待决事项</p><div class="gate-tag hu"><svg class="ico" data-skill="decision-gate" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M25 9h13l4 4-4 4H25z"/> <path d="M24 42V6"/> <path d="M24 10h13l3.6 3.6L37 17.2H24"/> <path d="M24 21H12l-3.6 3.6L12 28.2h12"/> <path d="M17 42c2.6-.8 11.4-.8 14 0"/></svg><span><b>关口</b>用户拍板，<code>decision-gate</code> 一次问完，答复后才进定稿</span></div></li>
         <li class="rs"><svg class="ico" data-skill="consolidate-spec" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="21" y="15" width="19" height="26" rx="2"/> <path d="M8 31V7.5A1.5 1.5 0 0 1 9.5 6H27v4"/> <path d="M14 36V12.5a1.5 1.5 0 0 1 1.5-1.5H33v3"/> <rect x="20" y="14" width="19" height="26" rx="2"/> <path d="M24.5 21.5h10M24.5 26.5h10M24.5 31.5h6"/></svg><span class="n">04</span><h3>定稿</h3><div class="tool"><i class="dot"></i>consolidate-spec</div><p class="out">单一正文，评审过程移到存档</p></li>
         <li class="ps"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="12" y="13" width="28" height="22" rx="3"/><rect x="7" y="9" width="34" height="28" rx="3"/><path d="M7 15h34"/><path d="M18 22l-4 4 4 4M30 22l4 4-4 4M26 20.5l-4 11"/></svg><span class="n">05</span><h3>实现</h3><div class="tool"><i class="dot"></i>poteto-mode · tdd</div><p class="out">代码和测试，行为有证据</p></li>
         <li class="gs"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="ac" cx="22" cy="22" r="10"/><circle cx="21" cy="21" r="11"/><path d="M29 29l10 10"/><path d="M16 21l3.6 3.6 6.4-7"/></svg><span class="n">06</span><h3>检查</h3><div class="tool"><i class="dot"></i>/review · /qa</div><p class="out">审查发现及修复</p></li>
         <li class="gs"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M9 25l31-14-9 29-7-10z"/><path d="M6 22.5L41 8l-9.5 30.5-8-10.5z"/><path d="M41 8L23.5 28v9l4.2-4.4"/></svg><span class="n">07</span><h3>交付</h3><div class="tool"><i class="dot"></i>/gstack-ship</div><p class="out">合并请求，由用户合并</p></li>
+        <li class="rs"><svg class="ico" data-skill="distill" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M8.5 31c1-4.6 4.8-7.6 9.5-7.6s8.4 3 9.4 7.6c.6 4.8-3.6 8-9.4 8s-10-3.2-9.5-8z"/> <path d="M18 21.5c-6 0-10.5 4.6-10.5 9.8 0 5.4 4.6 8.7 10.5 8.7s10.5-3.3 10.5-8.7c0-5.2-4.5-9.8-10.5-9.8z"/> <path d="M16 21.7V14h4v7.7"/> <path d="M18 14c0-4 3-6.5 7.5-6.5 4.8 0 8.4 2.8 11.5 8.5"/> <path d="M39 25.5c-1.6 2.6-2.4 4.2-2.4 5.4a2.4 2.4 0 0 0 4.8 0c0-1.2-.8-2.8-2.4-5.4z"/></svg><span class="n">08</span><h3>沉淀</h3><div class="tool"><i class="dot"></i>distill</div><p class="out">每轮都做，把经验写成规则</p></li>
       </ol>
       <div class="flow-foot">
         <div class="rs"><svg class="ico" data-skill="session-log" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M30 8h6v14l-3-2.4-3 2.4z"/> <path d="M24 12.5c-4.4-2.4-10-3.2-17-2.6v26.6c7-.6 12.6.2 17 2.6"/> <path d="M24 12.5c4.4-2.4 10-3.2 17-2.6v26.6c-7-.6-12.6.2-17 2.6z"/> <path d="M11 17c3.4-.2 6.4.2 9 1.2M11 22.5c3.4-.2 6.4.2 9 1.2M11 28c2.4 0 4.4.2 6 .6"/> <path d="M29 8.6v12.8l3-2.4 3 2.4V9"/></svg>全程 <code>session-log</code> 把过程记进仓库</div>
-        <div class="rs"><svg class="ico" data-skill="distill" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M8.5 31c1-4.6 4.8-7.6 9.5-7.6s8.4 3 9.4 7.6c.6 4.8-3.6 8-9.4 8s-10-3.2-9.5-8z"/> <path d="M18 21.5c-6 0-10.5 4.6-10.5 9.8 0 5.4 4.6 8.7 10.5 8.7s10.5-3.3 10.5-8.7c0-5.2-4.5-9.8-10.5-9.8z"/> <path d="M16 21.7V14h4v7.7"/> <path d="M18 14c0-4 3-6.5 7.5-6.5 4.8 0 8.4 2.8 11.5 8.5"/> <path d="M39 25.5c-1.6 2.6-2.4 4.2-2.4 5.4a2.4 2.4 0 0 0 4.8 0c0-1.2-.8-2.8-2.4-5.4z"/></svg>结束后 <code>distill</code> 把经验写成规则</div>
+        <div class="rs"><svg class="ico" data-skill="handoff" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="15" y="6" width="10" height="5.5" rx="1.5"/> <path d="M14 9H9.5a1.5 1.5 0 0 0-1.5 1.5v28A1.5 1.5 0 0 0 9.5 40h21a1.5 1.5 0 0 0 1.5-1.5V30"/> <path d="M26 9h4.5a1.5 1.5 0 0 1 1.5 1.5v6"/> <rect x="14" y="6.5" width="12" height="5" rx="1.5"/> <path d="M13 19.5l1.8 1.8 3.2-3.4M21.5 20h5"/> <path d="M13 27.5l1.8 1.8 3.2-3.4M21.5 28h4"/> <path d="M13 34.5h3.5"/> <path d="M28 23h14M37.5 18.5L42 23l-4.5 4.5"/></svg>人要离开时 <code>handoff</code> 交接</div>
       </div>
     </div>
   </div>
@@ -656,6 +668,7 @@ section.wrap { padding-top: 112px; }
       <p>新增技能改次版本号，修改现有技能改修订号。每条都写明来源是返工、意外还是被纠正。</p>
     </div>
     <div class="log">
+      <div class="row"><span class="v">0.11.24</span><p>开头的流程图补上第 8 阶段“沉淀”，关口并进评审卡片；阶段之间加上箭头，手机上竖着排。</p></div>
       <div class="row"><span class="v">0.11.23</span><p>核验闸门技能新增两条：看参照与不看参照的闸门分两臂报；发请求的脚本，续跑的状态机请审查人写实验去撞。</p></div>
       <div class="row"><span class="v">0.11.22</span><p>连招可以一句话启动：输入 /rndstack:start 加连招标识（如 paper），之后每招做完会提示并进入下一招，要你拍板或停在 PR 时停下。</p></div>
       <div class="row"><span class="v">0.11.21</span><p>技能树改成分层结构：八个分支 × 三层，规划中的 44 个技能先作为灰格登记，等有了出处再点亮；技能之间的前置和七套连招由脚本画出来，并写进每个技能的末尾。</p></div>
