@@ -12,6 +12,10 @@
 #   slot    | 分支 | 技能名 | 层 | 阶段号 | 一句话说明
 #             灰格：规划好、还没写的技能。等真实工作里有了出处（见 skills/distill/SKILL.md）再点亮：
 #             把 slot 改成 skill，写 skills/<名>/SKILL.md，画图标。灰格不需要图标，但和已有技能一起计入上限。
+#   draft   | 分支 | 技能名 | 层 | 阶段号 | 一句话说明
+#             草稿：按外部资料先写好的灰格，放在 drafts/<名>/SKILL.md（不在 skills/ 里，插件和 install.sh 都不装）。
+#             每条规则注明外部来源，文件里要有"草稿：未经实战"和"## 来源"一节。在真实工作里用过、
+#             按 distill 把来源换成实战出处后转正：移到 skills/<名>/，画图标，draft 改成 skill。计入上限。
 #   needs   | 后一个 | 前一个 | hard 或 soft | 前一个交给后一个的产物
 #             hard：没有这个产物就先回去做前一个；soft：推荐先做，没有也能在后一个里补
 #   synergy | 技能 | 技能 | 一起用为什么更好
@@ -48,9 +52,9 @@ slot | main | scope-guard | T1 | 5 | 实现中发现范围在长时，停下来�
 slot | main | cost-estimate | T1 | all | 重操作前估时间和用量，定止损点
 slot | main | spike | T2 | 2 | 限时预研：只回答一个问题，交结论不交代码
 skill | main | consolidate-spec | T2 | 4 | 评审后把设计文档合并成单一正文并存档评审记录
-slot | main | root-cause | T2 | 5 | 排障：复现、缩小、二分、找到根因再修
+draft | main | root-cause | T2 | 5 | 排障：复现、缩小、二分、找到根因再修
 slot | main | review-triage | T2 | 6 | 多个审查来源的发现去重、分级、定谁修
-slot | main | release-gate | T3 | 7 | 交付前的人工关口：写明验证证据、没做的事、回滚办法
+draft | main | release-gate | T3 | 7 | 交付前的人工关口：写明验证证据、没做的事、回滚办法
 
 skill | collab | decision-gate | T1 | 3 | 哪些事助手自己定，哪些必须用户拍板，怎么一次问清
 slot | collab | assumption-ledger | T1 | all | 设计里的假设逐条登记，写明到期复核的时间和办法
@@ -65,18 +69,18 @@ slot | agents | review-panel | T2 | 3 | 按角度并行评审、各存一份、�
 slot | agents | long-run-guard | T2 | all | 无人值守的长时间运行：检查点、预算上限、止损条件
 slot | agents | merge-arbiter | T3 | 5 | 并行产出在内容上冲突时怎样裁决和合并
 
-slot | research | experiment-log | T1 | all | 每次运行记配置、种子、数据版本、结果和结论，失败也记
-slot | research | data-provenance | T1 | all | 数据来源、版本、划分和处理步骤写成数据卡
+draft | research | experiment-log | T1 | all | 每次运行记配置、种子、数据版本、结果和结论，失败也记
+draft | research | data-provenance | T1 | all | 数据来源、版本、划分和处理步骤写成数据卡
 slot | research | research-question | T2 | 1 | 把模糊课题收敛成可检验的问题和假设树，写明不研究什么
 skill | research | literature-scan | T2 | 1 | 改方向或写论文之前做一轮有据可查的文献检索：分路检索、脚本逐条核对、综述与方向分开、“没找到”和“没有”分开写
 slot | research | baseline-first | T2 | 3 | 先立最简单的基线和对照，再谈改进
 skill | research | doubt-to-experiment | T2 | 3 | 用实验回答对设计的质疑：预先登记、开发集与测试集分开、测试集只跑一次、报告加可调用代码
 skill | research | verification-gate | T2 | 5 | 给大模型参与推理的系统加硬性核验：模型只形式化和讲解，程序算结论，过确定性闸门，不过就不下结论；配重放命令和错误注入表
-slot | research | stats-check | T2 | 6 | 样本量、置信区间、多重比较、效应量的核对
-slot | research | leakage-check | T2 | 6 | 评测集泄漏、数据污染、训练测试重叠的排查
+draft | research | stats-check | T2 | 6 | 样本量、置信区间、多重比较、效应量的核对
+draft | research | leakage-check | T2 | 6 | 评测集泄漏、数据污染、训练测试重叠的排查
 slot | research | field-test | T2 | 6 | 实物或现场测试的计划、记录，以及仿真与实测的差距
-slot | research | negative-result | T3 | 8 | 负结果如实记录，按预先写好的停止规则收手
-slot | research | repro-package | T3 | 7 | 复现包：环境锁定、一键重跑、结果比对
+draft | research | negative-result | T3 | 8 | 负结果如实记录，按预先写好的停止规则收手
+draft | research | repro-package | T3 | 7 | 复现包：环境锁定、一键重跑、结果比对
 
 slot | writing | figure-from-script | T1 | all | 图表一律由脚本从结果文件生成，正文数字与图对账
 slot | writing | report-writing | T2 | 7 | 研究报告的写法：结论分级、限定语、证据链
@@ -84,8 +88,8 @@ slot | writing | bilingual-sync | T2 | 7 | 中英两版对照维护，不改数�
 skill | writing | report-to-paper | T3 | 7 | 把已完成的研究报告改写成论文稿：文献先查证再引用，对照原始结果文件审一致性，如实交代 AI 的参与
 skill | writing | latex-report | T3 | 7 | 把研究报告排成 LaTeX 并渲染成 PDF：正本仍是 Markdown，转换不改数字，交付前做静态检查
 slot | writing | slides-from-report | T3 | 7 | 汇报或答辩幻灯，每个数字指回报告
-slot | writing | submission-check | T3 | 7 | 投稿前检查：格式、声明、AI 参与披露、补充材料
-slot | writing | rebuttal | T3 | 7 | 审稿意见逐条回复，改稿位置一一对应
+draft | writing | submission-check | T3 | 7 | 投稿前检查：格式、声明、AI 参与披露、补充材料
+draft | writing | rebuttal | T3 | 7 | 审稿意见逐条回复，改稿位置一一对应
 
 slot | project | prior-work-ledger | T1 | all | 前期成果台账：哪些是继承的、出处在哪
 slot | project | proposal-draft | T2 | 1 | 申报书、立项书：指标可测，技术路线、进度、预算互相对得上
@@ -98,13 +102,13 @@ slot | project | milestone-review | T3 | 6 | 中期检查：逐条对指标和�
 slot | project | acceptance-pack | T3 | 7 | 结题验收材料包，跨文件一致性核对
 
 skill | memory | session-log | T1 | all | 把讨论和评审过程结构化地记进仓库
-slot | memory | decision-record | T1 | all | 决策记录：为什么这样定、否决了什么
+draft | memory | decision-record | T1 | all | 决策记录：为什么这样定、否决了什么
 slot | memory | incident-review | T2 | 8 | 事故复盘，产出交给 distill
 slot | memory | project-memory | T2 | all | 长期记忆和项目说明文件写什么、何时清理
 skill | memory | distill | T3 | 8 | 把新的方法经验沉淀进这个仓库
 slot | memory | skill-audit | T3 | 8 | 按会话记录统计技能用量，落实“半年没用就删”
 
-slot | env | secrets-hygiene | T1 | all | 秘密和内部地址不进仓库：提交前扫描，泄漏后怎么办
+draft | env | secrets-hygiene | T1 | all | 秘密和内部地址不进仓库：提交前扫描，泄漏后怎么办
 skill | env | cloud-setup | T2 | all | 云端会话里保持工具可用，以及常见问题的处理
 slot | env | platform-install | T2 | all | 在 WorkBuddy、DeepSeek Harness 等平台上安装并自检
 slot | env | repo-bootstrap | T2 | 1 | 新项目按约定建目录，让 start 能判断阶段
