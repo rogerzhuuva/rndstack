@@ -28,11 +28,13 @@ from pathlib import Path
 CAP = 66
 NEAR = 60  # 到这个数就提醒：先合并或替换，不再新增
 DESC_MAX = 200  # description 的字数上限：技能多了，平台会截掉或丢掉太长的描述
+DRAFT_MARK = "草稿：未经实战"  # 每个草稿开头都要有这句
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "scripts" / "skill-tree.txt"
 EXTERNAL = ROOT / "scripts" / "external-skills.txt"
 REPO_URL = "https://github.com/rogerzhuuva/rndstack/blob/main/skills"
 TIERS = {"T0": "入口", "T1": "被动", "T2": "主动", "T3": "进阶"}
+KIND_WORD = {"slot": "灰格", "draft": "草稿"}
 TIER_NOTE = {
     "T1": "无硬前置，各阶段常驻",
     "T2": "要一个阶段产物才解锁",
@@ -124,6 +126,35 @@ def read_skills():
     return names
 
 
+def read_drafts():
+    """返回 drafts/ 下每个草稿的名称，核对开头的说明段、草稿标记和来源一节。"""
+    names = []
+    root = ROOT / "drafts"
+    if not root.is_dir():
+        return names
+    for d in sorted(root.iterdir()):
+        f = d / "SKILL.md"
+        if not f.is_file():
+            continue
+        rel = f.relative_to(ROOT)
+        text = f.read_text(encoding="utf-8")
+        m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+        if not m:
+            raise Problem(f"{rel}：开头没有 --- 包起来的说明段")
+        meta = dict((k.strip(), v.strip()) for k, _, v in (line.partition(":") for line in m.group(1).splitlines()) if _)
+        if meta.get("name") != d.name:
+            raise Problem(f"{rel}：name 是 {meta.get('name')!r}，应当等于目录名 {d.name!r}")
+        desc = meta.get("description", "")
+        if not desc or len(desc) > DESC_MAX:
+            raise Problem(f"{rel}：description 要有，且不超过 {DESC_MAX} 字")
+        if DRAFT_MARK not in text:
+            raise Problem(f"{rel}：草稿开头要写明“{DRAFT_MARK}”，转正前读的人才知道这些规则还没经过实战")
+        if "\n## 来源\n" not in text:
+            raise Problem(f"{rel}：草稿要有“## 来源”一节，列出每条规则依据的外部资料")
+        names.append(d.name)
+    return names
+
+
 def read_external():
     """返回登记过的外部技能：{'/office-hours', 'pstack poteto-mode', ...}。"""
     out = set()
@@ -168,11 +199,12 @@ def read_tree(names, external):
         "branch": "branch | 分支标识 | 分支名 | 一句话",
         "skill": "skill | 分支 | 技能名 | 层 | 阶段号 | 一句话",
         "slot": "slot | 分支 | 技能名 | 层 | 阶段号 | 一句话",
+        "draft": "draft | 分支 | 技能名 | 层 | 阶段号 | 一句话",
         "needs": "needs | 后一个 | 前一个 | hard 或 soft | 产物",
         "synergy": "synergy | 技能 | 技能 | 说明",
         "combo": "combo | 标识 | 名称 | 起手条件 | 招式 > 招式 > …",
     }
-    width = {"stage": 4, "branch": 4, "skill": 6, "slot": 6, "needs": 5, "synergy": 4, "combo": 5}
+    width = {"stage": 4, "branch": 4, "skill": 6, "slot": 6, "draft": 6, "needs": 5, "synergy": 4, "combo": 5}
     lines = DATA.read_text(encoding="utf-8").splitlines()
     for n, raw in enumerate(lines, 1):
         line = raw.strip()
@@ -198,7 +230,7 @@ def read_tree(names, external):
                 raise Problem(f"{where}：分支 {bid} 重复")
             branch_ids.add(bid)
             t.branches.append((bid, name, note))
-        elif kind in ("skill", "slot"):
+        elif kind in ("skill", "slot", "draft"):
             _, bid, name, tier, sid, blurb = parts
             if bid not in branch_ids:
                 raise Problem(f"{where}：没有 {bid} 这个分支（分支要写在技能前面）")
@@ -210,7 +242,7 @@ def read_tree(names, external):
                 raise Problem(f"{where}：没有阶段 {sid}（阶段要写在技能前面）")
             if not blurb:
                 raise Problem(f"{where}：{name} 缺一句话说明")
-            if tier == "T0" and kind == "slot":
+            if tier == "T0" and kind != "skill":
                 raise Problem(f"{where}：入口（T0）不留灰格")
             t.items[name] = dict(kind=kind, branch=bid, tier=tier, stage=sid, blurb=blurb)
         elif kind == "needs":
@@ -225,15 +257,23 @@ def read_tree(names, external):
             _, cid, name, when, steps = parts
             t.combos.append((cid, name, when, [s.strip() for s in steps.split(">")]))
 
+    for n, it in t.items.items():
+        if it["kind"] != "skill" and n in names:
+            raise Problem(f"{rel}：{n} 已经写好了（skills/{n}/SKILL.md 存在），把 {it['kind']} 改成 skill；草稿转正的同时删掉 drafts/{n}")
     have = {n for n, it in t.items.items() if it["kind"] == "skill"}
     missing = sorted(set(names) - have)
     if missing:
         raise Problem(f"{rel} 里没有这些技能：{'、'.join(missing)}。给每个加一行 skill")
     for n in sorted(have - set(names)):
         raise Problem(f"{rel}：{n} 写成了 skill，但 skills/{n}/SKILL.md 不存在。还没写就改成 slot")
+    drafts = set(read_drafts())
     for n, it in t.items.items():
-        if it["kind"] == "slot" and n in names:
-            raise Problem(f"{rel}：{n} 已经写好了（skills/{n}/SKILL.md 存在），把 slot 改成 skill")
+        if it["kind"] == "draft" and n not in drafts:
+            raise Problem(f"{rel}：{n} 写成了 draft，但 drafts/{n}/SKILL.md 不存在。还没起草就改回 slot")
+        if it["kind"] != "draft" and n in drafts:
+            raise Problem(f"{rel}：drafts/{n}/SKILL.md 存在，但 {n} 写成了 {it['kind']}。草稿写成 draft；已转正就删掉 drafts/{n}")
+    for n in sorted(drafts - set(t.items)):
+        raise Problem(f"drafts/{n} 在 {rel} 里没有对应的行。加一行 draft，或删掉这个草稿")
 
     def known(name, where):
         if name not in t.items:
@@ -291,7 +331,7 @@ def read_tree(names, external):
 
 def check_refs(names):
     """技能正文、README、AGENTS 里的 rndstack:<名> 都要指向现有的技能。"""
-    files = [ROOT / "README.md", ROOT / "AGENTS.md"] + sorted((ROOT / "skills").glob("*/SKILL.md"))
+    files = [ROOT / "README.md", ROOT / "AGENTS.md"] + sorted((ROOT / "skills").glob("*/SKILL.md")) + sorted((ROOT / "drafts").glob("*/SKILL.md"))
     for f in files:
         for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
             for ref in REF.findall(line):
@@ -304,20 +344,22 @@ def check_refs(names):
 
 def text_tree(t, count):
     slots = len(t.skills(kind="slot"))
+    drafts = len(t.skills(kind="draft"))
     entry = t.skills(tier="T0")
-    out = [f"RnDStack 技能树  {count}/{CAP}（另有 {slots} 个灰格待点亮）", f"├─ 入口：{'、'.join(entry)}"]
+    out = [f"RnDStack 技能树  {count}/{CAP}（另有草稿 {drafts} 个、灰格 {slots} 个）", f"├─ 入口：{'、'.join(entry)}"]
     for i, (bid, name, note) in enumerate(t.branches):
         last = i == len(t.branches) - 1
         skills = [s for s in t.skills(branch=bid) if t.items[s]["tier"] != "T0"]
         n_slot = len(t.skills(branch=bid, kind="slot"))
-        out.append(f"{'└─' if last else '├─'} {name}（{note}；灰格 {n_slot}）")
+        n_draft = len(t.skills(branch=bid, kind="draft"))
+        out.append(f"{'└─' if last else '├─'} {name}（{note}；" + (f"草稿 {n_draft}，" if n_draft else "") + f"灰格 {n_slot}）")
         pad = "   " if last else "│  "
         for j, s in enumerate(skills):
             it = t.items[s]
             out.append(f"{pad}{'└─' if j == len(skills) - 1 else '├─'} {it['tier']} {s}")
-    rows = ["", "连招（`/rndstack:start <标识或名称>` 一句话启动，做法见下面“按连招启动”；带“灰格”的招式还没写成技能，照 `scripts/skill-tree.txt` 里它的一句话说明手工做）：", ""]
+    rows = ["", "连招（`/rndstack:start <标识或名称>` 一句话启动，做法见下面“按连招启动”；带“草稿”的招式照 `drafts/<名>/SKILL.md` 做并说明是草稿，带“灰格”的还没写，照 `scripts/skill-tree.txt` 里它的一句话说明手工做）：", ""]
     for cid, name, when, steps in t.combos:
-        chain = " → ".join(s if s not in t.items or t.items[s]["kind"] == "skill" else f"{s}（灰格）" for s in steps)
+        chain = " → ".join(s if s not in t.items or t.items[s]["kind"] == "skill" else f"{s}（{KIND_WORD[t.items[s]['kind']]}）" for s in steps)
         rows.append(f"- **{name}**（`{cid}`），{when}：{chain}")
     return "```text\n" + "\n".join(out) + "\n```\n" + "\n".join(rows) + "\n"
 
@@ -337,11 +379,12 @@ def mermaid(t, count):
             if it["kind"] == "skill":
                 out.append(f'  b_{bid} --> {node}(["{label}"])')
             else:
-                out.append(f'  b_{bid} -.- {node}["{label}"]:::slot')
+                out.append(f'  b_{bid} -.- {node}["{label}"]:::{it["kind"]}')
     for after, before, hard, _ in t.needs:
         a, b = "s_" + after.replace("-", "_"), "s_" + before.replace("-", "_")
         out.append(f"  {b} {'==>' if hard else '-->'} {a}")
     out.append("  classDef slot stroke-dasharray: 4 3,color:#8a887f")
+    out.append("  classDef draft stroke-dasharray: 4 3,fill:#f3e3d9")
     out.append("```")
     return "\n".join(out) + "\n"
 
@@ -351,8 +394,8 @@ def step_md(t, s, here=None):
         return f"gstack `{s}`"
     if s.startswith("pstack "):
         return f"pstack `{s[7:]}`"
-    if t.items[s]["kind"] == "slot":
-        return f"{s}（灰格）"
+    if t.items[s]["kind"] != "skill":
+        return f"{s}（{KIND_WORD[t.items[s]['kind']]}）"
     if s == here:
         return f"**{s}**"
     return f"`{s}`"
@@ -360,10 +403,12 @@ def step_md(t, s, here=None):
 
 def readme_block(t, count, icons):
     slots = t.skills(kind="slot")
+    drafts = t.skills(kind="draft")
     out = [
-        f"当前 **{count}/{CAP}** 个技能，另有 {len(slots)} 个灰格（规划好、等有了真实出处再写的技能，规则见 `skills/distill/SKILL.md`）。"
+        f"当前 **{count}/{CAP}** 个技能，另有 {len(drafts)} 个草稿和 {len(slots)} 个灰格。灰格是规划好、还没写的技能；"
+        "草稿是照外部资料先写好的一版，放在 `drafts/`，不随插件安装，等真实项目里用过、有了出处再转正（规则见 `skills/distill/SKILL.md`）。"
         "每一行是一个分支，每一列是一层：T1 被动（各阶段常驻）、T2 主动（要一个阶段产物）、T3 进阶（要前一招的产物）。"
-        "虚线圈是灰格。",
+        "虚线圈是灰格，半亮的是草稿。",
         "",
         f'<img src="docs/skill-tree.svg" width="100%" alt="RnDStack 技能树，{count}/{CAP} 个技能，{len(slots)} 个灰格">',
         "",
@@ -397,6 +442,12 @@ def readme_block(t, count, icons):
             continue
         here = [s for s in t.skills() if t.items[s]["stage"] == sid]
         out.append(f"| {t.stage_label(sid)} | {note} | {'、'.join(f'`{s}`' for s in here)} |")
+    out += ["", f"<details><summary>{len(drafts)} 个草稿</summary>", "", "| 草稿 | 分支 | 层 | 主要阶段 | 做什么 |", "|---|---|---|---|---|"]
+    for bid, _, _ in t.branches:
+        for s in t.skills(branch=bid, kind="draft"):
+            it = t.items[s]
+            out.append(f"| [{s}](drafts/{s}/SKILL.md) | {bname[bid]} | {it['tier']} | {t.stage_label(it['stage'])} | {it['blurb']} |")
+    out += ["", "</details>", ""]
     out += ["", f"<details><summary>{len(slots)} 个灰格</summary>", "", "| 灰格 | 分支 | 层 | 主要阶段 | 打算做什么 |", "|---|---|---|---|---|"]
     for bid, _, _ in t.branches:
         for s in t.skills(branch=bid, kind="slot"):
@@ -418,7 +469,12 @@ def links_block(t, s):
     ]
 
     def ref(n):
-        return f"{n}（灰格，还没写）" if t.items[n]["kind"] == "slot" else f"`rndstack:{n}`"
+        kind = t.items[n]["kind"]
+        if kind == "slot":
+            return f"{n}（灰格，还没写）"
+        if kind == "draft":
+            return f"{n}（草稿，见本仓库 drafts/{n}/SKILL.md）"
+        return f"`rndstack:{n}`"
 
     rows = []
     for after, before, hard, what in t.needs:
@@ -482,11 +538,12 @@ def tree_svg(t, count, icons, standalone):
     W, LH, PAD = 1020, 34, 18
     LX, T1X, T2X, T2X2, T3X = 32, 222, 410, 604, 798  # 分支名、T1、T2 两栏、T3 的左边
     slots = len(t.skills(kind="slot"))
+    drafts = len(t.skills(kind="draft"))
     body, y = [], 28
     body.append(f'<text class="ink serif" x="{LX}" y="{y + 22}" font-size="24">RnDStack 技能树</text>')
     body.append(
         f'<text class="clay serif" x="{LX + 196}" y="{y + 22}" font-size="22">{count}<tspan class="mute" font-size="14">/{CAP}'
-        f"　另有 {slots} 个灰格</tspan></text>"
+        f"　草稿 {drafts} · 灰格 {slots}</tspan></text>"
     )
     y += 48
     # 入口
@@ -509,6 +566,10 @@ def tree_svg(t, count, icons, standalone):
         it = t.items[s]
         if it["kind"] == "skill":
             body.append(f'<svg class="ico" x="{cx}" y="{cy - 17}" width="24" height="24" viewBox="0 0 48 48">{icons[s]}</svg>')
+            body.append(f'<text class="ink mono" x="{cx + 30}" y="{cy}" font-size="12">{s}</text>')
+        elif it["kind"] == "draft":
+            body.append(f'<circle class="slot" cx="{cx + 13}" cy="{cy - 4}" r="7"/>')
+            body.append(f'<path class="half" d="M{cx + 13} {cy - 11}a7 7 0 0 0 0 14z"/>')
             body.append(f'<text class="ink mono" x="{cx + 30}" y="{cy}" font-size="12">{s}</text>')
         else:
             body.append(f'<circle class="slot" cx="{cx + 13}" cy="{cy - 4}" r="7"/>')
@@ -544,16 +605,16 @@ def tree_svg(t, count, icons, standalone):
         )
         out.append(
             "<style>.bg{fill:#faf9f5}.ln{fill:none;stroke:#e3dfd3;stroke-width:1.2}.ink{fill:#141413}.mute{fill:#8a887f}"
-            ".clay{fill:#c96442}.card{fill:#f0eee6}.slot{fill:none;stroke:#b5b1a5;stroke-width:1.4;stroke-dasharray:3 3}"
+            ".clay{fill:#c96442}.card{fill:#f0eee6}.slot{fill:none;stroke:#b5b1a5;stroke-width:1.4;stroke-dasharray:3 3}.half{fill:#c96442;fill-opacity:.55}"
             ".ico{fill:none;stroke:#141413;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}"
             ".ico .ac{fill:#c96442;fill-opacity:.24;stroke:none}.serif{font-family:'Iowan Old Style',Palatino,'Songti SC','Noto Serif CJK SC',Georgia,serif}"
             ".mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}"
             "@media (prefers-color-scheme: dark){.bg{fill:#262624}.ln{stroke:#3d3c38}.ink{fill:#f5f4ed}.mute{fill:#8f8d85}"
-            ".clay{fill:#d97757}.card{fill:#30302e}.slot{stroke:#6b6a64}.ico{stroke:#f5f4ed}.ico .ac{fill:#d97757}}</style>"
+            ".clay{fill:#d97757}.card{fill:#30302e}.slot{stroke:#6b6a64}.half{fill:#d97757}.ico{stroke:#f5f4ed}.ico .ac{fill:#d97757}}</style>"
         )
         out.append(f'<rect class="bg" width="{W}" height="{H}" rx="18"/>')
     else:
-        out.append(f'<svg class="tree" viewBox="0 0 {W} {H}" role="img" aria-label="RnDStack 技能树，{count}/{CAP} 个技能，{slots} 个灰格">')
+        out.append(f'<svg class="tree" viewBox="0 0 {W} {H}" role="img" aria-label="RnDStack 技能树，{count}/{CAP} 个技能，{drafts} 个草稿，{slots} 个灰格">')
     out += body
     out.append("</svg>")
     return "\n".join(out) + "\n"
@@ -565,8 +626,9 @@ def tree_svg(t, count, icons, standalone):
 def html_block(t, count, icons):
     e = html.escape
     slots = len(t.skills(kind="slot"))
+    drafts = len(t.skills(kind="draft"))
     out = [
-        f'    <p class="tree-count"><b>{count}</b>/{CAP}<span>个技能，另有 {slots} 个灰格待点亮；上限 {CAP} 个</span></p>',
+        f'    <p class="tree-count"><b>{count}</b>/{CAP}<span>个技能，另有 {drafts} 个草稿、{slots} 个灰格待点亮；上限 {CAP} 个</span></p>',
         '    <figure class="tree-fig">',
         tree_svg(t, count, icons, False).rstrip("\n"),
         "    </figure>",
@@ -583,6 +645,10 @@ def html_block(t, count, icons):
                 f'<svg class="ico" viewBox="0 0 48 48" aria-hidden="true">{icons[s]}</svg>'
                 f'<div><b>{s}</b><i>{it["tier"]} {TIERS[it["tier"]]} · {e(t.stage_label(it["stage"]))}</i><p>{e(it["blurb"])}。</p></div></a>'
             )
+        half = t.skills(branch=bid, kind="draft")
+        if half:
+            out.append('          <p class="slots drafts">草稿：' + "".join(
+                f'<a href="{REPO_URL.rsplit("/", 1)[0]}/drafts/{s}/SKILL.md" title="{e(t.items[s]["blurb"])}">{s}</a>' for s in half) + "</p>")
         grey = t.skills(branch=bid, kind="slot")
         if grey:
             out.append('          <p class="slots">灰格：' + "".join(
@@ -600,6 +666,8 @@ def html_block(t, count, icons):
                 chips.append(f'<span class="ext">{e(s)}</span>')
             elif t.items[s]["kind"] == "slot":
                 chips.append(f'<span class="grey">{s}</span>')
+            elif t.items[s]["kind"] == "draft":
+                chips.append(f'<span class="grey half">{s}</span>')
             else:
                 chips.append(f'<span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">{icons[s]}</svg>{s}</span>')
         out.append(f'      <div class="combo"><h4>{e(name)}<small>{e(when)}　·　/rndstack:start {cid}</small></h4><p class="chain">{"<i>→</i>".join(chips)}</p></div>')
@@ -682,7 +750,7 @@ def main(argv):
     if check and stale:
         print(f"技能树过期：{'、'.join(stale)}。运行 scripts/skill-tree.py 重新生成后提交。", file=sys.stderr)
         return 1
-    print(f"技能树：{count}/{CAP}，灰格 {slots} 个，" + ("各处都是最新的" if not stale else f"已更新 {len(stale)} 个文件"))
+    print(f"技能树：{count}/{CAP}，草稿 {len(tree.skills(kind='draft'))} 个，灰格 {slots} 个，" + ("各处都是最新的" if not stale else f"已更新 {len(stale)} 个文件"))
     return 0
 
 

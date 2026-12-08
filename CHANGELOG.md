@@ -2,7 +2,9 @@
 
 ## 0.11.27
 
-- delegate-verify：改了默认值来历这类设定，要在最终出口（交互页面）上把那个输入框读出来看，不只看数据和静态结果。来源：返工（上一轮把一个情景的买电价格改成“读者自填”，只看了数据；页面上同名参数共用默认值，仍把不适用的价格预填进去，下一轮在浏览器里才发现）。
+- 技能树新增“草稿”状态，介于灰格和技能之间：`scripts/skill-tree.txt` 的 `draft` 行，文件放 `drafts/<名>/SKILL.md`，不随插件和 install.sh 安装，计入 66 的上限；图上半亮显示，连招里标“草稿”。脚本检查草稿要有“草稿：未经实战”和“## 来源”一节，草稿与登记行一一对应。
+- 12 个灰格写成草稿：stats-check、leakage-check、data-provenance、experiment-log、repro-package、negative-result、submission-check、rebuttal、decision-record、root-cause、release-gate、secrets-hygiene。每条规则注明外部来源（统计学会声明、复现性论文、投稿规范、SRE、OWASP 等），都还没经过实战。
+- distill：写明草稿怎么转正（补实战出处、逐条留删、移到 skills/、画图标）。start：连招走到草稿时读草稿照做，并说明是草稿。来源：Roger 要求“先生成一版、再借真实项目填充”，草稿不放宽 distill 的出处要求，出处在转正时补。
 
 ## 0.11.26
 

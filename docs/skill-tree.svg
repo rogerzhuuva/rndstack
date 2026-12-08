@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 1220" width="1020" height="1220" font-family="ui-sans-serif, system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
-<style>.bg{fill:#faf9f5}.ln{fill:none;stroke:#e3dfd3;stroke-width:1.2}.ink{fill:#141413}.mute{fill:#8a887f}.clay{fill:#c96442}.card{fill:#f0eee6}.slot{fill:none;stroke:#b5b1a5;stroke-width:1.4;stroke-dasharray:3 3}.ico{fill:none;stroke:#141413;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.ico .ac{fill:#c96442;fill-opacity:.24;stroke:none}.serif{font-family:'Iowan Old Style',Palatino,'Songti SC','Noto Serif CJK SC',Georgia,serif}.mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}@media (prefers-color-scheme: dark){.bg{fill:#262624}.ln{stroke:#3d3c38}.ink{fill:#f5f4ed}.mute{fill:#8f8d85}.clay{fill:#d97757}.card{fill:#30302e}.slot{stroke:#6b6a64}.ico{stroke:#f5f4ed}.ico .ac{fill:#d97757}}</style>
+<style>.bg{fill:#faf9f5}.ln{fill:none;stroke:#e3dfd3;stroke-width:1.2}.ink{fill:#141413}.mute{fill:#8a887f}.clay{fill:#c96442}.card{fill:#f0eee6}.slot{fill:none;stroke:#b5b1a5;stroke-width:1.4;stroke-dasharray:3 3}.half{fill:#c96442;fill-opacity:.55}.ico{fill:none;stroke:#141413;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.ico .ac{fill:#c96442;fill-opacity:.24;stroke:none}.serif{font-family:'Iowan Old Style',Palatino,'Songti SC','Noto Serif CJK SC',Georgia,serif}.mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}@media (prefers-color-scheme: dark){.bg{fill:#262624}.ln{stroke:#3d3c38}.ink{fill:#f5f4ed}.mute{fill:#8f8d85}.clay{fill:#d97757}.card{fill:#30302e}.slot{stroke:#6b6a64}.half{fill:#d97757}.ico{stroke:#f5f4ed}.ico .ac{fill:#d97757}}</style>
 <rect class="bg" width="1020" height="1220" rx="18"/>
 <text class="ink serif" x="32" y="50" font-size="24">RnDStack 技能树</text>
-<text class="clay serif" x="228" y="50" font-size="22">16<tspan class="mute" font-size="14">/66　另有 44 个灰格</tspan></text>
+<text class="clay serif" x="228" y="50" font-size="22">16<tspan class="mute" font-size="14">/66　草稿 12 · 灰格 32</tspan></text>
 <rect class="card" x="24" y="76" width="972" height="56" rx="14"/>
 <text class="ink serif" x="40" y="110" font-size="18">T0 入口</text>
 <svg class="ico" x="222" y="88" width="32" height="32" viewBox="0 0 48 48"><ellipse class="ac" cx="25" cy="38" rx="13" ry="4.5"/> <path d="M7 38.5c5.5-1.2 11-1.6 17-1.5s11.6.6 17 1.6"/> <path d="M24 37c.2-6.5-.3-12.2-1.4-17"/> <path d="M22.8 24c-4.8.6-9.4-2.4-10.6-7.6 5.4-.6 9.6 2.4 10.6 7.6z"/> <path d="M23 19.6c.8-5.2 5-8.8 10.8-8.6-.4 5.6-4.8 9.2-10.8 8.6z"/></svg>
@@ -32,11 +32,13 @@
 <svg class="ico" x="604" y="211" width="24" height="24" viewBox="0 0 48 48"><rect class="ac" x="21" y="15" width="19" height="26" rx="2"/> <path d="M8 31V7.5A1.5 1.5 0 0 1 9.5 6H27v4"/> <path d="M14 36V12.5a1.5 1.5 0 0 1 1.5-1.5H33v3"/> <rect x="20" y="14" width="19" height="26" rx="2"/> <path d="M24.5 21.5h10M24.5 26.5h10M24.5 31.5h6"/></svg>
 <text class="ink mono" x="634" y="228" font-size="12">consolidate-spec</text>
 <circle class="slot" cx="423" cy="258" r="7"/>
-<text class="mute mono" x="440" y="262" font-size="12">root-cause</text>
+<path class="half" d="M423 251a7 7 0 0 0 0 14z"/>
+<text class="ink mono" x="440" y="262" font-size="12">root-cause</text>
 <circle class="slot" cx="617" cy="258" r="7"/>
 <text class="mute mono" x="634" y="262" font-size="12">review-triage</text>
 <circle class="slot" cx="811" cy="224" r="7"/>
-<text class="mute mono" x="828" y="228" font-size="12">release-gate</text>
+<path class="half" d="M811 217a7 7 0 0 0 0 14z"/>
+<text class="ink mono" x="828" y="228" font-size="12">release-gate</text>
 <path class="ln" d="M32 318H988"/>
 <text class="ink serif" x="32" y="348" font-size="17">协作与决策</text>
 <text class="clay mono" x="32" y="368" font-size="12">2/6</text>
@@ -74,9 +76,11 @@
 <text class="clay mono" x="32" y="608" font-size="12">3/12</text>
 <text class="mute" x="32" y="628" font-size="12">质疑设计、做实验、对结论负责</text>
 <circle class="slot" cx="235" cy="584" r="7"/>
-<text class="mute mono" x="252" y="588" font-size="12">experiment-log</text>
+<path class="half" d="M235 577a7 7 0 0 0 0 14z"/>
+<text class="ink mono" x="252" y="588" font-size="12">experiment-log</text>
 <circle class="slot" cx="235" cy="618" r="7"/>
-<text class="mute mono" x="252" y="622" font-size="12">data-provenance</text>
+<path class="half" d="M235 611a7 7 0 0 0 0 14z"/>
+<text class="ink mono" x="252" y="622" font-size="12">data-provenance</text>
 <circle class="slot" cx="423" cy="584" r="7"/>
 <text class="mute mono" x="440" y="588" font-size="12">research-question</text>
 <svg class="ico" x="604" y="571" width="24" height="24" viewBox="0 0 48 48"><rect class="ac" x="13" y="20" width="26" height="7.5" rx="1.5"/> <path d="M8 40h32"/> <rect x="9" y="31.5" width="28" height="8.5" rx="1.5"/> <rect x="12" y="21" width="26" height="7.5" rx="1.5"/> <path d="M14 13.5l20.6-5.2 1.9 7.4-20.6 5.2z"/> <path d="M14 35.7h6M17 24.7h5"/></svg>
@@ -88,15 +92,19 @@
 <svg class="ico" x="410" y="639" width="24" height="24" viewBox="0 0 48 48"><path class="ac" d="M26 9.5l13 4.5v10.5c0 7.8-5.4 13.4-13 16.5-7.6-3.1-13-8.7-13-16.5V14z"/> <path d="M24 7l14 4.8v11c0 8.4-5.8 14.4-14 17.7-8.2-3.3-14-9.3-14-17.7v-11z"/> <path d="M17.5 23.5l4.6 4.6 8.6-9"/></svg>
 <text class="ink mono" x="440" y="656" font-size="12">verification-gate</text>
 <circle class="slot" cx="617" cy="652" r="7"/>
-<text class="mute mono" x="634" y="656" font-size="12">stats-check</text>
+<path class="half" d="M617 645a7 7 0 0 0 0 14z"/>
+<text class="ink mono" x="634" y="656" font-size="12">stats-check</text>
 <circle class="slot" cx="423" cy="686" r="7"/>
-<text class="mute mono" x="440" y="690" font-size="12">leakage-check</text>
+<path class="half" d="M423 679a7 7 0 0 0 0 14z"/>
+<text class="ink mono" x="440" y="690" font-size="12">leakage-check</text>
 <circle class="slot" cx="617" cy="686" r="7"/>
 <text class="mute mono" x="634" y="690" font-size="12">field-test</text>
 <circle class="slot" cx="811" cy="584" r="7"/>
-<text class="mute mono" x="828" y="588" font-size="12">negative-result</text>
+<path class="half" d="M811 577a7 7 0 0 0 0 14z"/>
+<text class="ink mono" x="828" y="588" font-size="12">negative-result</text>
 <circle class="slot" cx="811" cy="618" r="7"/>
-<text class="mute mono" x="828" y="622" font-size="12">repro-package</text>
+<path class="half" d="M811 611a7 7 0 0 0 0 14z"/>
+<text class="ink mono" x="828" y="622" font-size="12">repro-package</text>
 <path class="ln" d="M32 712H988"/>
 <text class="ink serif" x="32" y="742" font-size="17">写作与发表</text>
 <text class="clay mono" x="32" y="762" font-size="12">2/8</text>
@@ -115,9 +123,11 @@
 <circle class="slot" cx="811" cy="806" r="7"/>
 <text class="mute mono" x="828" y="810" font-size="12">slides-from-report</text>
 <circle class="slot" cx="811" cy="840" r="7"/>
-<text class="mute mono" x="828" y="844" font-size="12">submission-check</text>
+<path class="half" d="M811 833a7 7 0 0 0 0 14z"/>
+<text class="ink mono" x="828" y="844" font-size="12">submission-check</text>
 <circle class="slot" cx="811" cy="874" r="7"/>
-<text class="mute mono" x="828" y="878" font-size="12">rebuttal</text>
+<path class="half" d="M811 867a7 7 0 0 0 0 14z"/>
+<text class="ink mono" x="828" y="878" font-size="12">rebuttal</text>
 <path class="ln" d="M32 900H988"/>
 <text class="ink serif" x="32" y="930" font-size="17">科研项目</text>
 <text class="clay mono" x="32" y="950" font-size="12">1/9</text>
@@ -147,7 +157,8 @@
 <svg class="ico" x="222" y="1033" width="24" height="24" viewBox="0 0 48 48"><path class="ac" d="M30 8h6v14l-3-2.4-3 2.4z"/> <path d="M24 12.5c-4.4-2.4-10-3.2-17-2.6v26.6c7-.6 12.6.2 17 2.6"/> <path d="M24 12.5c4.4-2.4 10-3.2 17-2.6v26.6c-7-.6-12.6.2-17 2.6z"/> <path d="M11 17c3.4-.2 6.4.2 9 1.2M11 22.5c3.4-.2 6.4.2 9 1.2M11 28c2.4 0 4.4.2 6 .6"/> <path d="M29 8.6v12.8l3-2.4 3 2.4V9"/></svg>
 <text class="ink mono" x="252" y="1050" font-size="12">session-log</text>
 <circle class="slot" cx="235" cy="1080" r="7"/>
-<text class="mute mono" x="252" y="1084" font-size="12">decision-record</text>
+<path class="half" d="M235 1073a7 7 0 0 0 0 14z"/>
+<text class="ink mono" x="252" y="1084" font-size="12">decision-record</text>
 <circle class="slot" cx="423" cy="1046" r="7"/>
 <text class="mute mono" x="440" y="1050" font-size="12">incident-review</text>
 <circle class="slot" cx="617" cy="1046" r="7"/>
@@ -161,7 +172,8 @@
 <text class="clay mono" x="32" y="1156" font-size="12">1/4</text>
 <text class="mute" x="32" y="1176" font-size="12">安装、云端、平台和仓库约定</text>
 <circle class="slot" cx="235" cy="1132" r="7"/>
-<text class="mute mono" x="252" y="1136" font-size="12">secrets-hygiene</text>
+<path class="half" d="M235 1125a7 7 0 0 0 0 14z"/>
+<text class="ink mono" x="252" y="1136" font-size="12">secrets-hygiene</text>
 <svg class="ico" x="410" y="1119" width="24" height="24" viewBox="0 0 48 48"><circle class="ac" cx="26" cy="31" r="7.5"/> <path d="M14 33.5h-1.5C8.4 33.5 5.5 30.6 5.5 27c0-3.4 2.6-6.2 6-6.5.6-5.4 5-9.5 10.5-9.5 4.4 0 8.2 2.6 9.8 6.5 1-.4 2-.5 3.2-.5 4.6 0 8.4 3.6 8.4 8.2 0 4.4-3.6 8-8 8.3"/> <circle cx="25" cy="32" r="3"/> <path d="M25 24.5v2.3M25 37.2v2.3M17.5 32h2.3M30.2 32h2.3M19.7 26.7l1.6 1.6M28.7 35.7l1.6 1.6M19.7 37.3l1.6-1.6M28.7 28.3l1.6-1.6"/></svg>
 <text class="ink mono" x="440" y="1136" font-size="12">cloud-setup</text>
 <circle class="slot" cx="617" cy="1132" r="7"/>
