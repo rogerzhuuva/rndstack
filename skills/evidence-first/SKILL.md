@@ -59,5 +59,5 @@ description: 事实先行。设计依赖某个外部库、SDK、设备或接口�
 - 后续：`rndstack:research-doc-review`，交给它依赖事实记录
 - 协同：`rndstack:literature-scan`，同一条“没找到不等于没有”，一个查文献，一个查接口
 - 连招“想法到 PR”第 3/13 招：上一招 gstack `/office-hours`；下一招 gstack `/autoplan`
-- 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 的“按连招启动”。
+- 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。
 <!-- skill-links:end -->

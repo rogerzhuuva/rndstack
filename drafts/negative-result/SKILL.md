@@ -7,6 +7,8 @@ description: 负结果收尾。实验没得到预期结果、或打算放弃一�
 
 > 草稿：未经实战。下面的规则取自外部资料，还没在真实项目里用过。照着做，并把不合用的地方记进会话记录；用过之后按 rndstack:distill 转正。
 
+> 和上游的分工：gstack 的 /eval-plan 要求事先写好停止规则。这份草稿只管停下之后：负结果怎样如实写出来、留在哪里。
+
 ## 为什么
 
 负结果不写下来，就会有人再做一遍；只发表正结果，文献整体就会偏。另一种风险是不肯收手：一直换分析方法直到出现显著结果。两者都靠事先写好的规则来防。
@@ -32,3 +34,11 @@ description: 负结果收尾。实验没得到预期结果、或打算放弃一�
 - Nosek B. A., Ebersole C. R., DeHaven A. C., Mellor D. T. (2018). The Preregistration Revolution. *PNAS* 115(11). https://doi.org/10.1073/pnas.1708274114
 - Rosenthal R. (1979). The File Drawer Problem and Tolerance for Null Results. *Psychological Bulletin* 86(3). https://doi.org/10.1037/0033-2909.86.3.638
 - Wasserstein R. L., Lazar N. A. (2016). The ASA Statement on p-Values. *The American Statistician* 70(2). https://doi.org/10.1080/00031305.2016.1154108
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：研究方法 · 层：T3 进阶 · 主要阶段：8 沉淀 · 状态：草稿（未经实战，不随插件安装）
+
+- 前置：experiment-log（草稿，见本仓库 drafts/experiment-log/SKILL.md），交来实验记录（必须先有）
+<!-- skill-links:end -->

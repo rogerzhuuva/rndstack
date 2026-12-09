@@ -33,3 +33,12 @@ description: 复现包。要把结果交给别人、投稿或结题之前，打�
 - ACM (2020). Artifact Review and Badging, Version 1.1. https://www.acm.org/publications/policies/artifact-review-and-badging-current
 - Sandve G. K. et al. (2013). Ten Simple Rules for Reproducible Computational Research. *PLOS Computational Biology* 9(10). https://doi.org/10.1371/journal.pcbi.1003285
 - Pineau J. et al. (2021). Improving Reproducibility in Machine Learning Research. *JMLR* 22(164). https://jmlr.org/papers/v22/20-303.html
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：研究方法 · 层：T3 进阶 · 主要阶段：7 交付 · 状态：草稿（未经实战，不随插件安装）
+
+- 前置：experiment-log（草稿，见本仓库 drafts/experiment-log/SKILL.md），交来实验记录（必须先有）
+- 前置：data-provenance（草稿，见本仓库 drafts/data-provenance/SKILL.md），交来数据卡（必须先有）
+<!-- skill-links:end -->

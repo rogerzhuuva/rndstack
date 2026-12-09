@@ -51,11 +51,14 @@ for d in "$src"/skills/*/; do
   # 1. 技能名与目录名保持一致，避免和别处的同名技能冲突
   # 2. 技能之间互相指称写作 rndstack:<名称>（Claude Code 插件的写法），改成装好后的名字 rndstack-<名称>
   # 3. 技能里提到的 AGENTS.md 指向本仓库里的那份（绝对路径）
-  sed -i.bak \
-    -e "s/^name: $name\$/name: rndstack-$name/" \
-    -e 's/rndstack:\([a-z<]\)/rndstack-\1/g' \
-    -e "s|\`AGENTS.md\`|\`$src/AGENTS.md\`|g" \
-    "$out/SKILL.md" && rm -f "$out/SKILL.md.bak"
+  #    （SKILL.md 和同目录的参考文件都改，参考文件里也会写 rndstack:<名称>）
+  sed -i.bak -e "s/^name: $name\$/name: rndstack-$name/" "$out/SKILL.md" && rm -f "$out/SKILL.md.bak"
+  for f in "$out"/*.md; do
+    sed -i.bak \
+      -e 's/rndstack:\([a-z<]\)/rndstack-\1/g' \
+      -e "s|\`AGENTS.md\`|\`$src/AGENTS.md\`|g" \
+      "$f" && rm -f "$f.bak"
+  done
   echo "rndstack-$name" >> "$manifest.tmp"
   echo "已安装 rndstack-$name"
   n=$((n + 1))

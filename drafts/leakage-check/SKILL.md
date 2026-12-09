@@ -33,3 +33,11 @@ description: 泄漏排查。模型或方法的评测结果好得意外、或要�
 
 - Kaufman S., Rosset S., Perlich C., Stitelman O. (2012). Leakage in Data Mining: Formulation, Detection, and Avoidance. *ACM TKDD* 6(4). https://doi.org/10.1145/2382577.2382579
 - Kapoor S., Narayanan A. (2023). Leakage and the Reproducibility Crisis in Machine-Learning-Based Science. *Patterns* 4(9). https://doi.org/10.1016/j.patter.2023.100804
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：研究方法 · 层：T2 主动 · 主要阶段：6 检查 · 状态：草稿（未经实战，不随插件安装）
+
+- 前置：data-provenance（草稿，见本仓库 drafts/data-provenance/SKILL.md），交来数据卡（必须先有）
+<!-- skill-links:end -->

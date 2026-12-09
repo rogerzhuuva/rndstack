@@ -46,7 +46,7 @@ def read_manifest():
 
 def docs():
     files = [ROOT / "README.md", ROOT / "AGENTS.md"]
-    files += sorted((ROOT / "skills").glob("*/SKILL.md"))
+    files += sorted((ROOT / "skills").glob("*/*.md")) + sorted((ROOT / "drafts").glob("*/SKILL.md"))
     for f in files:
         yield f.relative_to(ROOT), f.read_text(encoding="utf-8")
 

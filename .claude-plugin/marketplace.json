@@ -1,6 +1,6 @@
 {
   "name": "rndstack",
-  "description": "RnDStack: development methodology skills that sit on top of gstack and pstack.",
+  "description": "RnDStack：架在 gstack 和 pstack 之上的开发方法技能。",
   "owner": {
     "name": "rogerzhuuva"
   },
@@ -8,7 +8,7 @@
     {
       "name": "rndstack",
       "source": "./",
-      "description": "Development methodology skills that sit on top of gstack and pstack."
+      "description": "RnDStack：架在 gstack 和 pstack 之上的开发方法技能。"
     }
   ]
 }

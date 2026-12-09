@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.11.28
+
+一轮整体审视后的 12 项优化。来源：用户要求（Roger 看了审视清单后要求“7、2、3、1，然后剩下的按数字顺序全做”）。
+
+- 连招就绪度：`scripts/skill-tree.py` 数出每套连招里有现成技能的招数（gstack、pstack 的也算）、草稿和灰格各几招，写进 start、README 和介绍页；一半或更多是灰格的标“未就绪”，`start` 起手前先说明哪几招只能手工做，问一次要不要照样走。现在“立项到验收”0/7、“定稿后的新要求”2/4、“出错到规则”1/4 是未就绪。
+- 草稿末尾也生成“在技能树里的位置”（前置、后续、连招的上下招），连招走到草稿不再断。
+- 技能或草稿硬依赖灰格时 `--check` 失败：灰格还没写，这样的前置永远满足不了。release-gate 对 review-triage 的前置改成 soft，没有 review-triage 时直接用 `/review` 的结论。
+- `start` 精简：第 1 步只报一行概况，用户要看或第一次用时才输出整棵树（挪到 `skills/start/skill-tree.md`，脚本生成）；“按连招启动”挪到 `skills/start/combos.md`。`doubt-to-experiment` 的四组情境规则、`verification-gate` 跑实验时的三十来条规则挪到同目录的参考文件，正文里写明什么时候读哪个文件，规则原文不变。脚本新增检查：SKILL.md 正文超过 12000 字节失败；`install.sh` 连参考文件里的互相指称一起改。
+- 草稿和上游的分工：按上游备份（gstack 1.109.0.0、pstack 0.15.51）逐个核对，root-cause、decision-record、experiment-log、stats-check、negative-result、release-gate 和上游技能部分重叠，在开头写明分工，只补上游没写的；对照表在 `drafts/README.md`。distill 第 3 步新增“新建或转正之前先查 gstack、pstack 有没有同类”。来源：意外（审视时发现 root-cause 和 pstack 的 principle-fix-root-causes 讲的是同一条原则，起草时没查上游）。
+- 触发检验：`scripts/triggers.txt` 写下用户会怎么说、应该触发哪个技能（每个技能至少两句）；`scripts/trigger-check.py` 静态检查进 CI，`--run` 用无界面的 Claude Code 真跑一遍（要本机已登录，云端容器里没法跑，只验证到插件能加载）。
+- 介绍页：手机上不再显示放不下的树图，改为按分支竖排的技能列表；宽屏只看树图，技能说明收进一个默认收起的“逐个看技能的说明”，不再上下各列一遍；树图里的技能名可点、悬停显示一句话说明，右上角加图例；手机上安装命令自动换行。
+- 介绍页：更新记录只留最近五次；“每条规则都有出处”一节补上草稿是例外的说明，连招区加图例；安装区加可展开的 gstack、pstack 安装命令；加分享用的 og 信息和预览图 `docs/og.png`。
+- 插件和插件市场的描述改成中文。
+
 ## 0.11.27
 
 - 技能树新增“草稿”状态，介于灰格和技能之间：`scripts/skill-tree.txt` 的 `draft` 行，文件放 `drafts/<名>/SKILL.md`，不随插件和 install.sh 安装，计入 66 的上限；图上半亮显示，连招里标“草稿”。脚本检查草稿要有“草稿：未经实战”和“## 来源”一节，草稿与登记行一一对应。

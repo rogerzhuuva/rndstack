@@ -35,3 +35,14 @@ description: 投稿前检查。论文或报告提交给期刊、会议或评审�
 - COPE (2023). Authorship and AI tools: COPE position statement. https://publicationethics.org/cope-position-statements/ai-author
 - EQUATOR Network. Enhancing the QUAlity and Transparency Of health Research. https://www.equator-network.org/
 - NeurIPS. Paper Checklist Guidelines. https://neurips.cc/public/guides/PaperChecklist
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：写作与发表 · 层：T3 进阶 · 主要阶段：7 交付 · 状态：草稿（未经实战，不随插件安装）
+
+- 前置：`rndstack:report-to-paper`，交来论文稿（必须先有）
+- 后续：rebuttal（草稿，见本仓库 drafts/rebuttal/SKILL.md），交给它投出的稿件和审稿意见
+- 连招“报告到投稿”第 6/7 招：上一招 `rndstack:latex-report`；下一招 rebuttal（草稿，见本仓库 drafts/rebuttal/SKILL.md）
+- 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。
+<!-- skill-links:end -->

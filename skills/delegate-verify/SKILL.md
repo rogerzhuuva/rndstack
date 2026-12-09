@@ -90,5 +90,5 @@ description: 把实现交给子代理时怎样切分、怎样写任务说明、�
 - 后续：merge-arbiter（灰格，还没写），交给它多份并行产出
 - 协同：`rndstack:verification-gate`，子代理交回的结论用程序核验，不靠读报告
 - 连招“想法到 PR”第 8/13 招：上一招 pstack `poteto-mode`；下一招 gstack `/review`
-- 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 的“按连招启动”。
+- 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。
 <!-- skill-links:end -->
