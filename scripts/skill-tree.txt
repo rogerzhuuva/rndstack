@@ -45,7 +45,7 @@ branch | project | 科研项目 | 立项、中期、结题、成果
 branch | memory | 沉淀与记忆 | 把经验写成规则，让规则保持新鲜
 branch | env | 环境与工具 | 安装、云端、平台和仓库约定
 
-skill | main | start | T0 | 0 | 一键启动：显示技能树，查前提，判断项目在哪个阶段，接上会话记录，直接进入该阶段的技能
+skill | main | start | T0 | 0 | 一键启动：报技能树概况，查前提，判断项目在哪个阶段，接上会话记录，直接进入该阶段的技能
 skill | main | flow | T0 | 0 | 总流程：从想法到交付的阶段、每个阶段用哪个工具
 skill | main | evidence-first | T1 | 2 | 设计依赖外部接口时，先读真实代码并标注依据
 slot | main | scope-guard | T1 | 5 | 实现中发现范围在长时，停下来记账并留给关口
@@ -124,7 +124,7 @@ needs | report-to-paper | literature-scan | soft | 核对过的文献清单
 needs | report-to-paper | doubt-to-experiment | soft | 实验报告
 needs | latex-report | report-to-paper | soft | Markdown 正本
 needs | distill | session-log | soft | 返工、意外、被纠正的记录
-needs | release-gate | review-triage | hard | 分级后的审查结论
+needs | release-gate | review-triage | soft | 分级后的审查结论（review-triage 还是灰格时，直接用 /review 的结论）
 needs | merge-arbiter | delegate-verify | hard | 多份并行产出
 needs | baseline-first | research-question | soft | 可检验的研究问题
 needs | stats-check | experiment-log | hard | 实验记录

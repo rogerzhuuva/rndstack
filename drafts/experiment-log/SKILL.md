@@ -7,6 +7,8 @@ description: 实验记录。每次跑实验、仿真或测量时，记下配置�
 
 > 草稿：未经实战。下面的规则取自外部资料，还没在真实项目里用过。照着做，并把不合用的地方记进会话记录；用过之后按 rndstack:distill 转正。
 
+> 和上游的分工：gstack 的 /eval-plan 管跑之前的预先登记（门槛、对照、停止规则），pstack 的 show-me-your-work 管决定的流水。这份草稿只管每次运行之后的记录：配置、种子、数据版本、结果，失败也记。
+
 ## 为什么
 
 跑出一个好结果，往往说不出是哪一版代码、哪组参数。失败的运行不记，下一个人会再跑一遍同样的失败。记录要在运行时写，事后补的只会补成功的那些。
@@ -32,3 +34,16 @@ description: 实验记录。每次跑实验、仿真或测量时，记下配置�
 
 - Sandve G. K., Nekrutenko A., Taylor J., Hovig E. (2013). Ten Simple Rules for Reproducible Computational Research. *PLOS Computational Biology* 9(10). https://doi.org/10.1371/journal.pcbi.1003285
 - Pineau J. et al. (2021). Improving Reproducibility in Machine Learning Research. *JMLR* 22(164). https://jmlr.org/papers/v22/20-303.html
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：研究方法 · 层：T1 被动 · 主要阶段：全程 · 状态：草稿（未经实战，不随插件安装）
+
+- 后续：stats-check（草稿，见本仓库 drafts/stats-check/SKILL.md），交给它实验记录
+- 后续：negative-result（草稿，见本仓库 drafts/negative-result/SKILL.md），交给它实验记录
+- 后续：repro-package（草稿，见本仓库 drafts/repro-package/SKILL.md），交给它实验记录
+- 后续：report-writing（灰格，还没写），交给它实验记录
+- 连招“用实验回答质疑”第 3/6 招：上一招 baseline-first（灰格，还没写）；下一招 stats-check（草稿，见本仓库 drafts/stats-check/SKILL.md）
+- 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。
+<!-- skill-links:end -->

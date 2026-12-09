@@ -30,3 +30,13 @@ description: 审稿回复。收到审稿意见后，逐条回复并对应到改�
 以下是外部资料，不是实战出处。转正时每条规则要换成或补上一次真实发生的事。
 
 - Noble W. S. (2017). Ten Simple Rules for Writing a Response to Reviewers. *PLOS Computational Biology* 13(10). https://doi.org/10.1371/journal.pcbi.1005730
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：写作与发表 · 层：T3 进阶 · 主要阶段：7 交付 · 状态：草稿（未经实战，不随插件安装）
+
+- 前置：submission-check（草稿，见本仓库 drafts/submission-check/SKILL.md），交来投出的稿件和审稿意见（必须先有）
+- 连招“报告到投稿”第 7/7 招：上一招 submission-check（草稿，见本仓库 drafts/submission-check/SKILL.md）；收招
+- 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。
+<!-- skill-links:end -->

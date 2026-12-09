@@ -7,6 +7,8 @@ description: 统计核对。报告结果里有均值比较、显著性、提升�
 
 > 草稿：未经实战。下面的规则取自外部资料，还没在真实项目里用过。照着做，并把不合用的地方记进会话记录；用过之后按 rndstack:distill 转正。
 
+> 和上游的分工：pstack 的 benchmark-checklist 已经管性能测量（限速因素、可重复性、是否真的做了功）。这份草稿只管统计推断：样本量、区间、多重比较、效应量；测的是速度或性能时先用 benchmark-checklist。
+
 ## 为什么
 
 一次运行比另一次高一点，可能只是种子和抽样的波动。只报一个点估计和一个 p 值，读的人无法判断差别有多大、有多可靠；同时比了很多组再挑显著的报，假阳性几乎是必然的。
@@ -36,3 +38,13 @@ description: 统计核对。报告结果里有均值比较、显著性、提升�
 - Holm S. (1979). A Simple Sequentially Rejective Multiple Test Procedure. *Scandinavian Journal of Statistics* 6(2).
 - Benjamini Y., Hochberg Y. (1995). Controlling the False Discovery Rate. *JRSS Series B* 57(1). https://doi.org/10.1111/j.2517-6161.1995.tb02031.x
 - Dror R. et al. (2018). The Hitchhiker's Guide to Testing Statistical Significance in Natural Language Processing. ACL 2018. https://aclanthology.org/P18-1128/
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：研究方法 · 层：T2 主动 · 主要阶段：6 检查 · 状态：草稿（未经实战，不随插件安装）
+
+- 前置：experiment-log（草稿，见本仓库 drafts/experiment-log/SKILL.md），交来实验记录（必须先有）
+- 连招“用实验回答质疑”第 4/6 招：上一招 experiment-log（草稿，见本仓库 drafts/experiment-log/SKILL.md）；下一招 `rndstack:verification-gate`
+- 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。
+<!-- skill-links:end -->

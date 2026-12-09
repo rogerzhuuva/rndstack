@@ -7,6 +7,8 @@ description: 决策记录。做出一个以后会被问"为什么这样定"的�
 
 > 草稿：未经实战。下面的规则取自外部资料，还没在真实项目里用过。照着做，并把不合用的地方记进会话记录；用过之后按 rndstack:distill 转正。
 
+> 和上游的分工：pstack 的 show-me-your-work 已经管“每个决定记一行”的决策流水（TSV），pstack 的 why 管事后读出当初为什么这样定。这份草稿只管流水里装不下的：值得单独成文的决定，写清否决了哪些方案、在什么条件下要重新考虑。
+
 ## 为什么
 
 决定当时显而易见，几个月后只剩结果，理由丢了。接手的人要么不敢改，要么不知道当初排除过什么、又把那条路走一遍。每条决定写一页，比事后在聊天记录里翻快得多。
@@ -31,3 +33,11 @@ description: 决策记录。做出一个以后会被问"为什么这样定"的�
 
 - Nygard M. (2011). Documenting Architecture Decisions. https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions
 - Architectural Decision Records (ADR) 社区站点与模板. https://adr.github.io/
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：沉淀与记忆 · 层：T1 被动 · 主要阶段：全程 · 状态：草稿（未经实战，不随插件安装）
+
+- 入口技能，不在连招里：它把你送进各个连招。
+<!-- skill-links:end -->

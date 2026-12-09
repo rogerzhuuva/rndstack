@@ -165,7 +165,7 @@ flowchart LR
   s_doubt_to_experiment --> s_report_to_paper
   s_report_to_paper --> s_latex_report
   s_session_log --> s_distill
-  s_review_triage ==> s_release_gate
+  s_review_triage --> s_release_gate
   s_delegate_verify ==> s_merge_arbiter
   s_research_question --> s_baseline_first
   s_experiment_log ==> s_stats_check
@@ -193,7 +193,7 @@ flowchart LR
 
 | | 技能 | 分支 | 层 | 主要阶段 | 作用 |
 |---|---|---|---|---|---|
-| <img src="docs/icons/start.svg" width="28" height="28" alt=""> | `/rndstack:start` | 主线·流程 | T0 入口 | 入口 | 一键启动：显示技能树，查前提，判断项目在哪个阶段，接上会话记录，直接进入该阶段的技能 |
+| <img src="docs/icons/start.svg" width="28" height="28" alt=""> | `/rndstack:start` | 主线·流程 | T0 入口 | 入口 | 一键启动：报技能树概况，查前提，判断项目在哪个阶段，接上会话记录，直接进入该阶段的技能 |
 | <img src="docs/icons/flow.svg" width="28" height="28" alt=""> | `/rndstack:flow` | 主线·流程 | T0 入口 | 入口 | 总流程：从想法到交付的阶段、每个阶段用哪个工具 |
 | <img src="docs/icons/evidence-first.svg" width="28" height="28" alt=""> | `/rndstack:evidence-first` | 主线·流程 | T1 被动 | 2 事实核对 | 设计依赖外部接口时，先读真实代码并标注依据 |
 | <img src="docs/icons/consolidate-spec.svg" width="28" height="28" alt=""> | `/rndstack:consolidate-spec` | 主线·流程 | T2 主动 | 4 定稿 | 评审后把设计文档合并成单一正文并存档评审记录 |
@@ -212,17 +212,17 @@ flowchart LR
 
 ### 连招
 
-一串有固定顺序的技能，前一招交出的产物是后一招的前置。缺了某一招的产物，就回到交出它的那一招。一句话启动：`/rndstack:start <标识>`（其它平台 `/rndstack-start <标识>`），或者说“走<连招名>这套连招”；之后每招做完会提示并进入下一招，要你拍板、代价大或停在 PR 时停下等你。
+一串有固定顺序的技能，前一招交出的产物是后一招的前置。缺了某一招的产物，就回到交出它的那一招。一句话启动：`/rndstack:start <标识>`（其它平台 `/rndstack-start <标识>`），或者说“走<连招名>这套连招”；之后每招做完会提示并进入下一招，要你拍板、代价大或停在 PR 时停下等你。“就绪”数的是有现成技能的招数（gstack、pstack 的也算）；一半或更多是灰格的标“未就绪”，起手前 start 会先说明再问你。
 
-| 连招 | 标识 | 什么时候起手 | 招式 |
-|---|---|---|---|
-| 想法到 PR | `mainline` | 新功能、新项目 | `start` → gstack `/office-hours` → `evidence-first` → gstack `/autoplan` → `decision-gate` → `consolidate-spec` → pstack `poteto-mode` → `delegate-verify` → gstack `/review` → review-triage（灰格） → release-gate（草稿） → gstack `/gstack-ship` → `distill` |
-| 离开再回来 | `relay` | 用户要离开、电脑会离线、挪到云端 | `session-log` → `handoff` → `cloud-setup` → `start` |
-| 用实验回答质疑 | `doubt` | 有人质疑算法、阈值、数字 | `doubt-to-experiment` → baseline-first（灰格） → experiment-log（草稿） → stats-check（草稿） → `verification-gate` → `decision-gate` |
-| 报告到投稿 | `paper` | 研究做完要发表 | `literature-scan` → report-writing（灰格） → `report-to-paper` → `research-doc-review` → `latex-report` → submission-check（草稿） → rebuttal（草稿） |
-| 立项到验收 | `project` | 申报或承接科研项目 | research-question（灰格） → proposal-draft（灰格） → metric-plan（灰格） → progress-report（灰格） → milestone-review（灰格） → test-report（灰格） → acceptance-pack（灰格） |
-| 定稿后的新要求 | `revise` | 已有定稿，用户又提一批要求 | change-request（灰格） → review-panel（灰格） → `decision-gate` → `consolidate-spec` |
-| 出错到规则 | `incident` | 故障、实验翻车、返工 | root-cause（草稿） → incident-review（灰格） → `distill` → skill-audit（灰格） |
+| 连招 | 标识 | 什么时候起手 | 就绪 | 招式 |
+|---|---|---|---|---|
+| 想法到 PR | `mainline` | 新功能、新项目 | 11/13 | `start` → gstack `/office-hours` → `evidence-first` → gstack `/autoplan` → `decision-gate` → `consolidate-spec` → pstack `poteto-mode` → `delegate-verify` → gstack `/review` → review-triage（灰格） → release-gate（草稿） → gstack `/gstack-ship` → `distill` |
+| 离开再回来 | `relay` | 用户要离开、电脑会离线、挪到云端 | 4/4 | `session-log` → `handoff` → `cloud-setup` → `start` |
+| 用实验回答质疑 | `doubt` | 有人质疑算法、阈值、数字 | 3/6 | `doubt-to-experiment` → baseline-first（灰格） → experiment-log（草稿） → stats-check（草稿） → `verification-gate` → `decision-gate` |
+| 报告到投稿 | `paper` | 研究做完要发表 | 4/7 | `literature-scan` → report-writing（灰格） → `report-to-paper` → `research-doc-review` → `latex-report` → submission-check（草稿） → rebuttal（草稿） |
+| 立项到验收 | `project` | 申报或承接科研项目 | 0/7，未就绪 | research-question（灰格） → proposal-draft（灰格） → metric-plan（灰格） → progress-report（灰格） → milestone-review（灰格） → test-report（灰格） → acceptance-pack（灰格） |
+| 定稿后的新要求 | `revise` | 已有定稿，用户又提一批要求 | 2/4，未就绪 | change-request（灰格） → review-panel（灰格） → `decision-gate` → `consolidate-spec` |
+| 出错到规则 | `incident` | 故障、实验翻车、返工 | 1/4，未就绪 | root-cause（草稿） → incident-review（灰格） → `distill` → skill-audit（灰格） |
 
 ### 按阶段看
 

@@ -1,6 +1,6 @@
 ---
 name: start
-description: 一键启动 RnDStack：显示技能树，查 gstack、pstack 是否就绪，判断项目在哪个阶段、在哪套连招的第几招，接上会话记录，直接进入该做的技能。用户说"一键启动""开始工作""接着上次做""走某某连招"，或输入 /rndstack:start（可带连招名）时使用。只想了解流程用 rndstack:flow。
+description: 一键启动 RnDStack：报技能树概况，查 gstack、pstack 是否就绪，判断项目在哪个阶段、在哪套连招的第几招，接上会话记录，直接进入该做的技能。用户说"一键启动""开始工作""接着上次做""走某某连招"，或输入 /rndstack:start（可带连招名）时使用。只想了解流程用 rndstack:flow。
 ---
 
 # 一键启动
@@ -15,50 +15,25 @@ description: 一键启动 RnDStack：显示技能树，查 gstack、pstack 是�
 
 按顺序做，前一步没做完不做后一步。
 
-### 1. 显示技能树
+### 1. 报一行概况
 
-把下面这棵树原样输出给用户，包括第一行的技能数。
+把下面“概况”那一行原样告诉用户，不输出整棵树。用户说“显示技能树”，或这个项目里还没有会话记录（第一次用）时，再把同目录 `skill-tree.md` 里的整棵树原样输出。
 
 <!-- skill-tree:start（由 scripts/skill-tree.py 生成，不要手改；分组改 scripts/skill-tree.txt） -->
-```text
-RnDStack 技能树  16/66（另有草稿 12 个、灰格 32 个）
-├─ 入口：start、flow
-├─ 主线·流程（从想法到交付的骨架，各阶段由人把关的那一步；草稿 2，灰格 4）
-│  ├─ T1 evidence-first
-│  └─ T2 consolidate-spec
-├─ 协作与决策（谁来定、人不在时怎么办、假设和变更怎么管；灰格 4）
-│  ├─ T1 decision-gate
-│  └─ T2 handoff
-├─ 代理编排（把活交给子代理时怎样切分、并行、验收、止损；灰格 4）
-│  └─ T2 delegate-verify
-├─ 研究方法（质疑设计、做实验、对结论负责；草稿 6，灰格 3）
-│  ├─ T2 literature-scan
-│  ├─ T2 doubt-to-experiment
-│  └─ T2 verification-gate
-├─ 写作与发表（把结果写成报告和论文，投出去再改回来；草稿 2，灰格 4）
-│  ├─ T3 report-to-paper
-│  └─ T3 latex-report
-├─ 科研项目（立项、中期、结题、成果；灰格 8）
-│  └─ T2 research-doc-review
-├─ 沉淀与记忆（把经验写成规则，让规则保持新鲜；草稿 1，灰格 3）
-│  ├─ T1 session-log
-│  └─ T3 distill
-└─ 环境与工具（安装、云端、平台和仓库约定；草稿 1，灰格 2）
-   └─ T2 cloud-setup
-```
+概况：`RnDStack 16/66 个技能（另有草稿 12、灰格 32），7 套连招`
 
-连招（`/rndstack:start <标识或名称>` 一句话启动，做法见下面“按连招启动”；带“草稿”的招式照 `drafts/<名>/SKILL.md` 做并说明是草稿，带“灰格”的还没写，照 `scripts/skill-tree.txt` 里它的一句话说明手工做）：
+连招（`/rndstack:start <标识或名称>` 一句话启动，做法见同目录的 `combos.md`；带“草稿”的招式照 `drafts/<名>/SKILL.md` 做并说明是草稿，带“灰格”的还没写，照 `scripts/skill-tree.txt` 里它的一句话说明手工做；标了“未就绪”的，一半或更多招式是灰格）：
 
-- **想法到 PR**（`mainline`），新功能、新项目：start → /office-hours → evidence-first → /autoplan → decision-gate → consolidate-spec → pstack poteto-mode → delegate-verify → /review → review-triage（灰格） → release-gate（草稿） → /gstack-ship → distill
-- **离开再回来**（`relay`），用户要离开、电脑会离线、挪到云端：session-log → handoff → cloud-setup → start
-- **用实验回答质疑**（`doubt`），有人质疑算法、阈值、数字：doubt-to-experiment → baseline-first（灰格） → experiment-log（草稿） → stats-check（草稿） → verification-gate → decision-gate
-- **报告到投稿**（`paper`），研究做完要发表：literature-scan → report-writing（灰格） → report-to-paper → research-doc-review → latex-report → submission-check（草稿） → rebuttal（草稿）
-- **立项到验收**（`project`），申报或承接科研项目：research-question（灰格） → proposal-draft（灰格） → metric-plan（灰格） → progress-report（灰格） → milestone-review（灰格） → test-report（灰格） → acceptance-pack（灰格）
-- **定稿后的新要求**（`revise`），已有定稿，用户又提一批要求：change-request（灰格） → review-panel（灰格） → decision-gate → consolidate-spec
-- **出错到规则**（`incident`），故障、实验翻车、返工：root-cause（草稿） → incident-review（灰格） → distill → skill-audit（灰格）
+- **想法到 PR**（`mainline`；11/13 招有现成技能，草稿 1、灰格 1），新功能、新项目：start → /office-hours → evidence-first → /autoplan → decision-gate → consolidate-spec → pstack poteto-mode → delegate-verify → /review → review-triage（灰格） → release-gate（草稿） → /gstack-ship → distill
+- **离开再回来**（`relay`；4/4 招有现成技能），用户要离开、电脑会离线、挪到云端：session-log → handoff → cloud-setup → start
+- **用实验回答质疑**（`doubt`；3/6 招有现成技能，草稿 2、灰格 1），有人质疑算法、阈值、数字：doubt-to-experiment → baseline-first（灰格） → experiment-log（草稿） → stats-check（草稿） → verification-gate → decision-gate
+- **报告到投稿**（`paper`；4/7 招有现成技能，草稿 2、灰格 1），研究做完要发表：literature-scan → report-writing（灰格） → report-to-paper → research-doc-review → latex-report → submission-check（草稿） → rebuttal（草稿）
+- **立项到验收**（`project`；0/7 招有现成技能，灰格 7，**未就绪**），申报或承接科研项目：research-question（灰格） → proposal-draft（灰格） → metric-plan（灰格） → progress-report（灰格） → milestone-review（灰格） → test-report（灰格） → acceptance-pack（灰格）
+- **定稿后的新要求**（`revise`；2/4 招有现成技能，灰格 2，**未就绪**），已有定稿，用户又提一批要求：change-request（灰格） → review-panel（灰格） → decision-gate → consolidate-spec
+- **出错到规则**（`incident`；1/4 招有现成技能，草稿 1、灰格 2，**未就绪**），故障、实验翻车、返工：root-cause（草稿） → incident-review（灰格） → distill → skill-audit（灰格）
 <!-- skill-tree:end -->
 
-括号里是这一阶段用到的 gstack、pstack 技能。这棵树由 `scripts/skill-tree.py` 生成，不手改。
+概况、连招清单和 `skill-tree.md` 都由 `scripts/skill-tree.py` 生成，不手改。
 
 ### 2. 检查前提
 
@@ -81,7 +56,7 @@ RnDStack 技能树  16/66（另有草稿 12 个、灰格 32 个）
 
 ### 3. 判断项目在哪个阶段
 
-用户点名了一套连招时（例如 `/rndstack:start paper`、"走报告到投稿这套连招"），不按下表判断，改按下面“按连招启动”一节做。
+用户点名了一套连招时（例如 `/rndstack:start paper`、"走报告到投稿这套连招"），不按下表判断，改读同目录的 `combos.md` 照做。
 
 先读最近一份会话记录开头的阶段和状态（位置见 `rndstack:session-log`），再用下表的证据核对。从第 1 阶段往下查，停在第一个"还没走完"的阶段。
 
@@ -109,22 +84,6 @@ RnDStack 技能树  16/66（另有草稿 12 个、灰格 32 个）
 ### 5. 宣布阶段，直接进入
 
 用一句话告诉用户"现在是第几阶段，接下来用哪个技能"，然后马上调用 `rndstack:flow` 阶段表里那个阶段对应的技能，不停下来等确认。那个技能不在时，按 `AGENTS.md` 的对照表手工做，并说明是手工做的。
-
-## 按连招启动
-
-连招是第 1 步技能树下面列的那几套：每套是一串固定顺序的技能，前一招交出的产物是后一招的前置。用户一句话就能启动一套，之后一招接一招往下走。
-
-1. **认出是哪一套。** 用户说了连招名（“报告到投稿”）、标识（`paper`，可以跟在 `/rndstack:start` 后面），或描述的情况正好是某一套的起手条件。对不上，或者有两套都像，把连招列表摆出来问一次，不猜。
-2. **第 1、2 步照做**：显示技能树，检查前提。
-3. **定从第几招开始。** 默认从第一招开始。仓库里已经有前面几招的产物时（每个技能末尾“在技能树里的位置”的“前置”一行写着要什么产物），从第一招往后查，停在第一个产物还没有的那一招。拿不准就往前判，和第 3 步一样只读不改。用户说“从头开始”就从第一招开始。第一招是 `start` 本身的（想法到 PR），这一招就是现在这一步，从第二招算起。
-4. **第 4 步照做**，会话记录的状态行里写上“连招：<名称>，第 i/n 招”。
-5. **宣布并进入。** 一句话说清“走<名称>，共 n 招，从第 i 招 <技能> 开始，之后依次是……”，然后直接进入那一招，不等确认。招式是 gstack、pstack 的技能就调用它，不在时按 `AGENTS.md` 的对照表手工做；是灰格（还没写成技能），就按它的一句话说明手工做（说明在本仓库 `scripts/skill-tree.txt` 的 `slot` 行，README 的灰格清单里也有），并说明这一步没有现成的技能。是草稿，就读 rndstack 的 `drafts/<名>/SKILL.md` 照做（插件目录或本仓库里有；都找不到就读 https://github.com/rogerzhuuva/rndstack/blob/main/drafts/<名>/SKILL.md），开头说一句“这一招是草稿，规则来自外部资料、还没经过实战”，做完把不合用的地方记进会话记录，留给 `rndstack:distill` 转正时用。
-6. **一招做完，提示并进入下一招。** 每个技能末尾“在技能树里的位置”写着这套连招的下一招。说一句“第 i 招完成，交出了<产物>；下一招是<技能>”，然后直接进入。遇到下面几种情况停下来等用户，并把“连招：<名称>，第几招”记进会话记录，下次 `start` 从这里接上：
-   - 下一招要用户拍板（`rndstack:decision-gate` 的关口）；
-   - 下一招代价大（例如 `/autoplan`，按下面“代价大的阶段先提醒”）；
-   - 交付停在 PR，等用户合并；
-   - 用户说先停。
-7. **收招。** 最后一招做完，说“<名称>走完”，列出这一路交出的产物。这套连招里没有 `rndstack:distill` 的，问一句要不要沉淀这一轮的经验。
 
 ## 规则
 

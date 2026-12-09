@@ -7,6 +7,8 @@ description: 交付关口。代码、模型或报告要交给用户、上线或�
 
 > 草稿：未经实战。下面的规则取自外部资料，还没在真实项目里用过。照着做，并把不合用的地方记进会话记录；用过之后按 rndstack:distill 转正。
 
+> 和上游的分工：gstack 的 /gstack-ship 管跑测试、审改动、开合并请求，/land-and-deploy 和 /canary 管部署和部署后的观察。这份草稿只管合并之前由人把关的那一页：验证证据、没做的事、回滚办法；不重复 /gstack-ship 已经做的检查。
+
 ## 为什么
 
 交付是最难撤回的一步。"测试都过了"只说明测到的部分没问题；关口要回答的是：没测到什么、出了事多快能发现、能不能退回去。答不上来就不该放行。
@@ -33,3 +35,13 @@ description: 交付关口。代码、模型或报告要交给用户、上线或�
 
 - Beyer B. et al. (eds.) (2016). *Site Reliability Engineering*, ch. 8 "Release Engineering". O'Reilly. https://sre.google/sre-book/release-engineering/
 - Beyer B. et al. (eds.) (2018). *The Site Reliability Workbook*, ch. 16 "Canarying Releases". O'Reilly. https://sre.google/workbook/canarying-releases/
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：主线·流程 · 层：T3 进阶 · 主要阶段：7 交付 · 状态：草稿（未经实战，不随插件安装）
+
+- 前置：review-triage（灰格，还没写），交来分级后的审查结论（review-triage 还是灰格时，直接用 /review 的结论）（推荐先做，没有就在这里补）
+- 连招“想法到 PR”第 11/13 招：上一招 review-triage（灰格，还没写）；下一招 gstack `/gstack-ship`
+- 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。
+<!-- skill-links:end -->

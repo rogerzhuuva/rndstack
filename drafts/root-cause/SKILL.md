@@ -7,6 +7,8 @@ description: 找根因再修。遇到缺陷、测试失败、结果异常时，�
 
 > 草稿：未经实战。下面的规则取自外部资料，还没在真实项目里用过。照着做，并把不合用的地方记进会话记录；用过之后按 rndstack:distill 转正。
 
+> 和上游的分工：pstack 的 principle-fix-root-causes（调试时沿症状追到系统第一次出错的地方再修）讲的是同一个原则，pstack 的 tdd 管补回归测试。这份草稿只补它们没写的排障步骤：稳定复现、缩小、二分；装了 pstack 时原则以它为准，不重复写。
+
 ## 为什么
 
 照着症状改，往往只是把问题挪了地方，过几天换个样子再出现。排障慢通常不是因为问题难，而是没复现就开始猜、一次改好几处、改完不确认是哪处起作用。
@@ -35,3 +37,13 @@ description: 找根因再修。遇到缺陷、测试失败、结果异常时，�
 - Agans D. J. (2002). *Debugging: The 9 Indispensable Rules for Finding Even the Most Elusive Software and Hardware Problems*. AMACOM.
 - Zeller A., Hildebrandt R. (2002). Simplifying and Isolating Failure-Inducing Input. *IEEE TSE* 28(2). https://doi.org/10.1109/32.988498
 - Git 文档：git-bisect. https://git-scm.com/docs/git-bisect
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：主线·流程 · 层：T2 主动 · 主要阶段：5 实现 · 状态：草稿（未经实战，不随插件安装）
+
+- 后续：incident-review（灰格，还没写），交给它根因结论
+- 连招“出错到规则”第 1/4 招：起手；下一招 incident-review（灰格，还没写）
+- 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。
+<!-- skill-links:end -->

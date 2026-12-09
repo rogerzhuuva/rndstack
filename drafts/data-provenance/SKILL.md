@@ -32,3 +32,12 @@ description: 数据来源卡。项目开始用一份数据（下载的、采集�
 
 - Gebru T. et al. (2021). Datasheets for Datasets. *Communications of the ACM* 64(12). https://doi.org/10.1145/3458723
 - W3C (2013). PROV-Overview: An Overview of the PROV Family of Documents. https://www.w3.org/TR/prov-overview/
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：研究方法 · 层：T1 被动 · 主要阶段：全程 · 状态：草稿（未经实战，不随插件安装）
+
+- 后续：leakage-check（草稿，见本仓库 drafts/leakage-check/SKILL.md），交给它数据卡
+- 后续：repro-package（草稿，见本仓库 drafts/repro-package/SKILL.md），交给它数据卡
+<!-- skill-links:end -->

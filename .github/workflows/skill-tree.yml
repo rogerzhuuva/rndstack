@@ -16,3 +16,5 @@ jobs:
         run: python3 scripts/skill-tree.py --check
       - name: 点名的 gstack、pstack 技能都登记了，且有手工做法
         run: python3 scripts/external-skills.py
+      - name: 每个技能在触发检验表里至少有两句
+        run: python3 scripts/trigger-check.py

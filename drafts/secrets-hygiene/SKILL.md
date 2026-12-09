@@ -33,3 +33,11 @@ description: 秘密不进仓库。写配置、提交代码、分享日志前，�
 - OWASP Cheat Sheet Series: Secrets Management. https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
 - GitHub Docs: Removing sensitive data from a repository. https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
 - gitleaks. https://github.com/gitleaks/gitleaks
+
+<!-- skill-links:start（由 scripts/skill-tree.py 生成，不要手改；关系改 scripts/skill-tree.txt） -->
+## 在技能树里的位置
+
+分支：环境与工具 · 层：T1 被动 · 主要阶段：全程 · 状态：草稿（未经实战，不随插件安装）
+
+- 入口技能，不在连招里：它把你送进各个连招。
+<!-- skill-links:end -->

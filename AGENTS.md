@@ -4,7 +4,7 @@
 
 ## 怎么用
 
-1. 先读 `skills/flow/SKILL.md`。用户点名一套连招（例如“走报告到投稿”）时，照 `skills/start/SKILL.md` 的“按连招启动”做：一招做完提示并进入下一招。它说明一件事从提出到交付分哪些阶段、每个阶段用哪个技能。要直接开工，照 `skills/start/SKILL.md` 做：它查前提、判断项目在哪个阶段、进入该阶段的技能。
+1. 先读 `skills/flow/SKILL.md`。用户点名一套连招（例如“走报告到投稿”）时，照 `skills/start/combos.md` 做：一招做完提示并进入下一招。它说明一件事从提出到交付分哪些阶段、每个阶段用哪个技能。要直接开工，照 `skills/start/SKILL.md` 做：它查前提、判断项目在哪个阶段、进入该阶段的技能。
 2. 用户的请求对上某个技能的 `description` 时，把那个 `SKILL.md` 整篇读完再动手，照"做法"和"规则"执行。
 3. 技能里写 `rndstack:<名称>` 的地方，指的就是 `skills/<名称>/SKILL.md`；用安装脚本装好后，名字是 `rndstack-<名称>`。
 
@@ -53,7 +53,7 @@
 - 没有核实过的说法标"未核实"。
 - 秘密、内部地址、客户信息不进这个仓库。
 - 技能里新点名 gstack、pstack 的技能，登记进 `scripts/external-skills.txt` 并在上表补一行；提交前 `scripts/external-skills.py` 要通过。
-- 往这个仓库加新经验按 `skills/distill/SKILL.md`。技能总数上限 66 个；技能的分支、层、前置、连招、灰格和草稿只在 `scripts/skill-tree.txt` 里改；草稿放在 `drafts/<名>/SKILL.md`，不随插件安装，用过之后按 distill 转正；增删或改名技能后运行 `scripts/skill-tree.py`，提交前 `scripts/skill-tree.py --check` 要通过。每个技能有一个线条图标 `docs/icons/<名称>.svg`，新技能照 `docs/icons/README.md` 画；介绍页 `docs/index.html` 的样式也以那份说明为准。
+- 往这个仓库加新经验按 `skills/distill/SKILL.md`。技能总数上限 66 个；技能的分支、层、前置、连招、灰格和草稿只在 `scripts/skill-tree.txt` 里改；草稿放在 `drafts/<名>/SKILL.md`，不随插件安装，用过之后按 distill 转正；增删或改名技能后运行 `scripts/skill-tree.py`，提交前 `scripts/skill-tree.py --check` 要通过。改了技能的 description 或新增、转正技能，在 `scripts/triggers.txt` 里补上用户会怎么说，`scripts/trigger-check.py` 要通过；本机登录了 Claude Code 时可以用 `--run` 真跑一遍。每个技能有一个线条图标 `docs/icons/<名称>.svg`，新技能照 `docs/icons/README.md` 画；介绍页 `docs/index.html` 的样式也以那份说明为准。
 
 ## 上游备份
 

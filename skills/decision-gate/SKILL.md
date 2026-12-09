@@ -61,5 +61,5 @@ description: 决定权的划分。区分哪些事助手可以自己定、哪些�
 - 连招“想法到 PR”第 5/13 招：上一招 gstack `/autoplan`；下一招 `rndstack:consolidate-spec`
 - 连招“用实验回答质疑”第 6/6 招：上一招 `rndstack:verification-gate`；收招
 - 连招“定稿后的新要求”第 3/4 招：上一招 review-panel（灰格，还没写）；下一招 `rndstack:consolidate-spec`
-- 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 的“按连招启动”。
+- 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。
 <!-- skill-links:end -->

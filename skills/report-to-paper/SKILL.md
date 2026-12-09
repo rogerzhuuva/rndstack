@@ -51,5 +51,5 @@ description: 把一份已完成的内部研究报告改写成带引言、相关�
 - 后续：`rndstack:latex-report`，交给它Markdown 正本
 - 后续：submission-check（草稿，见本仓库 drafts/submission-check/SKILL.md），交给它论文稿
 - 连招“报告到投稿”第 3/7 招：上一招 report-writing（灰格，还没写）；下一招 `rndstack:research-doc-review`
-- 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 的“按连招启动”。
+- 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。
 <!-- skill-links:end -->

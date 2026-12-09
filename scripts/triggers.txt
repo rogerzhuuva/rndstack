@@ -1,0 +1,41 @@
+# 触发检验表：用户这样说，应该触发哪个 rndstack 技能。
+# 每行：期望的技能 | 用户的一句话。期望写 - 表示不该触发任何 rndstack 技能。
+# 每个技能至少两句：一句贴近 description 里的说法，一句换个说法（检验的是 description 能不能泛化）。
+# 静态检查（CI 跑）：scripts/trigger-check.py；真跑一遍模型：scripts/trigger-check.py --run（要本机已登录的 Claude Code）。
+# 改了某个技能的 description，或新增、转正技能，在这里补上它的句子。
+
+start | 接着上次做
+start | 新的一天，帮我看看这个项目做到哪了，然后继续
+start | 走报告到投稿这套连招
+flow | 从想法到交付要经过哪些阶段？
+flow | 评审之后下一步该用哪个工具
+evidence-first | 先核实一下这个 SDK 到底能不能拿到原始数据，再定数据模型
+evidence-first | 写适配器接口之前，帮我把这个设备库的真实能力摸清楚
+consolidate-spec | 评审改了好几轮，把设计文档定稿吧
+consolidate-spec | 设计文档后面挂了一长串"已接受"和"取代第几条"，整理成一份干净的正文
+decision-gate | 把还需要我拍板的事一次列给我
+decision-gate | 评审建议把我定好的范围砍掉一半，你看怎么处理
+handoff | 我要离开一会儿，电脑会关机
+handoff | 剩下的挪到云端继续做，我晚上回来看
+delegate-verify | 这几个模块分头派代理并行开发
+delegate-verify | 子代理交回来了，帮我验收一下能不能收
+doubt-to-experiment | 同事质疑我们的阈值是拍脑袋定的，用实验回答他
+doubt-to-experiment | 做个对比实验看看这个打分公式到底准不准
+verification-gate | 让模型做因果推断的结论能不能加一道程序核验，别让它自己下结论
+verification-gate | 大模型算出来的结论不可靠，想加确定性的闸门
+literature-scan | 先研究一下这方面近几年有哪些工作
+literature-scan | 改方向之前查一圈文献，给我几个可选方向
+report-to-paper | 研究报告写好了，改写成能投稿的论文
+report-to-paper | 把这份内部报告写成论文
+latex-report | 用 LaTeX 排一下这份报告，渲染成 PDF
+latex-report | 把 Markdown 报告做成论文的样子
+research-doc-review | 帮我评审这份立项书和总体方案
+research-doc-review | 这批结题报告和测试报告质量怎么样，跨文件对不对得上
+session-log | 记录一下今天讨论的过程，同步到仓库
+session-log | 刚才的评审过程存下来
+distill | 这个项目做完了，沉淀一下经验
+distill | 把这次返工的教训写进 rndstack
+cloud-setup | 新开的云端会话里 gstack 技能不在了
+cloud-setup | 云端推送被拒了，分支显示还没推送
+- | 帮我把这个函数改成异步的
+- | 今天天气怎么样
