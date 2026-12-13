@@ -61,6 +61,8 @@ sh ~/rndstack/scripts/install.sh <技能目录>
 
 安装脚本把每个技能复制成 `rndstack-<名称>`（比如 `rndstack-start`），并把技能之间的互相指称改成这个名字；克隆要留着，技能里引用的 `AGENTS.md` 在那里。更新：在克隆里 `git pull` 后重跑一次脚本，改了名或删掉的技能会顺带从技能目录里清掉（装过哪些记在技能目录的 `.rndstack-installed` 里）。卸载：`sh ~/rndstack/scripts/install.sh --uninstall <技能目录>`。
 
+更新会整目录替换清单里的技能，请先备份自己改过的文件。遇到清单外的同名目录或同名符号链接，脚本会在改动前停止。确认内容并移走冲突项后再重试。
+
 在这些平台上要知道的几点：
 
 - 入口是 `rndstack-start`；能用斜杠命令的平台输入 `/rndstack-start`（CodeBuddy Code、DeepSeek Harness 的文档写明支持），不能的就直接说"用 rndstack-start 开始"。下文和技能里写的 `/rndstack:<名称>` 是 Claude Code 插件的叫法。
