@@ -195,22 +195,22 @@ flowchart LR
 
 | | 技能 | 分支 | 层 | 主要阶段 | 作用 |
 |---|---|---|---|---|---|
-| <img src="docs/icons/start.svg" width="28" height="28" alt=""> | `/rndstack:start` | 主线·流程 | T0 入口 | 入口 | 一键启动：报技能树概况，查前提，判断项目在哪个阶段，接上会话记录，直接进入该阶段的技能 |
-| <img src="docs/icons/flow.svg" width="28" height="28" alt=""> | `/rndstack:flow` | 主线·流程 | T0 入口 | 入口 | 总流程：从想法到交付的阶段、每个阶段用哪个工具 |
-| <img src="docs/icons/evidence-first.svg" width="28" height="28" alt=""> | `/rndstack:evidence-first` | 主线·流程 | T1 被动 | 2 事实核对 | 设计依赖外部接口时，先读真实代码并标注依据 |
-| <img src="docs/icons/consolidate-spec.svg" width="28" height="28" alt=""> | `/rndstack:consolidate-spec` | 主线·流程 | T2 主动 | 4 定稿 | 评审后把设计文档合并成单一正文并存档评审记录 |
-| <img src="docs/icons/decision-gate.svg" width="28" height="28" alt=""> | `/rndstack:decision-gate` | 协作与决策 | T1 被动 | 3 评审 | 哪些事助手自己定，哪些必须用户拍板，怎么一次问清 |
-| <img src="docs/icons/handoff.svg" width="28" height="28" alt=""> | `/rndstack:handoff` | 协作与决策 | T2 主动 | 全程 | 用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单 |
-| <img src="docs/icons/delegate-verify.svg" width="28" height="28" alt=""> | `/rndstack:delegate-verify` | 代理编排 | T2 主动 | 5 实现 | 把实现交给子代理时怎样切分、写任务说明和验收 |
-| <img src="docs/icons/literature-scan.svg" width="28" height="28" alt=""> | `/rndstack:literature-scan` | 研究方法 | T2 主动 | 1 定题 | 改方向或写论文之前做一轮有据可查的文献检索：分路检索、脚本逐条核对、综述与方向分开、“没找到”和“没有”分开写 |
-| <img src="docs/icons/doubt-to-experiment.svg" width="28" height="28" alt=""> | `/rndstack:doubt-to-experiment` | 研究方法 | T2 主动 | 3 评审 | 用实验回答对设计的质疑：预先登记、开发集与测试集分开、测试集只跑一次、报告加可调用代码 |
-| <img src="docs/icons/verification-gate.svg" width="28" height="28" alt=""> | `/rndstack:verification-gate` | 研究方法 | T2 主动 | 5 实现 | 给大模型参与推理的系统加硬性核验：模型只形式化和讲解，程序算结论，过确定性闸门，不过就不下结论；配重放命令和错误注入表 |
-| <img src="docs/icons/report-to-paper.svg" width="28" height="28" alt=""> | `/rndstack:report-to-paper` | 写作与发表 | T3 进阶 | 7 交付 | 把已完成的研究报告改写成论文稿：文献先查证再引用，对照原始结果文件审一致性，如实交代 AI 的参与 |
-| <img src="docs/icons/latex-report.svg" width="28" height="28" alt=""> | `/rndstack:latex-report` | 写作与发表 | T3 进阶 | 7 交付 | 把研究报告排成 LaTeX 并渲染成 PDF：正本仍是 Markdown，转换不改数字，交付前做静态检查 |
-| <img src="docs/icons/research-doc-review.svg" width="28" height="28" alt=""> | `/rndstack:research-doc-review` | 科研项目 | T2 主动 | 3 评审 | 评审科研项目文档：论证、验证、跨文件一致性、前期继承、知识产权覆盖 |
-| <img src="docs/icons/session-log.svg" width="28" height="28" alt=""> | `/rndstack:session-log` | 沉淀与记忆 | T1 被动 | 全程 | 把讨论和评审过程结构化地记进仓库 |
-| <img src="docs/icons/distill.svg" width="28" height="28" alt=""> | `/rndstack:distill` | 沉淀与记忆 | T3 进阶 | 8 沉淀 | 把新的方法经验沉淀进这个仓库 |
-| <img src="docs/icons/cloud-setup.svg" width="28" height="28" alt=""> | `/rndstack:cloud-setup` | 环境与工具 | T2 主动 | 全程 | 云端会话里保持工具可用，以及常见问题的处理 |
+| <img src="docs/icons/start.svg" width="56" height="56" alt=""> | `/rndstack:start` | 主线·流程 | T0 入口 | 入口 | 一键启动：报技能树概况，查前提，判断项目在哪个阶段，接上会话记录，直接进入该阶段的技能 |
+| <img src="docs/icons/flow.svg" width="56" height="56" alt=""> | `/rndstack:flow` | 主线·流程 | T0 入口 | 入口 | 总流程：从想法到交付的阶段、每个阶段用哪个工具 |
+| <img src="docs/icons/evidence-first.svg" width="56" height="56" alt=""> | `/rndstack:evidence-first` | 主线·流程 | T1 被动 | 2 事实核对 | 设计依赖外部接口时，先读真实代码并标注依据 |
+| <img src="docs/icons/consolidate-spec.svg" width="56" height="56" alt=""> | `/rndstack:consolidate-spec` | 主线·流程 | T2 主动 | 4 定稿 | 评审后把设计文档合并成单一正文并存档评审记录 |
+| <img src="docs/icons/decision-gate.svg" width="56" height="56" alt=""> | `/rndstack:decision-gate` | 协作与决策 | T1 被动 | 3 评审 | 哪些事助手自己定，哪些必须用户拍板，怎么一次问清 |
+| <img src="docs/icons/handoff.svg" width="56" height="56" alt=""> | `/rndstack:handoff` | 协作与决策 | T2 主动 | 全程 | 用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单 |
+| <img src="docs/icons/delegate-verify.svg" width="56" height="56" alt=""> | `/rndstack:delegate-verify` | 代理编排 | T2 主动 | 5 实现 | 把实现交给子代理时怎样切分、写任务说明和验收 |
+| <img src="docs/icons/literature-scan.svg" width="56" height="56" alt=""> | `/rndstack:literature-scan` | 研究方法 | T2 主动 | 1 定题 | 改方向或写论文之前做一轮有据可查的文献检索：分路检索、脚本逐条核对、综述与方向分开、“没找到”和“没有”分开写 |
+| <img src="docs/icons/doubt-to-experiment.svg" width="56" height="56" alt=""> | `/rndstack:doubt-to-experiment` | 研究方法 | T2 主动 | 3 评审 | 用实验回答对设计的质疑：预先登记、开发集与测试集分开、测试集只跑一次、报告加可调用代码 |
+| <img src="docs/icons/verification-gate.svg" width="56" height="56" alt=""> | `/rndstack:verification-gate` | 研究方法 | T2 主动 | 5 实现 | 给大模型参与推理的系统加硬性核验：模型只形式化和讲解，程序算结论，过确定性闸门，不过就不下结论；配重放命令和错误注入表 |
+| <img src="docs/icons/report-to-paper.svg" width="56" height="56" alt=""> | `/rndstack:report-to-paper` | 写作与发表 | T3 进阶 | 7 交付 | 把已完成的研究报告改写成论文稿：文献先查证再引用，对照原始结果文件审一致性，如实交代 AI 的参与 |
+| <img src="docs/icons/latex-report.svg" width="56" height="56" alt=""> | `/rndstack:latex-report` | 写作与发表 | T3 进阶 | 7 交付 | 把研究报告排成 LaTeX 并渲染成 PDF：正本仍是 Markdown，转换不改数字，交付前做静态检查 |
+| <img src="docs/icons/research-doc-review.svg" width="56" height="56" alt=""> | `/rndstack:research-doc-review` | 科研项目 | T2 主动 | 3 评审 | 评审科研项目文档：论证、验证、跨文件一致性、前期继承、知识产权覆盖 |
+| <img src="docs/icons/session-log.svg" width="56" height="56" alt=""> | `/rndstack:session-log` | 沉淀与记忆 | T1 被动 | 全程 | 把讨论和评审过程结构化地记进仓库 |
+| <img src="docs/icons/distill.svg" width="56" height="56" alt=""> | `/rndstack:distill` | 沉淀与记忆 | T3 进阶 | 8 沉淀 | 把新的方法经验沉淀进这个仓库 |
+| <img src="docs/icons/cloud-setup.svg" width="56" height="56" alt=""> | `/rndstack:cloud-setup` | 环境与工具 | T2 主动 | 全程 | 云端会话里保持工具可用，以及常见问题的处理 |
 
 ### 连招
 

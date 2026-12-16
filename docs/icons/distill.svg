@@ -1,8 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#C15F3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-<style>.ac{fill:#C15F3C;fill-opacity:.22;stroke:none}</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="96" height="96" fill="none" stroke="#C15F3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<style>.ac{fill:url(#clay-glaze) #C15F3C;fill-opacity:.72;stroke:none}</style>
+<defs xmlns="http://www.w3.org/2000/svg">
+  <radialGradient id="clay-glaze" cx="32%" cy="22%" r="82%">
+    <stop stop-color="#ffe4be"/>
+    <stop offset=".48" stop-color="#ecaa7d"/>
+    <stop offset=".85" stop-color="#ce704a"/>
+    <stop offset="1" stop-color="#a94b31"/>
+  </radialGradient>
+  <filter id="raised-ink" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+    <feDropShadow dx=".8" dy="2" stdDeviation="1.1" flood-color="#381f13" flood-opacity=".32" result="shadow"/>
+    <feOffset in="SourceGraphic" dx=".45" dy="1.1" result="edge"/>
+    <feComponentTransfer in="edge" result="side">
+      <feFuncR type="linear" slope=".52" intercept=".25"/>
+      <feFuncG type="linear" slope=".52" intercept=".17"/>
+      <feFuncB type="linear" slope=".52" intercept=".12"/>
+      <feFuncA type="linear" slope=".76"/>
+    </feComponentTransfer>
+    <feOffset in="SourceAlpha" dx=".3" dy=".52" result="inset"/>
+    <feComposite in="SourceAlpha" in2="inset" operator="out" result="rim"/>
+    <feFlood flood-color="#fff4dc" flood-opacity=".48"/>
+    <feComposite in2="rim" operator="in" result="shine"/>
+    <feMerge>
+      <feMergeNode in="shadow"/>
+      <feMergeNode in="side"/>
+      <feMergeNode in="SourceGraphic"/>
+      <feMergeNode in="shine"/>
+    </feMerge>
+  </filter>
+</defs>
+<g filter="url(#raised-ink)">
 <path class="ac" d="M8.5 31c1-4.6 4.8-7.6 9.5-7.6s8.4 3 9.4 7.6c.6 4.8-3.6 8-9.4 8s-10-3.2-9.5-8z"/>
 <path d="M18 21.5c-6 0-10.5 4.6-10.5 9.8 0 5.4 4.6 8.7 10.5 8.7s10.5-3.3 10.5-8.7c0-5.2-4.5-9.8-10.5-9.8z"/>
 <path d="M16 21.7V14h4v7.7"/>
 <path d="M18 14c0-4 3-6.5 7.5-6.5 4.8 0 8.4 2.8 11.5 8.5"/>
 <path d="M39 25.5c-1.6 2.6-2.4 4.2-2.4 5.4a2.4 2.4 0 0 0 4.8 0c0-1.2-.8-2.8-2.4-5.4z"/>
+</g>
 </svg>
