@@ -6,7 +6,7 @@
 
 简约的线条插画，一眼能看出这个技能做的事（例：`distill` 是蒸馏瓶滴下一滴，`decision-gate` 是岔路口的路牌）。
 
-- 画布 48×48，主体留出 4 左右的边距。
+- 坐标系 48×48，独立文件显示为 96×96，主体留出 4 左右的边距。
 - 只用线条：线宽 1.75，圆头圆角，不填色。笔画 3 到 8 笔，宁少勿多，不写字（问号、Σ 这类符号可以）。
 - 加一块点缀色块：`class="ac"`，有且只有一个。它是淡赭橙的实心块，放在主体后面，和线条错开一两个单位，像手工套色没对准。线条画在色块之后。
 - 只用 `path`、`circle`、`ellipse`、`rect`、`line`、`polyline`、`polygon`；不写颜色、线宽、`style`，这些统一由外层定。页面上线条是正文色，色块是赭橙。
@@ -14,12 +14,14 @@
 模板（开头两行一字不差，脚本会核对）：
 
 ```svg
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#C15F3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-<style>.ac{fill:#C15F3C;fill-opacity:.22;stroke:none}</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="96" height="96" fill="none" stroke="#C15F3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<style>.ac{fill:url(#clay-glaze) #C15F3C;fill-opacity:.72;stroke:none}</style>
 <circle class="ac" cx="31" cy="29" r="7.5"/>
 <path d="..."/>
 </svg>
 ```
+
+立体效果由 `scripts/icon-effects.svg` 统一控制。生成器把渐变和浮雕滤镜写入独立图标、技能树和网页。改现有图标时只编辑 `<g filter="url(#raised-ink)">` 里的线稿，新图标照上面的模板画即可。
 
 画完运行 `scripts/skill-tree.py`，用浏览器打开 `docs/index.html`，深色和浅色各看一眼，和相邻的图标比一比粗细和疏密。
 
