@@ -33,6 +33,10 @@ research-doc-review | 帮我评审这份立项书和总体方案
 research-doc-review | 这批结题报告和测试报告质量怎么样，跨文件对不对得上
 session-log | 记录一下今天讨论的过程，同步到仓库
 session-log | 刚才的评审过程存下来
+assumption-ledger | 让我做选择少一些，能定的你先定，尽量自动执行
+assumption-ledger | 户型和预算我都还没有，你先按合理的假设做，记下来以后再核
+start | 走并排出几套方案这套连招
+delegate-verify | 并排出三套方案，每套都要有设计稿和工程文档
 distill | 这个项目做完了，沉淀一下经验
 distill | 把这次返工的教训写进 rndstack
 cloud-setup | 新开的云端会话里 gstack 技能不在了

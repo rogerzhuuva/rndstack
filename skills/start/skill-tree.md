@@ -2,13 +2,14 @@
 
 由 `scripts/skill-tree.py` 从 `scripts/skill-tree.txt` 生成，不要手改。用户说“显示技能树”或第一次在这个项目里用 `rndstack:start` 时，把下面这棵树原样输出。
 ```text
-RnDStack 技能树  16/66（另有草稿 12 个、灰格 32 个）
+RnDStack 技能树  17/66（另有草稿 12 个、灰格 31 个）
 ├─ 入口：start、flow
 ├─ 主线·流程（从想法到交付的骨架，各阶段由人把关的那一步；草稿 2，灰格 4）
 │  ├─ T1 evidence-first
 │  └─ T2 consolidate-spec
-├─ 协作与决策（谁来定、人不在时怎么办、假设和变更怎么管；灰格 4）
+├─ 协作与决策（谁来定、人不在时怎么办、假设和变更怎么管；灰格 3）
 │  ├─ T1 decision-gate
+│  ├─ T1 assumption-ledger
 │  └─ T2 handoff
 ├─ 代理编排（把活交给子代理时怎样切分、并行、验收、止损；灰格 4）
 │  └─ T2 delegate-verify

@@ -20,7 +20,7 @@ description: 一键启动 RnDStack：报技能树概况，查 gstack、pstack �
 把下面“概况”那一行原样告诉用户，不输出整棵树。用户说“显示技能树”，或这个项目里还没有会话记录（第一次用）时，再把同目录 `skill-tree.md` 里的整棵树原样输出。
 
 <!-- skill-tree:start（由 scripts/skill-tree.py 生成，不要手改；分组改 scripts/skill-tree.txt） -->
-概况：`RnDStack 16/66 个技能（另有草稿 12、灰格 32），7 套连招`
+概况：`RnDStack 17/66 个技能（另有草稿 12、灰格 31），8 套连招`
 
 连招（`/rndstack:start <标识或名称>` 一句话启动，做法见同目录的 `combos.md`；带“草稿”的招式照 `drafts/<名>/SKILL.md` 做并说明是草稿，带“灰格”的还没写，照 `scripts/skill-tree.txt` 里它的一句话说明手工做；标了“未就绪”的，一半或更多招式是灰格）：
 
@@ -31,6 +31,7 @@ description: 一键启动 RnDStack：报技能树概况，查 gstack、pstack �
 - **立项到验收**（`project`；0/7 招有现成技能，灰格 7，**未就绪**），申报或承接科研项目：research-question（灰格） → proposal-draft（灰格） → metric-plan（灰格） → progress-report（灰格） → milestone-review（灰格） → test-report（灰格） → acceptance-pack（灰格）
 - **定稿后的新要求**（`revise`；2/4 招有现成技能，灰格 2，**未就绪**），已有定稿，用户又提一批要求：change-request（灰格） → review-panel（灰格） → decision-gate → consolidate-spec
 - **出错到规则**（`incident`；1/4 招有现成技能，草稿 1、灰格 2，**未就绪**），故障、实验翻车、返工：root-cause（草稿） → incident-review（灰格） → distill → skill-audit（灰格）
+- **并排出几套方案**（`options`；6/6 招有现成技能），用户要几套完整方案并排比较，或要求少做选择、自动执行：start → assumption-ledger → evidence-first → delegate-verify → decision-gate → consolidate-spec
 <!-- skill-tree:end -->
 
 概况、连招清单和 `skill-tree.md` 都由 `scripts/skill-tree.py` 生成，不手改。
@@ -100,4 +101,5 @@ description: 一键启动 RnDStack：报技能树概况，查 gstack、pstack �
 
 - 连招“想法到 PR”第 1/13 招：起手；下一招 gstack `/office-hours`
 - 连招“离开再回来”第 4/4 招：上一招 `rndstack:cloud-setup`；收招
+- 连招“并排出几套方案”第 1/6 招：起手；下一招 `rndstack:assumption-ledger`
 <!-- skill-links:end -->

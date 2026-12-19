@@ -41,6 +41,7 @@ pstack | arena
 pstack | interrogate
 pstack | figure-it-out
 pstack | principle-explain-the-number
+pstack | principle-never-block-on-the-human
 pstack | how
 pstack | why
 pstack | blast-radius

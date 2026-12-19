@@ -288,7 +288,7 @@ section.wrap { padding-top: 112px; }
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>RnDStack <small>0.11.28</small></a>
+    <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>RnDStack <small>0.12.0</small></a>
     <nav class="links" aria-label="页内导航">
       <a href="#flow">流程</a>
       <a href="#install">安装</a>
@@ -394,7 +394,7 @@ section.wrap { padding-top: 112px; }
       <div class="cmd"><span class="step">1</span><code class="wrap" id="c3">安装这个仓库的技能：https://github.com/rogerzhuuva/rndstack ，照仓库根目录 AGENTS.md 的“装到别的平台”一节做。</code><button class="copy" type="button" data-copy="c3">复制</button></div>
     </div>
     <div class="notes">
-      <p><strong>只贴 GitHub 地址行不行</strong>可能行，WorkBuddy 的代理会自己去读仓库。但这里有 <!-- skill-count -->16<!-- /skill-count --> 个技能放在 <code>skills/</code> 下面一层，代理不一定知道要逐个注册、放哪个目录；带上上面那句话，它就照固定步骤做。</p>
+      <p><strong>只贴 GitHub 地址行不行</strong>可能行，WorkBuddy 的代理会自己去读仓库。但这里有 <!-- skill-count -->17<!-- /skill-count --> 个技能放在 <code>skills/</code> 下面一层，代理不一定知道要逐个注册、放哪个目录；带上上面那句话，它就照固定步骤做。</p>
       <p><strong>自己动手装</strong>克隆仓库后运行 <code>scripts/install.sh &lt;技能目录&gt;</code>。WorkBuddy 是 <code>~/.workbuddy/skills</code>，DeepSeek Harness 和 Codex 是 <code>~/.agents/skills</code>，CodeBuddy Code 是 <code>~/.codebuddy/skills</code>。装好的技能叫 <code>rndstack-&lt;名称&gt;</code>，入口是 <code>rndstack-start</code>。详见 <a href="https://github.com/rogerzhuuva/rndstack#安装">README</a>。</p>
       <p><strong>gstack 和 pstack</strong>gstack 支持 Claude Code、Codex 和一批实验性平台，其它平台用它的 <code>gstack-harness register generic</code> 注册；pstack 只有 Cursor 和 Claude Code 版。不在的那些步骤，代理按 <a href="https://github.com/rogerzhuuva/rndstack/blob/main/AGENTS.md">AGENTS.md</a> 的对照表手工做，并在总结里写明。</p>
       <p><strong>云端会话</strong>只针对 Claude Code：云端环境是临时的，工具要在每次会话开始时装好。做法见 <a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/cloud-setup/SKILL.md">cloud-setup</a>。</p>
@@ -407,11 +407,11 @@ section.wrap { padding-top: 112px; }
       <p>每个技能是一个文件，按“为什么、做法、规则”写成，开头说明它做什么、什么时候该用。在 Claude Code 里写作 <code>/rndstack:&lt;名称&gt;</code>，用安装脚本装到其它平台后是 <code>rndstack-&lt;名称&gt;</code>。下面像游戏的天赋树一样，按八个分支、三层排开：T1 被动在各阶段常驻，T2 主动要一个阶段产物，T3 进阶要前一招的产物。半亮的是草稿：照外部资料先写好的一版，还没经过实战，不随插件安装；虚线的是灰格，规划好了，等真实工作里有了出处再写。几个技能按顺序串起来就是一套连招，列在最后。</p>
     </div>
     <!-- skill-tree:start（由 scripts/skill-tree.py 生成，不要手改；分组改 scripts/skill-tree.txt） -->
-    <p class="tree-count"><b>16</b>/66<span>个技能，另有 12 个草稿、32 个灰格待点亮；上限 66 个</span></p>
+    <p class="tree-count"><b>17</b>/66<span>个技能，另有 12 个草稿、31 个灰格待点亮；上限 66 个</span></p>
     <figure class="tree-fig">
-<svg class="tree" viewBox="0 0 1020 1220" role="img" aria-label="RnDStack 技能树，16/66 个技能，12 个草稿，32 个灰格">
+<svg class="tree" viewBox="0 0 1020 1220" role="img" aria-label="RnDStack 技能树，17/66 个技能，12 个草稿，31 个灰格">
 <text class="ink serif" x="32" y="50" font-size="24">RnDStack 技能树</text>
-<text class="clay serif" x="228" y="50" font-size="22">16<tspan class="mute" font-size="14">/66　草稿 12 · 灰格 32</tspan></text>
+<text class="clay serif" x="228" y="50" font-size="22">17<tspan class="mute" font-size="14">/66　草稿 12 · 灰格 31</tspan></text>
 <circle class="ink" cx="744" cy="45" r="5"/><text class="mute" x="754" y="49" font-size="12">现成技能</text>
 <circle class="slot" cx="828" cy="45" r="6"/><path class="half" d="M828 39a6 6 0 0 0 0 12z"/><text class="mute" x="839" y="49" font-size="12">草稿（未经实战）</text>
 <circle class="slot" cx="950" cy="45" r="6"/><text class="mute" x="961" y="49" font-size="12">灰格</text>
@@ -461,15 +461,15 @@ section.wrap { padding-top: 112px; }
 <text class="ink mono" x="828" y="228" font-size="12">release-gate</text></a>
 <path class="ln" d="M32 318H988"/>
 <text class="ink serif" x="32" y="348" font-size="17">协作与决策</text>
-<text class="clay mono" x="32" y="368" font-size="12">2/6</text>
+<text class="clay mono" x="32" y="368" font-size="12">3/6</text>
 <text class="mute" x="32" y="388" font-size="12">谁来定、人不在时怎么办、</text>
 <text class="mute" x="32" y="404" font-size="12">假设和变更怎么管</text>
 <a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/decision-gate/SKILL.md"><title>decision-gate（技能）：哪些事助手自己定，哪些必须用户拍板，怎么一次问清</title>
 <svg class="ico" x="222" y="331" width="24" height="24" viewBox="0 0 48 48"><path class="ac" d="M25 9h13l4 4-4 4H25z"/> <path d="M24 42V6"/> <path d="M24 10h13l3.6 3.6L37 17.2H24"/> <path d="M24 21H12l-3.6 3.6L12 28.2h12"/> <path d="M17 42c2.6-.8 11.4-.8 14 0"/></svg>
 <text class="ink mono" x="252" y="348" font-size="12">decision-gate</text></a>
-<g><title>assumption-ledger（灰格）：设计里的假设逐条登记，写明到期复核的时间和办法</title>
-<circle class="slot" cx="235" cy="378" r="7"/>
-<text class="mute mono" x="252" y="382" font-size="12">assumption-ledger</text></g>
+<a href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/assumption-ledger/SKILL.md"><title>assumption-ledger（技能）：把要问用户的事改成带默认值的假设，登记错了重做什么、何时复核</title>
+<svg class="ico" x="222" y="365" width="24" height="24" viewBox="0 0 48 48"><rect class="ac" x="12" y="9" width="26" height="33" rx="2"/> <path d="M10 6h24a2 2 0 0 1 2 2v30a2 2 0 0 1-2 2H10z"/> <path d="M10 6v34"/> <path d="M16 14h14"/> <path d="M16 21h14"/> <path d="M16 28h7"/> <circle cx="35" cy="34" r="7"/> <path d="M35 30.500v3.500l2.500 1.500"/></svg>
+<text class="ink mono" x="252" y="382" font-size="12">assumption-ledger</text></a>
 <g><title>glossary（灰格）：术语表：多份文件、多个代理用同一套叫法</title>
 <circle class="slot" cx="235" cy="412" r="7"/>
 <text class="mute mono" x="252" y="416" font-size="12">glossary</text></g>
@@ -653,7 +653,7 @@ section.wrap { padding-top: 112px; }
 <path class="ln" d="M32 1192H988"/>
 </svg>
     </figure>
-    <details class="skill-list" open><summary>逐个看 16 个技能的说明，以及各分支的草稿和灰格</summary>
+    <details class="skill-list" open><summary>逐个看 17 个技能的说明，以及各分支的草稿和灰格</summary>
     <div class="groups">
       <div class="group">
         <h3>主线·流程<small>从想法到交付的骨架，各阶段由人把关的那一步</small></h3>
@@ -670,8 +670,9 @@ section.wrap { padding-top: 112px; }
         <h3>协作与决策<small>谁来定、人不在时怎么办、假设和变更怎么管</small></h3>
         <div class="skills">
           <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/decision-gate/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M25 9h13l4 4-4 4H25z"/> <path d="M24 42V6"/> <path d="M24 10h13l3.6 3.6L37 17.2H24"/> <path d="M24 21H12l-3.6 3.6L12 28.2h12"/> <path d="M17 42c2.6-.8 11.4-.8 14 0"/></svg><div><b>decision-gate</b><i>T1 被动 · 3 评审</i><p>哪些事助手自己定，哪些必须用户拍板，怎么一次问清。</p></div></a>
+          <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/assumption-ledger/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="12" y="9" width="26" height="33" rx="2"/> <path d="M10 6h24a2 2 0 0 1 2 2v30a2 2 0 0 1-2 2H10z"/> <path d="M10 6v34"/> <path d="M16 14h14"/> <path d="M16 21h14"/> <path d="M16 28h7"/> <circle cx="35" cy="34" r="7"/> <path d="M35 30.500v3.500l2.500 1.500"/></svg><div><b>assumption-ledger</b><i>T1 被动 · 全程</i><p>把要问用户的事改成带默认值的假设，登记错了重做什么、何时复核。</p></div></a>
           <a class="skill" href="https://github.com/rogerzhuuva/rndstack/blob/main/skills/handoff/SKILL.md"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="15" y="6" width="10" height="5.5" rx="1.5"/> <path d="M14 9H9.5a1.5 1.5 0 0 0-1.5 1.5v28A1.5 1.5 0 0 0 9.5 40h21a1.5 1.5 0 0 0 1.5-1.5V30"/> <path d="M26 9h4.5a1.5 1.5 0 0 1 1.5 1.5v6"/> <rect x="14" y="6.5" width="12" height="5" rx="1.5"/> <path d="M13 19.5l1.8 1.8 3.2-3.4M21.5 20h5"/> <path d="M13 27.5l1.8 1.8 3.2-3.4M21.5 28h4"/> <path d="M13 34.5h3.5"/> <path d="M28 23h14M37.5 18.5L42 23l-4.5 4.5"/></svg><div><b>handoff</b><i>T2 主动 · 全程</i><p>用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单。</p></div></a>
-          <p class="slots">灰格：<span title="设计里的假设逐条登记，写明到期复核的时间和办法">assumption-ledger</span><span title="术语表：多份文件、多个代理用同一套叫法">glossary</span><span title="定稿后中途改需求：评估影响，判断退回哪个阶段">change-request</span><span title="风险登记，写明触发条件和应对">risk-register</span></p>
+          <p class="slots">灰格：<span title="术语表：多份文件、多个代理用同一套叫法">glossary</span><span title="定稿后中途改需求：评估影响，判断退回哪个阶段">change-request</span><span title="风险登记，写明触发条件和应对">risk-register</span></p>
         </div>
       </div>
       <div class="group">
@@ -737,6 +738,7 @@ section.wrap { padding-top: 112px; }
       <div class="combo"><h4>立项到验收<small>申报或承接科研项目</small></h4><p class="meta"><code>/rndstack:start project</code><b class="ready low">0/7 招有现成技能，灰格 7，未就绪</b></p><p class="chain"><span class="grey">research-question</span><i>→</i><span class="grey">proposal-draft</span><i>→</i><span class="grey">metric-plan</span><i>→</i><span class="grey">progress-report</span><i>→</i><span class="grey">milestone-review</span><i>→</i><span class="grey">test-report</span><i>→</i><span class="grey">acceptance-pack</span></p></div>
       <div class="combo"><h4>定稿后的新要求<small>已有定稿，用户又提一批要求</small></h4><p class="meta"><code>/rndstack:start revise</code><b class="ready low">2/4 招有现成技能，灰格 2，未就绪</b></p><p class="chain"><span class="grey">change-request</span><i>→</i><span class="grey">review-panel</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M25 9h13l4 4-4 4H25z"/> <path d="M24 42V6"/> <path d="M24 10h13l3.6 3.6L37 17.2H24"/> <path d="M24 21H12l-3.6 3.6L12 28.2h12"/> <path d="M17 42c2.6-.8 11.4-.8 14 0"/></svg>decision-gate</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="21" y="15" width="19" height="26" rx="2"/> <path d="M8 31V7.5A1.5 1.5 0 0 1 9.5 6H27v4"/> <path d="M14 36V12.5a1.5 1.5 0 0 1 1.5-1.5H33v3"/> <rect x="20" y="14" width="19" height="26" rx="2"/> <path d="M24.5 21.5h10M24.5 26.5h10M24.5 31.5h6"/></svg>consolidate-spec</span></p></div>
       <div class="combo"><h4>出错到规则<small>故障、实验翻车、返工</small></h4><p class="meta"><code>/rndstack:start incident</code><b class="ready low">1/4 招有现成技能，草稿 1、灰格 2，未就绪</b></p><p class="chain"><span class="grey half">root-cause</span><i>→</i><span class="grey">incident-review</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M8.5 31c1-4.6 4.8-7.6 9.5-7.6s8.4 3 9.4 7.6c.6 4.8-3.6 8-9.4 8s-10-3.2-9.5-8z"/> <path d="M18 21.5c-6 0-10.5 4.6-10.5 9.8 0 5.4 4.6 8.7 10.5 8.7s10.5-3.3 10.5-8.7c0-5.2-4.5-9.8-10.5-9.8z"/> <path d="M16 21.7V14h4v7.7"/> <path d="M18 14c0-4 3-6.5 7.5-6.5 4.8 0 8.4 2.8 11.5 8.5"/> <path d="M39 25.5c-1.6 2.6-2.4 4.2-2.4 5.4a2.4 2.4 0 0 0 4.8 0c0-1.2-.8-2.8-2.4-5.4z"/></svg>distill</span><i>→</i><span class="grey">skill-audit</span></p></div>
+      <div class="combo"><h4>并排出几套方案<small>用户要几套完整方案并排比较，或要求少做选择、自动执行</small></h4><p class="meta"><code>/rndstack:start options</code><b class="ready">6/6 招有现成技能</b></p><p class="chain"><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="ac" cx="25" cy="38" rx="13" ry="4.5"/> <path d="M7 38.5c5.5-1.2 11-1.6 17-1.5s11.6.6 17 1.6"/> <path d="M24 37c.2-6.5-.3-12.2-1.4-17"/> <path d="M22.8 24c-4.8.6-9.4-2.4-10.6-7.6 5.4-.6 9.6 2.4 10.6 7.6z"/> <path d="M23 19.6c.8-5.2 5-8.8 10.8-8.6-.4 5.6-4.8 9.2-10.8 8.6z"/></svg>start</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="12" y="9" width="26" height="33" rx="2"/> <path d="M10 6h24a2 2 0 0 1 2 2v30a2 2 0 0 1-2 2H10z"/> <path d="M10 6v34"/> <path d="M16 14h14"/> <path d="M16 21h14"/> <path d="M16 28h7"/> <circle cx="35" cy="34" r="7"/> <path d="M35 30.500v3.500l2.500 1.500"/></svg>assumption-ledger</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="ac" cx="31" cy="29" r="7.5"/> <path d="M11 6.5h15l7 7v6"/> <path d="M26 6.5v7h7"/> <path d="M11 6.5v33h11"/> <path d="M15.5 16h7M15.5 21.5h9M15.5 27h4"/> <circle cx="30" cy="30" r="7"/> <path d="M35.2 35.2l6.3 6.3"/></svg>evidence-first</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="ac" cx="35" cy="34" r="7.5"/> <path d="M7 16.5l14-6.5 14 6.5v9"/> <path d="M7 16.5v15.5l14 6.5 5-2.3"/> <path d="M7 16.5l14 6.5 14-6.5"/> <path d="M21 23v15.5"/> <path d="M14 13.2l14 6.5"/> <path d="M30.5 34.5l3 3 6-6.5"/></svg>delegate-verify</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="ac" d="M25 9h13l4 4-4 4H25z"/> <path d="M24 42V6"/> <path d="M24 10h13l3.6 3.6L37 17.2H24"/> <path d="M24 21H12l-3.6 3.6L12 28.2h12"/> <path d="M17 42c2.6-.8 11.4-.8 14 0"/></svg>decision-gate</span><i>→</i><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="ac" x="21" y="15" width="19" height="26" rx="2"/> <path d="M8 31V7.5A1.5 1.5 0 0 1 9.5 6H27v4"/> <path d="M14 36V12.5a1.5 1.5 0 0 1 1.5-1.5H33v3"/> <rect x="20" y="14" width="19" height="26" rx="2"/> <path d="M24.5 21.5h10M24.5 26.5h10M24.5 31.5h6"/></svg>consolidate-spec</span></p></div>
     </div>
     <!-- skill-tree:end -->
   </section>
@@ -766,7 +768,7 @@ section.wrap { padding-top: 112px; }
         <span class="src">decision-gate</span>
       </article>
     </div>
-    <p class="origins-note">例外是技能树里半亮的草稿：它们照外部文献先写出一版，每条规则注明了文献来源，但还没有实战出处，所以不随插件安装，也不算进上面的 <!-- skill-count -->16<!-- /skill-count --> 个技能。连招走到草稿时，助手会先说明“这一招是草稿”；在真实项目里用过、补上出处，才转正。</p>
+    <p class="origins-note">例外是技能树里半亮的草稿：它们照外部文献先写出一版，每条规则注明了文献来源，但还没有实战出处，所以不随插件安装，也不算进上面的 <!-- skill-count -->17<!-- /skill-count --> 个技能。连招走到草稿时，助手会先说明“这一招是草稿”；在真实项目里用过、补上出处，才转正。</p>
   </section>
 
   <section class="wrap" id="faq">
@@ -809,11 +811,11 @@ section.wrap { padding-top: 112px; }
       <p>这里只列最近五次。新增技能改次版本号，修改现有技能改修订号，每条都写明来源是返工、意外还是被纠正。</p>
     </div>
     <div class="log">
+      <div class="row"><span class="v">0.12.0</span><p>新技能“假设台账”：把要问你的事改成带默认值的假设，记下错了重做什么、何时复核；新连招“并排出几套方案”；流程补上成果不是代码时怎么走。来源：被纠正和意外。</p></div>
       <div class="row"><span class="v">0.11.28</span><p>手机上技能树改成竖排列表、安装命令不再被截；连招标出有几招已是现成技能；草稿也写明连招的上下招；start 只报一行概况，长技能拆出参考文件；草稿写明和 gstack、pstack 的分工；加了触发检验表。</p></div>
       <div class="row"><span class="v">0.11.27</span><p>技能树新增“草稿”：12 个灰格照外部资料先写出一版，每条规则注明来源，在图上半亮显示，放在 drafts/ 不随插件安装；在真实项目里用过、有了出处再转正。</p></div>
       <div class="row"><span class="v">0.11.24</span><p>开头的流程图补上第 8 阶段“沉淀”，关口并进评审卡片；阶段之间加上箭头，手机上竖着排。</p></div>
       <div class="row"><span class="v">0.11.23</span><p>核验闸门技能新增两条：看参照与不看参照的闸门分两臂报；发请求的脚本，续跑的状态机请审查人写实验去撞。</p></div>
-      <div class="row"><span class="v">0.11.22</span><p>连招可以一句话启动：输入 /rndstack:start 加连招标识（如 paper），之后每招做完会提示并进入下一招，要你拍板或停在 PR 时停下。</p></div>
     </div>
     <a class="more" href="https://github.com/rogerzhuuva/rndstack/blob/main/CHANGELOG.md">更早的版本和完整的更新记录</a>
   </section>

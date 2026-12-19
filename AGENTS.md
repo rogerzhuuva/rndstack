@@ -44,6 +44,7 @@
 | pstack `recall`、`ketchup` | 读会话记录、`git log` 和未合并的分支，写一段"现在到哪了"；给用户的那份把等他定的事逐条列出 |
 | pstack `reflect`、`correct` | 回看对话找被纠正的地方；同一个错出现第二次，先试用脚本或测试挡住，再考虑写成规则 |
 | pstack `technical-writing`、`unslop` | 手工改：一句只说一件事，删套话和重复，数字和限定语不动 |
+| pstack `principle-never-block-on-the-human` | 可逆的事不停下来问：按合理的默认值做，做完把做了什么、为什么告诉用户；不可逆和对外的事照旧先确认 |
 | pstack `arena` | 同一问题让几条路线各做一版，用同一批数据比 |
 | pstack `interrogate` | 另起一个只读的审查者专门找错，每条发现附可重跑的命令 |
 
@@ -70,7 +71,7 @@ gstack、pstack 默认从原址装。原址取不到时，从本仓库的发布 
 用户把这个仓库的地址交给你、要你"装上这些技能"时，照下面做。Claude Code 不走这里，用插件装（见 README）。
 
 1. 把仓库克隆到一个长期保留的位置，例如 `git clone https://github.com/rogerzhuuva/rndstack.git ~/rndstack`；已经有了就在里面 `git pull`。装好的技能会引用这份克隆里的 `AGENTS.md`，克隆不能删。
-2. 按你所在的平台选技能目录，运行 `sh ~/rndstack/scripts/install.sh <技能目录>`。它把 <!-- skill-count -->16<!-- /skill-count --> 个技能复制成 `rndstack-<名称>`，并把技能之间的互相指称改成装好后的名字。
+2. 按你所在的平台选技能目录，运行 `sh ~/rndstack/scripts/install.sh <技能目录>`。它把 <!-- skill-count -->17<!-- /skill-count --> 个技能复制成 `rndstack-<名称>`，并把技能之间的互相指称改成装好后的名字。
 
 | 平台 | 技能目录 | 依据 |
 |---|---|---|
