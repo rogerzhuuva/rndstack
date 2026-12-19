@@ -22,7 +22,7 @@ gstack、pstack 不在时，技能照样能用：`AGENTS.md` 的对照表写了�
 
 ### Claude Code
 
-先装好 gstack 和 pstack。gstack 建议带上可选包：`./setup --pack ops,dev-tools,release`。然后在 Claude Code 里依次输入：
+先装好 gstack 和 pstack。gstack 建议带上可选包：`./setup --pack ops,dev-tools,release,design`。然后在 Claude Code 里依次输入：
 
 ```
 /plugin marketplace add rogerzhuuva/rndstack

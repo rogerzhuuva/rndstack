@@ -22,6 +22,7 @@
 | gstack `/digital-twin` | 照官方接口文档写一个本地的假服务端，对着它验证调用的形状；真实调用留作待办 |
 | gstack `/eval-plan` | 实验前写下指标、门槛、参与比较的方案、对照、停止规则 |
 | gstack `/review`、`/qa` | 逐行读改动找错；把程序跑起来按用户的用法走一遍 |
+| gstack `/design-review` | 列出两三类具体用户和他们要办的事；逐页量字号、对比度、点击区高度、标题层级，再按层级、文字、间距、交互状态、手机、文案逐项看；问题写成“编号、问题、改法、状态”的表，逐条改完再按表复查 |
 | gstack `/qa-only` | 同 `/qa`，但只写问题清单，不改代码 |
 | gstack `/build-check` | 把项目的测试、类型检查、格式检查、构建逐个跑一遍，修到全部通过 |
 | gstack `/gstack-ship` | 跑通测试，提交，推送，开合并请求 |
@@ -60,7 +61,7 @@
 
 gstack、pstack 默认从原址装。原址取不到时，从本仓库的发布 `upstream-backup` 取备份包（`https://github.com/rogerzhuuva/rndstack/releases/download/upstream-backup/<文件名>`）：
 
-- `gstack.tar.gz`：gstack 整个仓库（去掉测试）。解到 `~/.claude/skills/`，得到 `~/.claude/skills/gstack`，在里面运行 `./setup --pack ops,dev-tools,release`。
+- `gstack.tar.gz`：gstack 整个仓库（去掉测试）。解到 `~/.claude/skills/`，得到 `~/.claude/skills/gstack`，在里面运行 `./setup --pack ops,dev-tools,release,design`。
 - `pstack.tar.gz`：pstack 插件和只含它的插件市场文件。解到一个长期保留的目录，`claude plugin marketplace add <目录>/pstack-backup`，再 `claude plugin install pstack@cursor-plugins`。
 - `SOURCES.txt`：两个包对应的上游地址、提交、版本、打包时间和 sha256。
 
@@ -82,7 +83,7 @@ gstack、pstack 默认从原址装。原址取不到时，从本仓库的发布 
 | Cursor | `<项目>/.cursor/skills` | |
 | 其它读 `SKILL.md` 的平台 | 平台文档里的用户级技能目录 | |
 
-3. 装 gstack（可选，没有就按上面的对照表手工做）：gstack 自己支持 Claude Code、Codex 和十来个实验性平台（`./setup --host <平台>`，列表见 gstack 的 `docs/hosts.md`）。不在列表里的平台（WorkBuddy、DeepSeek Harness 都不在），克隆 gstack 后在检出目录里运行 `./setup --pack ops,dev-tools,release`，再运行 `bin/gstack-harness register generic --skills-dir <技能目录>`，它在技能目录里放一个列出其余 gstack 技能的路由技能 `gstack`。这一步依赖 bun，未在这两个平台上实测。
+3. 装 gstack（可选，没有就按上面的对照表手工做）：gstack 自己支持 Claude Code、Codex 和十来个实验性平台（`./setup --host <平台>`，列表见 gstack 的 `docs/hosts.md`）。不在列表里的平台（WorkBuddy、DeepSeek Harness 都不在），克隆 gstack 后在检出目录里运行 `./setup --pack ops,dev-tools,release,design`，再运行 `bin/gstack-harness register generic --skills-dir <技能目录>`，它在技能目录里放一个列出其余 gstack 技能的路由技能 `gstack`。这一步依赖 bun，未在这两个平台上实测。
 4. pstack 只出了 Cursor 和 Claude Code 两个版本，别的平台装不上，按上面的对照表手工做。
 5. 告诉用户：装了哪些、装在哪；入口是 `rndstack-start`（能用斜杠命令的平台输入 `/rndstack-start`）；gstack、pstack 哪个没装、改成手工做；`rndstack-cloud-setup` 只适用于 Claude Code 的云端会话，别的平台用不上。
 6. 更新：在克隆里 `git pull`，再跑一次第 2 步；改了名或删掉的技能会被清掉。卸载：`sh ~/rndstack/scripts/install.sh --uninstall <技能目录>`。

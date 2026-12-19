@@ -13,6 +13,7 @@ gstack | plan-ceo-review | core
 gstack | plan-eng-review | core
 gstack | review | core
 gstack | qa | core
+gstack | design-review | design
 gstack | gstack-ship | core
 gstack | freeze | core
 gstack | unfreeze | core

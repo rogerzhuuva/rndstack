@@ -38,6 +38,7 @@ RnDStack 不重复 gstack 和 pstack 已有的能力，只规定三件事：按�
 | 5 实现 | pstack `swarm`、`arena` | 分块并行用 `swarm`；同一块没有把握、要几版比着选用 `arena`。切分和验收仍按 `rndstack:delegate-verify` |
 | 5 实现 | gstack `/freeze`、`/unfreeze` | 这一轮只许动一个目录（研究目录、某一块自己的目录） |
 | 6 检查 | pstack `interrogate` | 正确性要紧、一名审查者不够：多个模型对抗审查 |
+| 6 检查 | gstack `/design-review`（design） | 界面类成品要从用户角度评审、列清单逐条改。见同目录 `user-review.md` |
 | 6 检查 | gstack `/qa-only`（dev-tools） | 只要问题清单、不许它动手修（例如代码正由别的代理在改） |
 | 7 交付 | gstack `/document-release`（release） | PR 开出之后，文档要跟着这次改动更新 |
 | 7 交付 | gstack `/land-and-deploy`、`/canary`（release） | 用户明确要求合并并部署时才用。没有这句话，交付停在 PR |
