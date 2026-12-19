@@ -45,6 +45,8 @@ description: 把一次讨论或评审的过程以结构化的方式记进 git �
 - 后续：`rndstack:handoff`，交给它会话记录
 - 后续：`rndstack:distill`，交给它返工、意外、被纠正的记录
 - 后续：skill-audit（灰格，还没写），交给它会话记录里的技能用量
+- 协同：`rndstack:progress-card`，卡片上的图存进仓库，会话记录里引用
 - 连招“离开再回来”第 1/4 招：起手；下一招 `rndstack:handoff`
+- 连招“放手自动做”第 5/6 招：上一招 `rndstack:progress-card`；下一招 `rndstack:distill`
 - 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。
 <!-- skill-links:end -->

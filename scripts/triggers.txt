@@ -37,6 +37,8 @@ assumption-ledger | 让我做选择少一些，能定的你先定，尽量自动
 assumption-ledger | 户型和预算我都还没有，你先按合理的假设做，记下来以后再核
 start | 走并排出几套方案这套连招
 delegate-verify | 并排出三套方案，每套都要有设计稿和工程文档
+progress-card | 时不时弹个卡片给我看看阶段性进展，纯文字太单薄
+progress-card | 做到哪了，带图展示一下
 distill | 这个项目做完了，沉淀一下经验
 distill | 把这次返工的教训写进 rndstack
 cloud-setup | 新开的云端会话里 gstack 技能不在了

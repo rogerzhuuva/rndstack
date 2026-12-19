@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.13.0
+
+同一个项目的第二阶段（渲染演示、设备统筹数据、应用原型）沉淀三处，外加用户点名要的自动更新。
+
+- 新技能 `progress-card`：长任务到阶段节点时弹一张带图的进展卡片，写明什么时候弹、放什么、图要是真实产出并存进仓库、卡片不许比事实好看。来源：被纠正（Roger："时不时弹出一个卡片展示一下阶段性进展，目前纯文字有些单薄"，并要求沉淀为技能）。和 pstack `ketchup`、`show-me-your-work` 的分工写在技能里。
+- 自动更新：新增 `hooks/hooks.json`（SessionStart，后台）和 `scripts/auto-update.sh`，一天至多一次，更新 rndstack 和 pstack 两个插件，并打开 gstack 自带的自动升级；结果写 `~/.claude/rndstack/update.log`，`start` 第 2 步报最后三行。说明在 `skills/start/auto-update.md`。来源：用户要求。脚本实测过；钩子被触发这一点要等装上这一版后验证。
+- 新连招“放手自动做”（`autopilot`）：start → assumption-ledger → delegate-verify → progress-card → session-log → distill。
+- `flow` 规则新增"点到上游技能就正式调用，不是读了照做"，每轮收尾列出调用了哪些技能。来源：被纠正（复盘时发现一整轮没有正式调用过任何 gstack、pstack 技能）。
+- `delegate-verify` 新增参考文件 `long-running.md`：数据和界面分头做时先定接口、两遍校验、生成脚本要能独立运行；长时间的后台任务要能断点续跑、套有上限的重试、不抢独占资源。来源：意外（后台渲染跑到第 14 帧崩溃；代理的生成脚本依赖临时文件收不进仓库）。
+
 ## 0.12.0
 
 第一次把这套流程用在不写代码的项目上（一个要并排出三套方案、每套各有设计稿和工程文档的策划），沉淀四处。

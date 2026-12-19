@@ -58,6 +58,7 @@ draft | main | release-gate | T3 | 7 | 交付前的人工关口：写明验证�
 
 skill | collab | decision-gate | T1 | 3 | 哪些事助手自己定，哪些必须用户拍板，怎么一次问清
 skill | collab | assumption-ledger | T1 | all | 把要问用户的事改成带默认值的假设，登记错了重做什么、何时复核
+skill | collab | progress-card | T1 | all | 长任务到阶段节点时弹一张带图的进展卡片：做到哪、长什么样、下一步
 slot | collab | glossary | T1 | all | 术语表：多份文件、多个代理用同一套叫法
 skill | collab | handoff | T2 | all | 用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单
 slot | collab | change-request | T2 | 3 | 定稿后中途改需求：评估影响，判断退回哪个阶段
@@ -149,6 +150,7 @@ needs | delegate-verify | assumption-ledger | soft | 假设台账
 synergy | delegate-verify | verification-gate | 子代理交回的结论用程序核验，不靠读报告
 synergy | literature-scan | evidence-first | 同一条“没找到不等于没有”，一个查文献，一个查接口
 synergy | assumption-ledger | decision-gate | 台账先把清单缩短，关口上只剩真正要用户选的
+synergy | progress-card | session-log | 卡片上的图存进仓库，会话记录里引用
 synergy | handoff | cloud-setup | 挪到云端时一个管交接，一个管工具在不在
 
 combo | mainline | 想法到 PR | 新功能、新项目 | start > /office-hours > evidence-first > /autoplan > decision-gate > consolidate-spec > pstack poteto-mode > delegate-verify > /review > review-triage > release-gate > /gstack-ship > distill
@@ -159,3 +161,4 @@ combo | project | 立项到验收 | 申报或承接科研项目 | research-quest
 combo | revise | 定稿后的新要求 | 已有定稿，用户又提一批要求 | change-request > review-panel > decision-gate > consolidate-spec
 combo | incident | 出错到规则 | 故障、实验翻车、返工 | root-cause > incident-review > distill > skill-audit
 combo | options | 并排出几套方案 | 用户要几套完整方案并排比较，或要求少做选择、自动执行 | start > assumption-ledger > evidence-first > delegate-verify > decision-gate > consolidate-spec
+combo | autopilot | 放手自动做 | 用户说全部自动执行、不用问，一次要连续做很多步 | start > assumption-ledger > delegate-verify > progress-card > session-log > distill

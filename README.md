@@ -42,7 +42,7 @@ gstack、pstack 不在时，技能照样能用：`AGENTS.md` 的对照表写了�
 安装这个仓库的技能：https://github.com/rogerzhuuva/rndstack ，照仓库根目录 AGENTS.md 的"装到别的平台"一节做。
 ```
 
-只贴一个 GitHub 地址也可能装上（WorkBuddy 的代理会自己去读仓库），但这个仓库有 <!-- skill-count -->17<!-- /skill-count --> 个技能，放在 `skills/` 下面一层，代理不一定知道要逐个注册、该放哪个目录；带上这句话，它就照固定的步骤做。
+只贴一个 GitHub 地址也可能装上（WorkBuddy 的代理会自己去读仓库），但这个仓库有 <!-- skill-count -->18<!-- /skill-count --> 个技能，放在 `skills/` 下面一层，代理不一定知道要逐个注册、该放哪个目录；带上这句话，它就照固定的步骤做。
 
 自己动手装：
 
@@ -60,6 +60,8 @@ sh ~/rndstack/scripts/install.sh <技能目录>
 | Cursor | `<项目>/.cursor/skills` |
 
 安装脚本把每个技能复制成 `rndstack-<名称>`（比如 `rndstack-start`），并把技能之间的互相指称改成这个名字；克隆要留着，技能里引用的 `AGENTS.md` 在那里。更新：在克隆里 `git pull` 后重跑一次脚本，改了名或删掉的技能会顺带从技能目录里清掉（装过哪些记在技能目录的 `.rndstack-installed` 里）。卸载：`sh ~/rndstack/scripts/install.sh --uninstall <技能目录>`。
+
+Claude Code 插件版会自动更新：会话开始时在后台更新 rndstack 和 pstack，并打开 gstack 自带的自动升级，一天至多一次，说明见 `skills/start/auto-update.md`，关掉用 `RNDSTACK_AUTO_UPDATE=0`。
 
 更新会整目录替换清单里的技能，请先备份自己改过的文件。遇到清单外的同名目录或同名符号链接，脚本会在改动前停止。确认内容并移走冲突项后再重试。
 
@@ -79,15 +81,15 @@ gstack 或 pstack 的原址万一取不到（仓库删了、改成私有），�
 装好以后输入 `/rndstack:start`（其它平台是 `/rndstack-start`）：它显示下面这棵技能树，检查 gstack 和 pstack 是否就绪，判断项目在哪个阶段、在哪套连招的第几招，然后直接进入该阶段的技能。要直接走某一套连招，在后面加上它的标识，比如 `/rndstack:start paper`（连招列表见下）。
 
 <!-- skill-tree:start（由 scripts/skill-tree.py 生成，不要手改；分组改 scripts/skill-tree.txt） -->
-当前 **17/66** 个技能，另有 12 个草稿和 31 个灰格。灰格是规划好、还没写的技能；草稿是照外部资料先写好的一版，放在 `drafts/`，不随插件安装，等真实项目里用过、有了出处再转正（规则见 `skills/distill/SKILL.md`）。每一行是一个分支，每一列是一层：T1 被动（各阶段常驻）、T2 主动（要一个阶段产物）、T3 进阶（要前一招的产物）。虚线圈是灰格，半亮的是草稿。
+当前 **18/66** 个技能，另有 12 个草稿和 31 个灰格。灰格是规划好、还没写的技能；草稿是照外部资料先写好的一版，放在 `drafts/`，不随插件安装，等真实项目里用过、有了出处再转正（规则见 `skills/distill/SKILL.md`）。每一行是一个分支，每一列是一层：T1 被动（各阶段常驻）、T2 主动（要一个阶段产物）、T3 进阶（要前一招的产物）。虚线圈是灰格，半亮的是草稿。
 
-<img src="docs/skill-tree.svg" width="100%" alt="RnDStack 技能树，17/66 个技能，31 个灰格">
+<img src="docs/skill-tree.svg" width="100%" alt="RnDStack 技能树，18/66 个技能，31 个灰格">
 
 <details><summary>文字版（Mermaid，粗箭头是硬前置）</summary>
 
 ```mermaid
 flowchart LR
-  root(["RnDStack 技能树<br/>17/66"])
+  root(["RnDStack 技能树<br/>18/66"])
   root --> b_main["主线·流程"]
   b_main --> s_start(["T0 start"])
   b_main --> s_flow(["T0 flow"])
@@ -102,6 +104,7 @@ flowchart LR
   root --> b_collab["协作与决策"]
   b_collab --> s_decision_gate(["T1 decision-gate"])
   b_collab --> s_assumption_ledger(["T1 assumption-ledger"])
+  b_collab --> s_progress_card(["T1 progress-card"])
   b_collab -.- s_glossary["T1 glossary"]:::slot
   b_collab --> s_handoff(["T2 handoff"])
   b_collab -.- s_change_request["T2 change-request"]:::slot
@@ -202,6 +205,7 @@ flowchart LR
 | <img src="docs/icons/consolidate-spec.svg" width="28" height="28" alt=""> | `/rndstack:consolidate-spec` | 主线·流程 | T2 主动 | 4 定稿 | 评审后把设计文档合并成单一正文并存档评审记录 |
 | <img src="docs/icons/decision-gate.svg" width="28" height="28" alt=""> | `/rndstack:decision-gate` | 协作与决策 | T1 被动 | 3 评审 | 哪些事助手自己定，哪些必须用户拍板，怎么一次问清 |
 | <img src="docs/icons/assumption-ledger.svg" width="28" height="28" alt=""> | `/rndstack:assumption-ledger` | 协作与决策 | T1 被动 | 全程 | 把要问用户的事改成带默认值的假设，登记错了重做什么、何时复核 |
+| <img src="docs/icons/progress-card.svg" width="28" height="28" alt=""> | `/rndstack:progress-card` | 协作与决策 | T1 被动 | 全程 | 长任务到阶段节点时弹一张带图的进展卡片：做到哪、长什么样、下一步 |
 | <img src="docs/icons/handoff.svg" width="28" height="28" alt=""> | `/rndstack:handoff` | 协作与决策 | T2 主动 | 全程 | 用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单 |
 | <img src="docs/icons/delegate-verify.svg" width="28" height="28" alt=""> | `/rndstack:delegate-verify` | 代理编排 | T2 主动 | 5 实现 | 把实现交给子代理时怎样切分、写任务说明和验收 |
 | <img src="docs/icons/literature-scan.svg" width="28" height="28" alt=""> | `/rndstack:literature-scan` | 研究方法 | T2 主动 | 1 定题 | 改方向或写论文之前做一轮有据可查的文献检索：分路检索、脚本逐条核对、综述与方向分开、“没找到”和“没有”分开写 |
@@ -228,6 +232,7 @@ flowchart LR
 | 定稿后的新要求 | `revise` | 已有定稿，用户又提一批要求 | 2/4，未就绪 | change-request（灰格） → review-panel（灰格） → `decision-gate` → `consolidate-spec` |
 | 出错到规则 | `incident` | 故障、实验翻车、返工 | 1/4，未就绪 | root-cause（草稿） → incident-review（灰格） → `distill` → skill-audit（灰格） |
 | 并排出几套方案 | `options` | 用户要几套完整方案并排比较，或要求少做选择、自动执行 | 6/6 | `start` → `assumption-ledger` → `evidence-first` → `delegate-verify` → `decision-gate` → `consolidate-spec` |
+| 放手自动做 | `autopilot` | 用户说全部自动执行、不用问，一次要连续做很多步 | 6/6 | `start` → `assumption-ledger` → `delegate-verify` → `progress-card` → `session-log` → `distill` |
 
 ### 按阶段看
 
@@ -241,7 +246,7 @@ flowchart LR
 | 6 检查 | gstack /review、/qa；pstack interrogate、blast-radius |  |
 | 7 交付 | gstack /gstack-ship、/document-release | `report-to-paper`、`latex-report` |
 | 8 沉淀 | pstack reflect；gstack /retro | `distill` |
-| 全程 | pstack show-me-your-work、recall、ketchup | `assumption-ledger`、`handoff`、`session-log`、`cloud-setup` |
+| 全程 | pstack show-me-your-work、recall、ketchup | `assumption-ledger`、`progress-card`、`handoff`、`session-log`、`cloud-setup` |
 
 <details><summary>12 个草稿</summary>
 

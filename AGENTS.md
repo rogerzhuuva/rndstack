@@ -71,7 +71,7 @@ gstack、pstack 默认从原址装。原址取不到时，从本仓库的发布 
 用户把这个仓库的地址交给你、要你"装上这些技能"时，照下面做。Claude Code 不走这里，用插件装（见 README）。
 
 1. 把仓库克隆到一个长期保留的位置，例如 `git clone https://github.com/rogerzhuuva/rndstack.git ~/rndstack`；已经有了就在里面 `git pull`。装好的技能会引用这份克隆里的 `AGENTS.md`，克隆不能删。
-2. 按你所在的平台选技能目录，运行 `sh ~/rndstack/scripts/install.sh <技能目录>`。它把 <!-- skill-count -->17<!-- /skill-count --> 个技能复制成 `rndstack-<名称>`，并把技能之间的互相指称改成装好后的名字。
+2. 按你所在的平台选技能目录，运行 `sh ~/rndstack/scripts/install.sh <技能目录>`。它把 <!-- skill-count -->18<!-- /skill-count --> 个技能复制成 `rndstack-<名称>`，并把技能之间的互相指称改成装好后的名字。
 
 | 平台 | 技能目录 | 依据 |
 |---|---|---|

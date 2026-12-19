@@ -24,6 +24,10 @@ description: 把实现交给子代理时怎样切分、怎样写任务说明、�
 
 用户要几套完整方案并排比较（每套各有几层文件，一一对应）时，先读同目录的 `parallel-options.md`：按方案切而不按工种切，先打底并消除打底文件之间的矛盾再分派，横向比较由主持方重写。
 
+## 数据和界面分头做、长时间后台任务
+
+一路出数据、主持方同时写用它的程序，或有要跑几十分钟的后台任务时，读同目录的 `long-running.md`：先定接口再分头，后台任务要能断点续跑。
+
 ## 任务说明里必须有的
 
 - 目标用一两句话重述，不写"按之前说的"。
@@ -96,5 +100,6 @@ description: 把实现交给子代理时怎样切分、怎样写任务说明、�
 - 协同：`rndstack:verification-gate`，子代理交回的结论用程序核验，不靠读报告
 - 连招“想法到 PR”第 8/13 招：上一招 pstack `poteto-mode`；下一招 gstack `/review`
 - 连招“并排出几套方案”第 4/6 招：上一招 `rndstack:evidence-first`；下一招 `rndstack:decision-gate`
+- 连招“放手自动做”第 3/6 招：上一招 `rndstack:assumption-ledger`；下一招 `rndstack:progress-card`
 - 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。
 <!-- skill-links:end -->
