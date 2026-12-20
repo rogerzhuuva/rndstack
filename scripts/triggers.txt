@@ -29,6 +29,8 @@ report-to-paper | 研究报告写好了，改写成能投稿的论文
 report-to-paper | 把这份内部报告写成论文
 latex-report | 用 LaTeX 排一下这份报告，渲染成 PDF
 latex-report | 把 Markdown 报告做成论文的样子
+figure-from-script | 页面上的数和示例代码的输出要对得上，能复现
+figure-from-script | 报告里的图表和数字不要手抄，用脚本从结果生成
 research-doc-review | 帮我评审这份立项书和总体方案
 research-doc-review | 这批结题报告和测试报告质量怎么样，跨文件对不对得上
 session-log | 记录一下今天讨论的过程，同步到仓库

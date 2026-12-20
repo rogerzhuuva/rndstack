@@ -20,14 +20,14 @@ description: 一键启动 RnDStack：报技能树概况，查 gstack、pstack �
 把下面“概况”那一行原样告诉用户，不输出整棵树。用户说“显示技能树”，或这个项目里还没有会话记录（第一次用）时，再把同目录 `skill-tree.md` 里的整棵树原样输出。
 
 <!-- skill-tree:start（由 scripts/skill-tree.py 生成，不要手改；分组改 scripts/skill-tree.txt） -->
-概况：`RnDStack 18/66 个技能（另有草稿 12、灰格 31），9 套连招`
+概况：`RnDStack 19/66 个技能（另有草稿 12、灰格 30），9 套连招`
 
 连招（`/rndstack:start <标识或名称>` 一句话启动，做法见同目录的 `combos.md`；带“草稿”的招式照 `drafts/<名>/SKILL.md` 做并说明是草稿，带“灰格”的还没写，照 `scripts/skill-tree.txt` 里它的一句话说明手工做；标了“未就绪”的，一半或更多招式是灰格）：
 
 - **想法到 PR**（`mainline`；11/13 招有现成技能，草稿 1、灰格 1），新功能、新项目：start → /office-hours → evidence-first → /autoplan → decision-gate → consolidate-spec → pstack poteto-mode → delegate-verify → /review → review-triage（灰格） → release-gate（草稿） → /gstack-ship → distill
 - **离开再回来**（`relay`；4/4 招有现成技能），用户要离开、电脑会离线、挪到云端：session-log → handoff → cloud-setup → start
 - **用实验回答质疑**（`doubt`；3/6 招有现成技能，草稿 2、灰格 1），有人质疑算法、阈值、数字：doubt-to-experiment → baseline-first（灰格） → experiment-log（草稿） → stats-check（草稿） → verification-gate → decision-gate
-- **报告到投稿**（`paper`；4/7 招有现成技能，草稿 2、灰格 1），研究做完要发表：literature-scan → report-writing（灰格） → report-to-paper → research-doc-review → latex-report → submission-check（草稿） → rebuttal（草稿）
+- **报告到投稿**（`paper`；5/8 招有现成技能，草稿 2、灰格 1），研究做完要发表：literature-scan → report-writing（灰格） → figure-from-script → report-to-paper → research-doc-review → latex-report → submission-check（草稿） → rebuttal（草稿）
 - **立项到验收**（`project`；0/7 招有现成技能，灰格 7，**未就绪**），申报或承接科研项目：research-question（灰格） → proposal-draft（灰格） → metric-plan（灰格） → progress-report（灰格） → milestone-review（灰格） → test-report（灰格） → acceptance-pack（灰格）
 - **定稿后的新要求**（`revise`；2/4 招有现成技能，灰格 2，**未就绪**），已有定稿，用户又提一批要求：change-request（灰格） → review-panel（灰格） → decision-gate → consolidate-spec
 - **出错到规则**（`incident`；1/4 招有现成技能，草稿 1、灰格 2，**未就绪**），故障、实验翻车、返工：root-cause（草稿） → incident-review（灰格） → distill → skill-audit（灰格）

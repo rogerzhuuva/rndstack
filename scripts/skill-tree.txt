@@ -83,7 +83,7 @@ slot | research | field-test | T2 | 6 | 实物或现场测试的计划、记录�
 draft | research | negative-result | T3 | 8 | 负结果如实记录，按预先写好的停止规则收手
 draft | research | repro-package | T3 | 7 | 复现包：环境锁定、一键重跑、结果比对
 
-slot | writing | figure-from-script | T1 | all | 图表一律由脚本从结果文件生成，正文数字与图对账
+skill | writing | figure-from-script | T1 | all | 成品里的数字、图表和代码输出由脚本生成后填入，两套实现写对账测试
 slot | writing | report-writing | T2 | 7 | 研究报告的写法：结论分级、限定语、证据链
 slot | writing | bilingual-sync | T2 | 7 | 中英两版对照维护，不改数字和限定语
 skill | writing | report-to-paper | T3 | 7 | 把已完成的研究报告改写成论文稿：文献先查证再引用，对照原始结果文件审一致性，如实交代 AI 的参与
@@ -151,12 +151,13 @@ synergy | delegate-verify | verification-gate | 子代理交回的结论用程�
 synergy | literature-scan | evidence-first | 同一条“没找到不等于没有”，一个查文献，一个查接口
 synergy | assumption-ledger | decision-gate | 台账先把清单缩短，关口上只剩真正要用户选的
 synergy | progress-card | session-log | 卡片上的图存进仓库，会话记录里引用
+synergy | figure-from-script | report-to-paper | 论文里的数和图由脚本从结果文件生成，改写时不手抄
 synergy | handoff | cloud-setup | 挪到云端时一个管交接，一个管工具在不在
 
 combo | mainline | 想法到 PR | 新功能、新项目 | start > /office-hours > evidence-first > /autoplan > decision-gate > consolidate-spec > pstack poteto-mode > delegate-verify > /review > review-triage > release-gate > /gstack-ship > distill
 combo | relay | 离开再回来 | 用户要离开、电脑会离线、挪到云端 | session-log > handoff > cloud-setup > start
 combo | doubt | 用实验回答质疑 | 有人质疑算法、阈值、数字 | doubt-to-experiment > baseline-first > experiment-log > stats-check > verification-gate > decision-gate
-combo | paper | 报告到投稿 | 研究做完要发表 | literature-scan > report-writing > report-to-paper > research-doc-review > latex-report > submission-check > rebuttal
+combo | paper | 报告到投稿 | 研究做完要发表 | literature-scan > report-writing > figure-from-script > report-to-paper > research-doc-review > latex-report > submission-check > rebuttal
 combo | project | 立项到验收 | 申报或承接科研项目 | research-question > proposal-draft > metric-plan > progress-report > milestone-review > test-report > acceptance-pack
 combo | revise | 定稿后的新要求 | 已有定稿，用户又提一批要求 | change-request > review-panel > decision-gate > consolidate-spec
 combo | incident | 出错到规则 | 故障、实验翻车、返工 | root-cause > incident-review > distill > skill-audit

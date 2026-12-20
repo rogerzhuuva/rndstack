@@ -43,6 +43,6 @@ description: 投稿前检查。论文或报告提交给期刊、会议或评审�
 
 - 前置：`rndstack:report-to-paper`，交来论文稿（必须先有）
 - 后续：rebuttal（草稿，见本仓库 drafts/rebuttal/SKILL.md），交给它投出的稿件和审稿意见
-- 连招“报告到投稿”第 6/7 招：上一招 `rndstack:latex-report`；下一招 rebuttal（草稿，见本仓库 drafts/rebuttal/SKILL.md）
+- 连招“报告到投稿”第 7/8 招：上一招 `rndstack:latex-report`；下一招 rebuttal（草稿，见本仓库 drafts/rebuttal/SKILL.md）
 - 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。
 <!-- skill-links:end -->

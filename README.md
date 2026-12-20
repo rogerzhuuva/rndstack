@@ -42,7 +42,7 @@ gstack、pstack 不在时，技能照样能用：`AGENTS.md` 的对照表写了�
 安装这个仓库的技能：https://github.com/rogerzhuuva/rndstack ，照仓库根目录 AGENTS.md 的"装到别的平台"一节做。
 ```
 
-只贴一个 GitHub 地址也可能装上（WorkBuddy 的代理会自己去读仓库），但这个仓库有 <!-- skill-count -->18<!-- /skill-count --> 个技能，放在 `skills/` 下面一层，代理不一定知道要逐个注册、该放哪个目录；带上这句话，它就照固定的步骤做。
+只贴一个 GitHub 地址也可能装上（WorkBuddy 的代理会自己去读仓库），但这个仓库有 <!-- skill-count -->19<!-- /skill-count --> 个技能，放在 `skills/` 下面一层，代理不一定知道要逐个注册、该放哪个目录；带上这句话，它就照固定的步骤做。
 
 自己动手装：
 
@@ -81,15 +81,15 @@ gstack 或 pstack 的原址万一取不到（仓库删了、改成私有），�
 装好以后输入 `/rndstack:start`（其它平台是 `/rndstack-start`）：它显示下面这棵技能树，检查 gstack 和 pstack 是否就绪，判断项目在哪个阶段、在哪套连招的第几招，然后直接进入该阶段的技能。要直接走某一套连招，在后面加上它的标识，比如 `/rndstack:start paper`（连招列表见下）。
 
 <!-- skill-tree:start（由 scripts/skill-tree.py 生成，不要手改；分组改 scripts/skill-tree.txt） -->
-当前 **18/66** 个技能，另有 12 个草稿和 31 个灰格。灰格是规划好、还没写的技能；草稿是照外部资料先写好的一版，放在 `drafts/`，不随插件安装，等真实项目里用过、有了出处再转正（规则见 `skills/distill/SKILL.md`）。每一行是一个分支，每一列是一层：T1 被动（各阶段常驻）、T2 主动（要一个阶段产物）、T3 进阶（要前一招的产物）。虚线圈是灰格，半亮的是草稿。
+当前 **19/66** 个技能，另有 12 个草稿和 30 个灰格。灰格是规划好、还没写的技能；草稿是照外部资料先写好的一版，放在 `drafts/`，不随插件安装，等真实项目里用过、有了出处再转正（规则见 `skills/distill/SKILL.md`）。每一行是一个分支，每一列是一层：T1 被动（各阶段常驻）、T2 主动（要一个阶段产物）、T3 进阶（要前一招的产物）。虚线圈是灰格，半亮的是草稿。
 
-<img src="docs/skill-tree.svg" width="100%" alt="RnDStack 技能树，18/66 个技能，31 个灰格">
+<img src="docs/skill-tree.svg" width="100%" alt="RnDStack 技能树，19/66 个技能，30 个灰格">
 
 <details><summary>文字版（Mermaid，粗箭头是硬前置）</summary>
 
 ```mermaid
 flowchart LR
-  root(["RnDStack 技能树<br/>18/66"])
+  root(["RnDStack 技能树<br/>19/66"])
   root --> b_main["主线·流程"]
   b_main --> s_start(["T0 start"])
   b_main --> s_flow(["T0 flow"])
@@ -129,7 +129,7 @@ flowchart LR
   b_research -.- s_negative_result["T3 negative-result"]:::draft
   b_research -.- s_repro_package["T3 repro-package"]:::draft
   root --> b_writing["写作与发表"]
-  b_writing -.- s_figure_from_script["T1 figure-from-script"]:::slot
+  b_writing --> s_figure_from_script(["T1 figure-from-script"])
   b_writing -.- s_report_writing["T2 report-writing"]:::slot
   b_writing -.- s_bilingual_sync["T2 bilingual-sync"]:::slot
   b_writing --> s_report_to_paper(["T3 report-to-paper"])
@@ -211,6 +211,7 @@ flowchart LR
 | <img src="docs/icons/literature-scan.svg" width="28" height="28" alt=""> | `/rndstack:literature-scan` | 研究方法 | T2 主动 | 1 定题 | 改方向或写论文之前做一轮有据可查的文献检索：分路检索、脚本逐条核对、综述与方向分开、“没找到”和“没有”分开写 |
 | <img src="docs/icons/doubt-to-experiment.svg" width="28" height="28" alt=""> | `/rndstack:doubt-to-experiment` | 研究方法 | T2 主动 | 3 评审 | 用实验回答对设计的质疑：预先登记、开发集与测试集分开、测试集只跑一次、报告加可调用代码 |
 | <img src="docs/icons/verification-gate.svg" width="28" height="28" alt=""> | `/rndstack:verification-gate` | 研究方法 | T2 主动 | 5 实现 | 给大模型参与推理的系统加硬性核验：模型只形式化和讲解，程序算结论，过确定性闸门，不过就不下结论；配重放命令和错误注入表 |
+| <img src="docs/icons/figure-from-script.svg" width="28" height="28" alt=""> | `/rndstack:figure-from-script` | 写作与发表 | T1 被动 | 全程 | 成品里的数字、图表和代码输出由脚本生成后填入，两套实现写对账测试 |
 | <img src="docs/icons/report-to-paper.svg" width="28" height="28" alt=""> | `/rndstack:report-to-paper` | 写作与发表 | T3 进阶 | 7 交付 | 把已完成的研究报告改写成论文稿：文献先查证再引用，对照原始结果文件审一致性，如实交代 AI 的参与 |
 | <img src="docs/icons/latex-report.svg" width="28" height="28" alt=""> | `/rndstack:latex-report` | 写作与发表 | T3 进阶 | 7 交付 | 把研究报告排成 LaTeX 并渲染成 PDF：正本仍是 Markdown，转换不改数字，交付前做静态检查 |
 | <img src="docs/icons/research-doc-review.svg" width="28" height="28" alt=""> | `/rndstack:research-doc-review` | 科研项目 | T2 主动 | 3 评审 | 评审科研项目文档：论证、验证、跨文件一致性、前期继承、知识产权覆盖 |
@@ -227,7 +228,7 @@ flowchart LR
 | 想法到 PR | `mainline` | 新功能、新项目 | 11/13 | `start` → gstack `/office-hours` → `evidence-first` → gstack `/autoplan` → `decision-gate` → `consolidate-spec` → pstack `poteto-mode` → `delegate-verify` → gstack `/review` → review-triage（灰格） → release-gate（草稿） → gstack `/gstack-ship` → `distill` |
 | 离开再回来 | `relay` | 用户要离开、电脑会离线、挪到云端 | 4/4 | `session-log` → `handoff` → `cloud-setup` → `start` |
 | 用实验回答质疑 | `doubt` | 有人质疑算法、阈值、数字 | 3/6 | `doubt-to-experiment` → baseline-first（灰格） → experiment-log（草稿） → stats-check（草稿） → `verification-gate` → `decision-gate` |
-| 报告到投稿 | `paper` | 研究做完要发表 | 4/7 | `literature-scan` → report-writing（灰格） → `report-to-paper` → `research-doc-review` → `latex-report` → submission-check（草稿） → rebuttal（草稿） |
+| 报告到投稿 | `paper` | 研究做完要发表 | 5/8 | `literature-scan` → report-writing（灰格） → `figure-from-script` → `report-to-paper` → `research-doc-review` → `latex-report` → submission-check（草稿） → rebuttal（草稿） |
 | 立项到验收 | `project` | 申报或承接科研项目 | 0/7，未就绪 | research-question（灰格） → proposal-draft（灰格） → metric-plan（灰格） → progress-report（灰格） → milestone-review（灰格） → test-report（灰格） → acceptance-pack（灰格） |
 | 定稿后的新要求 | `revise` | 已有定稿，用户又提一批要求 | 2/4，未就绪 | change-request（灰格） → review-panel（灰格） → `decision-gate` → `consolidate-spec` |
 | 出错到规则 | `incident` | 故障、实验翻车、返工 | 1/4，未就绪 | root-cause（草稿） → incident-review（灰格） → `distill` → skill-audit（灰格） |
@@ -246,7 +247,7 @@ flowchart LR
 | 6 检查 | gstack /review、/qa；pstack interrogate、blast-radius |  |
 | 7 交付 | gstack /gstack-ship、/document-release | `report-to-paper`、`latex-report` |
 | 8 沉淀 | pstack reflect；gstack /retro | `distill` |
-| 全程 | pstack show-me-your-work、recall、ketchup | `assumption-ledger`、`progress-card`、`handoff`、`session-log`、`cloud-setup` |
+| 全程 | pstack show-me-your-work、recall、ketchup | `assumption-ledger`、`progress-card`、`handoff`、`figure-from-script`、`session-log`、`cloud-setup` |
 
 <details><summary>12 个草稿</summary>
 
@@ -268,7 +269,7 @@ flowchart LR
 </details>
 
 
-<details><summary>31 个灰格</summary>
+<details><summary>30 个灰格</summary>
 
 | 灰格 | 分支 | 层 | 主要阶段 | 打算做什么 |
 |---|---|---|---|---|
@@ -286,7 +287,6 @@ flowchart LR
 | research-question | 研究方法 | T2 | 1 定题 | 把模糊课题收敛成可检验的问题和假设树，写明不研究什么 |
 | baseline-first | 研究方法 | T2 | 3 评审 | 先立最简单的基线和对照，再谈改进 |
 | field-test | 研究方法 | T2 | 6 检查 | 实物或现场测试的计划、记录，以及仿真与实测的差距 |
-| figure-from-script | 写作与发表 | T1 | 全程 | 图表一律由脚本从结果文件生成，正文数字与图对账 |
 | report-writing | 写作与发表 | T2 | 7 交付 | 研究报告的写法：结论分级、限定语、证据链 |
 | bilingual-sync | 写作与发表 | T2 | 7 交付 | 中英两版对照维护，不改数字和限定语 |
 | slides-from-report | 写作与发表 | T3 | 7 交付 | 汇报或答辩幻灯，每个数字指回报告 |
