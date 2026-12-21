@@ -29,6 +29,7 @@ from pathlib import Path
 
 CAP = 66
 NEAR = 60  # 到这个数就提醒：先合并或替换，不再新增
+DESC_PREFIX = "RnD："  # 每个 description 的开头：用户在技能列表里一眼认出这是 RnDStack 的技能
 DESC_MAX = 200  # description 的字数上限：技能多了，平台会截掉或丢掉太长的描述
 DRAFT_MARK = "草稿：未经实战"  # 每个草稿开头都要有这句
 BODY_MAX = 12000  # SKILL.md 去掉末尾生成块后的字节数上限：每次调用都整篇读进来，只在特定情况下用的规则放参考文件
@@ -128,6 +129,11 @@ def read_skills():
         desc = meta.get("description", "")
         if not desc:
             raise Problem(f"{rel}：缺 description")
+        if not desc.startswith(DESC_PREFIX):
+            raise Problem(
+                f"{rel}：description 要以“{DESC_PREFIX}”开头（全角冒号，半角的“: ”在 YAML 里会出错），"
+                "用户靠这个前缀在技能列表里认出 RnDStack 的技能"
+            )
         if len(desc) > DESC_MAX:
             raise Problem(
                 f"{rel}：description 有 {len(desc)} 个字，上限 {DESC_MAX}。技能一多，平台会截掉或整条丢掉长描述；"
@@ -164,6 +170,8 @@ def read_drafts():
         desc = meta.get("description", "")
         if not desc or len(desc) > DESC_MAX:
             raise Problem(f"{rel}：description 要有，且不超过 {DESC_MAX} 字")
+        if not desc.startswith(DESC_PREFIX):
+            raise Problem(f"{rel}：description 要以“{DESC_PREFIX}”开头，转正后用户靠它认出 RnDStack 的技能")
         if DRAFT_MARK not in text:
             raise Problem(f"{rel}：草稿开头要写明“{DRAFT_MARK}”，转正前读的人才知道这些规则还没经过实战")
         if "\n## 来源\n" not in text:

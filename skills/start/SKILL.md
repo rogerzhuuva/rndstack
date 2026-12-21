@@ -1,6 +1,6 @@
 ---
 name: start
-description: 一键启动 RnDStack：报技能树概况，查 gstack、pstack 是否就绪，判断项目在哪个阶段、在哪套连招的第几招，接上会话记录，直接进入该做的技能。用户说"一键启动""开始工作""接着上次做""走某某连招"，或输入 /rndstack:start（可带连招名）时使用。只想了解流程用 rndstack:flow。
+description: RnD：一键启动 RnDStack：报技能树概况，查 gstack、pstack 是否就绪，判断项目在哪个阶段、在哪套连招的第几招，接上会话记录，直接进入该做的技能。用户说"一键启动""开始工作""接着上次做""走某某连招"，或输入 /rndstack:start（可带连招名）时使用。只想了解流程用 rndstack:flow。
 ---
 
 # 一键启动

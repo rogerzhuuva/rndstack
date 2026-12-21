@@ -1,6 +1,6 @@
 ---
 name: latex-report
-description: 把研究报告或论文排成 LaTeX 并渲染成 PDF。已有 Markdown 报告、要一份论文式排版的 PDF 时使用；用户说"用 LaTeX 排一下""做成论文的样子""渲染成 PDF"时使用。LaTeX 版是 Markdown 报告的补充，不替代它。
+description: RnD：把研究报告或论文排成 LaTeX 并渲染成 PDF。已有 Markdown 报告、要一份论文式排版的 PDF 时使用；用户说"用 LaTeX 排一下""做成论文的样子""渲染成 PDF"时使用。LaTeX 版是 Markdown 报告的补充，不替代它。
 ---
 
 # LaTeX 报告

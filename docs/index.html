@@ -328,7 +328,7 @@ section.wrap { padding-top: 112px; }
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>RnDStack <small>0.17.0</small></a>
+    <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>RnDStack <small>0.17.1</small></a>
     <nav class="links" aria-label="页内导航">
       <a href="#flow">流程</a>
       <a href="#install">安装</a>
@@ -877,11 +877,11 @@ section.wrap { padding-top: 112px; }
       <p>这里只列最近五次。新增技能改次版本号，修改现有技能改修订号，每条都写明来源是返工、意外还是被纠正。</p>
     </div>
     <div class="log">
+      <div class="row"><span class="v">0.17.1</span><p>每个技能的描述开头加上“RnD：”，在技能列表里一眼就能认出这是 RnDStack 系列；之后新增的技能脚本会检查这个前缀。来源是用户要求。</p></div>
       <div class="row"><span class="v">0.17.0</span><p>42 个草稿全部装成正式技能，共 61 个，每个都有图标并排进连招；它们开头标着“未经实战”，在真实项目里用过后再补上出处。新增三套连招：一轮实验到可复现、报告到汇报、新环境新项目。</p></div>
       <div class="row"><span class="v">0.16.0</span><p>剩下的 30 个灰格全部写出第一版草稿，每条规则注明外部来源，等实战后转正；新增离线包，整套技能连同 gstack、pstack 可以不联网地装进公司内网，并写明哪些做法在内网要换一种。</p></div>
       <div class="row"><span class="v">0.15.0</span><p>新技能：成品里的数字、图表和代码输出由脚本生成后填入，生成物不手改，两套实现写对账测试。来源是一次做讲解网页时比对报出的两处不一致。</p></div>
       <div class="row"><span class="v">0.14.0</span><p>从用户角度评审成品的做法：正式调用 gstack 的设计走查技能，先量后评，清单写成表，逐条改完按表复查。</p></div>
-      <div class="row"><span class="v">0.13.0</span><p>新技能“进展卡片”：长任务到阶段节点时弹一张带图的卡片；插件会话开始时自动更新自己和 pstack，并打开 gstack 自带的自动升级；流程里点到上游技能要正式调用，不是读了照做。</p></div>
     </div>
     <a class="more" href="https://github.com/rogerzhuuva/rndstack/blob/main/CHANGELOG.md">更早的版本和完整的更新记录</a>
   </section>

@@ -1,6 +1,6 @@
 ---
 name: review-triage
-description: 几个审查来源（人工、gstack /review、/codex、测试）的发现合并成一张表：去重、分级、定谁修、哪些不修并写明理由。审查意见一大堆、用户问"这些都要改吗"时使用。
+description: RnD：几个审查来源（人工、gstack /review、/codex、测试）的发现合并成一张表：去重、分级、定谁修、哪些不修并写明理由。审查意见一大堆、用户问"这些都要改吗"时使用。
 ---
 
 # 审查发现分级
