@@ -210,67 +210,67 @@ flowchart LR
 
 | | 技能 | 分支 | 层 | 主要阶段 | 作用 |
 |---|---|---|---|---|---|
-| <img src="docs/icons/start.svg" width="28" height="28" alt=""> | `/rndstack:start` | 主线·流程 | T0 入口 | 入口 | 一键启动：报技能树概况，查前提，判断项目在哪个阶段，接上会话记录，直接进入该阶段的技能 |
-| <img src="docs/icons/flow.svg" width="28" height="28" alt=""> | `/rndstack:flow` | 主线·流程 | T0 入口 | 入口 | 总流程：从想法到交付的阶段、每个阶段用哪个工具 |
-| <img src="docs/icons/evidence-first.svg" width="28" height="28" alt=""> | `/rndstack:evidence-first` | 主线·流程 | T1 被动 | 2 事实核对 | 设计依赖外部接口时，先读真实代码并标注依据 |
-| <img src="docs/icons/scope-guard.svg" width="28" height="28" alt=""> | `/rndstack:scope-guard` | 主线·流程 | T1 被动 | 5 实现 | 实现中发现范围在长时，停下来记账并留给关口 |
-| <img src="docs/icons/cost-estimate.svg" width="28" height="28" alt=""> | `/rndstack:cost-estimate` | 主线·流程 | T1 被动 | 全程 | 重操作前估时间和用量，定止损点 |
-| <img src="docs/icons/spike.svg" width="28" height="28" alt=""> | `/rndstack:spike` | 主线·流程 | T2 主动 | 2 事实核对 | 限时预研：只回答一个问题，交结论不交代码 |
-| <img src="docs/icons/consolidate-spec.svg" width="28" height="28" alt=""> | `/rndstack:consolidate-spec` | 主线·流程 | T2 主动 | 4 定稿 | 评审后把设计文档合并成单一正文并存档评审记录 |
-| <img src="docs/icons/root-cause.svg" width="28" height="28" alt=""> | `/rndstack:root-cause` | 主线·流程 | T2 主动 | 5 实现 | 排障：复现、缩小、二分、找到根因再修 |
-| <img src="docs/icons/review-triage.svg" width="28" height="28" alt=""> | `/rndstack:review-triage` | 主线·流程 | T2 主动 | 6 检查 | 多个审查来源的发现去重、分级、定谁修 |
-| <img src="docs/icons/release-gate.svg" width="28" height="28" alt=""> | `/rndstack:release-gate` | 主线·流程 | T3 进阶 | 7 交付 | 交付前的人工关口：写明验证证据、没做的事、回滚办法 |
-| <img src="docs/icons/decision-gate.svg" width="28" height="28" alt=""> | `/rndstack:decision-gate` | 协作与决策 | T1 被动 | 3 评审 | 哪些事助手自己定，哪些必须用户拍板，怎么一次问清 |
-| <img src="docs/icons/assumption-ledger.svg" width="28" height="28" alt=""> | `/rndstack:assumption-ledger` | 协作与决策 | T1 被动 | 全程 | 把要问用户的事改成带默认值的假设，登记错了重做什么、何时复核 |
-| <img src="docs/icons/progress-card.svg" width="28" height="28" alt=""> | `/rndstack:progress-card` | 协作与决策 | T1 被动 | 全程 | 长任务到阶段节点时弹一张带图的进展卡片：做到哪、长什么样、下一步 |
-| <img src="docs/icons/glossary.svg" width="28" height="28" alt=""> | `/rndstack:glossary` | 协作与决策 | T1 被动 | 全程 | 术语表：多份文件、多个代理用同一套叫法 |
-| <img src="docs/icons/handoff.svg" width="28" height="28" alt=""> | `/rndstack:handoff` | 协作与决策 | T2 主动 | 全程 | 用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单 |
-| <img src="docs/icons/change-request.svg" width="28" height="28" alt=""> | `/rndstack:change-request` | 协作与决策 | T2 主动 | 3 评审 | 定稿后中途改需求：评估影响，判断退回哪个阶段 |
-| <img src="docs/icons/risk-register.svg" width="28" height="28" alt=""> | `/rndstack:risk-register` | 协作与决策 | T2 主动 | 3 评审 | 风险登记，写明触发条件和应对 |
-| <img src="docs/icons/model-routing.svg" width="28" height="28" alt=""> | `/rndstack:model-routing` | 代理编排 | T1 被动 | 全程 | 什么活用什么模型，什么时候要换模型交叉验证 |
-| <img src="docs/icons/delegate-verify.svg" width="28" height="28" alt=""> | `/rndstack:delegate-verify` | 代理编排 | T2 主动 | 5 实现 | 把实现交给子代理时怎样切分、写任务说明和验收 |
-| <img src="docs/icons/review-panel.svg" width="28" height="28" alt=""> | `/rndstack:review-panel` | 代理编排 | T2 主动 | 3 评审 | 按角度并行评审、各存一份、主持方裁决 |
-| <img src="docs/icons/long-run-guard.svg" width="28" height="28" alt=""> | `/rndstack:long-run-guard` | 代理编排 | T2 主动 | 全程 | 无人值守的长时间运行：检查点、预算上限、止损条件 |
-| <img src="docs/icons/merge-arbiter.svg" width="28" height="28" alt=""> | `/rndstack:merge-arbiter` | 代理编排 | T3 进阶 | 5 实现 | 并行产出在内容上冲突时怎样裁决和合并 |
-| <img src="docs/icons/experiment-log.svg" width="28" height="28" alt=""> | `/rndstack:experiment-log` | 研究方法 | T1 被动 | 全程 | 每次运行记配置、种子、数据版本、结果和结论，失败也记 |
-| <img src="docs/icons/data-provenance.svg" width="28" height="28" alt=""> | `/rndstack:data-provenance` | 研究方法 | T1 被动 | 全程 | 数据来源、版本、划分和处理步骤写成数据卡 |
-| <img src="docs/icons/research-question.svg" width="28" height="28" alt=""> | `/rndstack:research-question` | 研究方法 | T2 主动 | 1 定题 | 把模糊课题收敛成可检验的问题和假设树，写明不研究什么 |
-| <img src="docs/icons/literature-scan.svg" width="28" height="28" alt=""> | `/rndstack:literature-scan` | 研究方法 | T2 主动 | 1 定题 | 改方向或写论文之前做一轮有据可查的文献检索：分路检索、脚本逐条核对、综述与方向分开、“没找到”和“没有”分开写 |
-| <img src="docs/icons/baseline-first.svg" width="28" height="28" alt=""> | `/rndstack:baseline-first` | 研究方法 | T2 主动 | 3 评审 | 先立最简单的基线和对照，再谈改进 |
-| <img src="docs/icons/doubt-to-experiment.svg" width="28" height="28" alt=""> | `/rndstack:doubt-to-experiment` | 研究方法 | T2 主动 | 3 评审 | 用实验回答对设计的质疑：预先登记、开发集与测试集分开、测试集只跑一次、报告加可调用代码 |
-| <img src="docs/icons/verification-gate.svg" width="28" height="28" alt=""> | `/rndstack:verification-gate` | 研究方法 | T2 主动 | 5 实现 | 给大模型参与推理的系统加硬性核验：模型只形式化和讲解，程序算结论，过确定性闸门，不过就不下结论；配重放命令和错误注入表 |
-| <img src="docs/icons/stats-check.svg" width="28" height="28" alt=""> | `/rndstack:stats-check` | 研究方法 | T2 主动 | 6 检查 | 样本量、置信区间、多重比较、效应量的核对 |
-| <img src="docs/icons/leakage-check.svg" width="28" height="28" alt=""> | `/rndstack:leakage-check` | 研究方法 | T2 主动 | 6 检查 | 评测集泄漏、数据污染、训练测试重叠的排查 |
-| <img src="docs/icons/field-test.svg" width="28" height="28" alt=""> | `/rndstack:field-test` | 研究方法 | T2 主动 | 6 检查 | 实物或现场测试的计划、记录，以及仿真与实测的差距 |
-| <img src="docs/icons/negative-result.svg" width="28" height="28" alt=""> | `/rndstack:negative-result` | 研究方法 | T3 进阶 | 8 沉淀 | 负结果如实记录，按预先写好的停止规则收手 |
-| <img src="docs/icons/repro-package.svg" width="28" height="28" alt=""> | `/rndstack:repro-package` | 研究方法 | T3 进阶 | 7 交付 | 复现包：环境锁定、一键重跑、结果比对 |
-| <img src="docs/icons/figure-from-script.svg" width="28" height="28" alt=""> | `/rndstack:figure-from-script` | 写作与发表 | T1 被动 | 全程 | 成品里的数字、图表和代码输出由脚本生成后填入，两套实现写对账测试 |
-| <img src="docs/icons/report-writing.svg" width="28" height="28" alt=""> | `/rndstack:report-writing` | 写作与发表 | T2 主动 | 7 交付 | 研究报告的写法：结论分级、限定语、证据链 |
-| <img src="docs/icons/bilingual-sync.svg" width="28" height="28" alt=""> | `/rndstack:bilingual-sync` | 写作与发表 | T2 主动 | 7 交付 | 中英两版对照维护，不改数字和限定语 |
-| <img src="docs/icons/report-to-paper.svg" width="28" height="28" alt=""> | `/rndstack:report-to-paper` | 写作与发表 | T3 进阶 | 7 交付 | 把已完成的研究报告改写成论文稿：文献先查证再引用，对照原始结果文件审一致性，如实交代 AI 的参与 |
-| <img src="docs/icons/latex-report.svg" width="28" height="28" alt=""> | `/rndstack:latex-report` | 写作与发表 | T3 进阶 | 7 交付 | 把研究报告排成 LaTeX 并渲染成 PDF：正本仍是 Markdown，转换不改数字，交付前做静态检查 |
-| <img src="docs/icons/slides-from-report.svg" width="28" height="28" alt=""> | `/rndstack:slides-from-report` | 写作与发表 | T3 进阶 | 7 交付 | 汇报或答辩幻灯，每个数字指回报告 |
-| <img src="docs/icons/submission-check.svg" width="28" height="28" alt=""> | `/rndstack:submission-check` | 写作与发表 | T3 进阶 | 7 交付 | 投稿前检查：格式、声明、AI 参与披露、补充材料 |
-| <img src="docs/icons/rebuttal.svg" width="28" height="28" alt=""> | `/rndstack:rebuttal` | 写作与发表 | T3 进阶 | 7 交付 | 审稿意见逐条回复，改稿位置一一对应 |
-| <img src="docs/icons/prior-work-ledger.svg" width="28" height="28" alt=""> | `/rndstack:prior-work-ledger` | 科研项目 | T1 被动 | 全程 | 前期成果台账：哪些是继承的、出处在哪 |
-| <img src="docs/icons/proposal-draft.svg" width="28" height="28" alt=""> | `/rndstack:proposal-draft` | 科研项目 | T2 主动 | 1 定题 | 申报书、立项书：指标可测，技术路线、进度、预算互相对得上 |
-| <img src="docs/icons/metric-plan.svg" width="28" height="28" alt=""> | `/rndstack:metric-plan` | 科研项目 | T2 主动 | 1 定题 | 考核指标、测试方法、证据文件的对照表，立项时就定 |
-| <img src="docs/icons/research-doc-review.svg" width="28" height="28" alt=""> | `/rndstack:research-doc-review` | 科研项目 | T2 主动 | 3 评审 | 评审科研项目文档：论证、验证、跨文件一致性、前期继承、知识产权覆盖 |
-| <img src="docs/icons/progress-report.svg" width="28" height="28" alt=""> | `/rndstack:progress-report` | 科研项目 | T2 主动 | 6 检查 | 阶段报告：先写完成度和证据，再写计划 |
-| <img src="docs/icons/test-report.svg" width="28" height="28" alt=""> | `/rndstack:test-report` | 科研项目 | T2 主动 | 6 检查 | 第三方能照着复测的测试报告 |
-| <img src="docs/icons/ip-disclosure.svg" width="28" height="28" alt=""> | `/rndstack:ip-disclosure` | 科研项目 | T2 主动 | 4 定稿 | 专利交底书、软著材料：从创新点出发写保护范围 |
-| <img src="docs/icons/milestone-review.svg" width="28" height="28" alt=""> | `/rndstack:milestone-review` | 科研项目 | T3 进阶 | 6 检查 | 中期检查：逐条对指标和证据，提前暴露缺口 |
-| <img src="docs/icons/acceptance-pack.svg" width="28" height="28" alt=""> | `/rndstack:acceptance-pack` | 科研项目 | T3 进阶 | 7 交付 | 结题验收材料包，跨文件一致性核对 |
-| <img src="docs/icons/session-log.svg" width="28" height="28" alt=""> | `/rndstack:session-log` | 沉淀与记忆 | T1 被动 | 全程 | 把讨论和评审过程结构化地记进仓库 |
-| <img src="docs/icons/decision-record.svg" width="28" height="28" alt=""> | `/rndstack:decision-record` | 沉淀与记忆 | T1 被动 | 全程 | 决策记录：为什么这样定、否决了什么 |
-| <img src="docs/icons/incident-review.svg" width="28" height="28" alt=""> | `/rndstack:incident-review` | 沉淀与记忆 | T2 主动 | 8 沉淀 | 事故复盘，产出交给 distill |
-| <img src="docs/icons/project-memory.svg" width="28" height="28" alt=""> | `/rndstack:project-memory` | 沉淀与记忆 | T2 主动 | 全程 | 长期记忆和项目说明文件写什么、何时清理 |
-| <img src="docs/icons/distill.svg" width="28" height="28" alt=""> | `/rndstack:distill` | 沉淀与记忆 | T3 进阶 | 8 沉淀 | 把新的方法经验沉淀进这个仓库 |
-| <img src="docs/icons/skill-audit.svg" width="28" height="28" alt=""> | `/rndstack:skill-audit` | 沉淀与记忆 | T3 进阶 | 8 沉淀 | 按会话记录统计技能用量，落实“半年没用就删” |
-| <img src="docs/icons/secrets-hygiene.svg" width="28" height="28" alt=""> | `/rndstack:secrets-hygiene` | 环境与工具 | T1 被动 | 全程 | 秘密和内部地址不进仓库：提交前扫描，泄漏后怎么办 |
-| <img src="docs/icons/cloud-setup.svg" width="28" height="28" alt=""> | `/rndstack:cloud-setup` | 环境与工具 | T2 主动 | 全程 | 云端会话里保持工具可用，以及常见问题的处理 |
-| <img src="docs/icons/platform-install.svg" width="28" height="28" alt=""> | `/rndstack:platform-install` | 环境与工具 | T2 主动 | 全程 | 在 WorkBuddy、DeepSeek Harness 等平台上安装并自检 |
-| <img src="docs/icons/repo-bootstrap.svg" width="28" height="28" alt=""> | `/rndstack:repo-bootstrap` | 环境与工具 | T2 主动 | 1 定题 | 新项目按约定建目录，让 start 能判断阶段 |
+| <img src="docs/icons/start.svg" width="56" height="56" alt=""> | `/rndstack:start` | 主线·流程 | T0 入口 | 入口 | 一键启动：报技能树概况，查前提，判断项目在哪个阶段，接上会话记录，直接进入该阶段的技能 |
+| <img src="docs/icons/flow.svg" width="56" height="56" alt=""> | `/rndstack:flow` | 主线·流程 | T0 入口 | 入口 | 总流程：从想法到交付的阶段、每个阶段用哪个工具 |
+| <img src="docs/icons/evidence-first.svg" width="56" height="56" alt=""> | `/rndstack:evidence-first` | 主线·流程 | T1 被动 | 2 事实核对 | 设计依赖外部接口时，先读真实代码并标注依据 |
+| <img src="docs/icons/scope-guard.svg" width="56" height="56" alt=""> | `/rndstack:scope-guard` | 主线·流程 | T1 被动 | 5 实现 | 实现中发现范围在长时，停下来记账并留给关口 |
+| <img src="docs/icons/cost-estimate.svg" width="56" height="56" alt=""> | `/rndstack:cost-estimate` | 主线·流程 | T1 被动 | 全程 | 重操作前估时间和用量，定止损点 |
+| <img src="docs/icons/spike.svg" width="56" height="56" alt=""> | `/rndstack:spike` | 主线·流程 | T2 主动 | 2 事实核对 | 限时预研：只回答一个问题，交结论不交代码 |
+| <img src="docs/icons/consolidate-spec.svg" width="56" height="56" alt=""> | `/rndstack:consolidate-spec` | 主线·流程 | T2 主动 | 4 定稿 | 评审后把设计文档合并成单一正文并存档评审记录 |
+| <img src="docs/icons/root-cause.svg" width="56" height="56" alt=""> | `/rndstack:root-cause` | 主线·流程 | T2 主动 | 5 实现 | 排障：复现、缩小、二分、找到根因再修 |
+| <img src="docs/icons/review-triage.svg" width="56" height="56" alt=""> | `/rndstack:review-triage` | 主线·流程 | T2 主动 | 6 检查 | 多个审查来源的发现去重、分级、定谁修 |
+| <img src="docs/icons/release-gate.svg" width="56" height="56" alt=""> | `/rndstack:release-gate` | 主线·流程 | T3 进阶 | 7 交付 | 交付前的人工关口：写明验证证据、没做的事、回滚办法 |
+| <img src="docs/icons/decision-gate.svg" width="56" height="56" alt=""> | `/rndstack:decision-gate` | 协作与决策 | T1 被动 | 3 评审 | 哪些事助手自己定，哪些必须用户拍板，怎么一次问清 |
+| <img src="docs/icons/assumption-ledger.svg" width="56" height="56" alt=""> | `/rndstack:assumption-ledger` | 协作与决策 | T1 被动 | 全程 | 把要问用户的事改成带默认值的假设，登记错了重做什么、何时复核 |
+| <img src="docs/icons/progress-card.svg" width="56" height="56" alt=""> | `/rndstack:progress-card` | 协作与决策 | T1 被动 | 全程 | 长任务到阶段节点时弹一张带图的进展卡片：做到哪、长什么样、下一步 |
+| <img src="docs/icons/glossary.svg" width="56" height="56" alt=""> | `/rndstack:glossary` | 协作与决策 | T1 被动 | 全程 | 术语表：多份文件、多个代理用同一套叫法 |
+| <img src="docs/icons/handoff.svg" width="56" height="56" alt=""> | `/rndstack:handoff` | 协作与决策 | T2 主动 | 全程 | 用户离开或挪到云端时怎样交接，怎样攒一张需本人操作的清单 |
+| <img src="docs/icons/change-request.svg" width="56" height="56" alt=""> | `/rndstack:change-request` | 协作与决策 | T2 主动 | 3 评审 | 定稿后中途改需求：评估影响，判断退回哪个阶段 |
+| <img src="docs/icons/risk-register.svg" width="56" height="56" alt=""> | `/rndstack:risk-register` | 协作与决策 | T2 主动 | 3 评审 | 风险登记，写明触发条件和应对 |
+| <img src="docs/icons/model-routing.svg" width="56" height="56" alt=""> | `/rndstack:model-routing` | 代理编排 | T1 被动 | 全程 | 什么活用什么模型，什么时候要换模型交叉验证 |
+| <img src="docs/icons/delegate-verify.svg" width="56" height="56" alt=""> | `/rndstack:delegate-verify` | 代理编排 | T2 主动 | 5 实现 | 把实现交给子代理时怎样切分、写任务说明和验收 |
+| <img src="docs/icons/review-panel.svg" width="56" height="56" alt=""> | `/rndstack:review-panel` | 代理编排 | T2 主动 | 3 评审 | 按角度并行评审、各存一份、主持方裁决 |
+| <img src="docs/icons/long-run-guard.svg" width="56" height="56" alt=""> | `/rndstack:long-run-guard` | 代理编排 | T2 主动 | 全程 | 无人值守的长时间运行：检查点、预算上限、止损条件 |
+| <img src="docs/icons/merge-arbiter.svg" width="56" height="56" alt=""> | `/rndstack:merge-arbiter` | 代理编排 | T3 进阶 | 5 实现 | 并行产出在内容上冲突时怎样裁决和合并 |
+| <img src="docs/icons/experiment-log.svg" width="56" height="56" alt=""> | `/rndstack:experiment-log` | 研究方法 | T1 被动 | 全程 | 每次运行记配置、种子、数据版本、结果和结论，失败也记 |
+| <img src="docs/icons/data-provenance.svg" width="56" height="56" alt=""> | `/rndstack:data-provenance` | 研究方法 | T1 被动 | 全程 | 数据来源、版本、划分和处理步骤写成数据卡 |
+| <img src="docs/icons/research-question.svg" width="56" height="56" alt=""> | `/rndstack:research-question` | 研究方法 | T2 主动 | 1 定题 | 把模糊课题收敛成可检验的问题和假设树，写明不研究什么 |
+| <img src="docs/icons/literature-scan.svg" width="56" height="56" alt=""> | `/rndstack:literature-scan` | 研究方法 | T2 主动 | 1 定题 | 改方向或写论文之前做一轮有据可查的文献检索：分路检索、脚本逐条核对、综述与方向分开、“没找到”和“没有”分开写 |
+| <img src="docs/icons/baseline-first.svg" width="56" height="56" alt=""> | `/rndstack:baseline-first` | 研究方法 | T2 主动 | 3 评审 | 先立最简单的基线和对照，再谈改进 |
+| <img src="docs/icons/doubt-to-experiment.svg" width="56" height="56" alt=""> | `/rndstack:doubt-to-experiment` | 研究方法 | T2 主动 | 3 评审 | 用实验回答对设计的质疑：预先登记、开发集与测试集分开、测试集只跑一次、报告加可调用代码 |
+| <img src="docs/icons/verification-gate.svg" width="56" height="56" alt=""> | `/rndstack:verification-gate` | 研究方法 | T2 主动 | 5 实现 | 给大模型参与推理的系统加硬性核验：模型只形式化和讲解，程序算结论，过确定性闸门，不过就不下结论；配重放命令和错误注入表 |
+| <img src="docs/icons/stats-check.svg" width="56" height="56" alt=""> | `/rndstack:stats-check` | 研究方法 | T2 主动 | 6 检查 | 样本量、置信区间、多重比较、效应量的核对 |
+| <img src="docs/icons/leakage-check.svg" width="56" height="56" alt=""> | `/rndstack:leakage-check` | 研究方法 | T2 主动 | 6 检查 | 评测集泄漏、数据污染、训练测试重叠的排查 |
+| <img src="docs/icons/field-test.svg" width="56" height="56" alt=""> | `/rndstack:field-test` | 研究方法 | T2 主动 | 6 检查 | 实物或现场测试的计划、记录，以及仿真与实测的差距 |
+| <img src="docs/icons/negative-result.svg" width="56" height="56" alt=""> | `/rndstack:negative-result` | 研究方法 | T3 进阶 | 8 沉淀 | 负结果如实记录，按预先写好的停止规则收手 |
+| <img src="docs/icons/repro-package.svg" width="56" height="56" alt=""> | `/rndstack:repro-package` | 研究方法 | T3 进阶 | 7 交付 | 复现包：环境锁定、一键重跑、结果比对 |
+| <img src="docs/icons/figure-from-script.svg" width="56" height="56" alt=""> | `/rndstack:figure-from-script` | 写作与发表 | T1 被动 | 全程 | 成品里的数字、图表和代码输出由脚本生成后填入，两套实现写对账测试 |
+| <img src="docs/icons/report-writing.svg" width="56" height="56" alt=""> | `/rndstack:report-writing` | 写作与发表 | T2 主动 | 7 交付 | 研究报告的写法：结论分级、限定语、证据链 |
+| <img src="docs/icons/bilingual-sync.svg" width="56" height="56" alt=""> | `/rndstack:bilingual-sync` | 写作与发表 | T2 主动 | 7 交付 | 中英两版对照维护，不改数字和限定语 |
+| <img src="docs/icons/report-to-paper.svg" width="56" height="56" alt=""> | `/rndstack:report-to-paper` | 写作与发表 | T3 进阶 | 7 交付 | 把已完成的研究报告改写成论文稿：文献先查证再引用，对照原始结果文件审一致性，如实交代 AI 的参与 |
+| <img src="docs/icons/latex-report.svg" width="56" height="56" alt=""> | `/rndstack:latex-report` | 写作与发表 | T3 进阶 | 7 交付 | 把研究报告排成 LaTeX 并渲染成 PDF：正本仍是 Markdown，转换不改数字，交付前做静态检查 |
+| <img src="docs/icons/slides-from-report.svg" width="56" height="56" alt=""> | `/rndstack:slides-from-report` | 写作与发表 | T3 进阶 | 7 交付 | 汇报或答辩幻灯，每个数字指回报告 |
+| <img src="docs/icons/submission-check.svg" width="56" height="56" alt=""> | `/rndstack:submission-check` | 写作与发表 | T3 进阶 | 7 交付 | 投稿前检查：格式、声明、AI 参与披露、补充材料 |
+| <img src="docs/icons/rebuttal.svg" width="56" height="56" alt=""> | `/rndstack:rebuttal` | 写作与发表 | T3 进阶 | 7 交付 | 审稿意见逐条回复，改稿位置一一对应 |
+| <img src="docs/icons/prior-work-ledger.svg" width="56" height="56" alt=""> | `/rndstack:prior-work-ledger` | 科研项目 | T1 被动 | 全程 | 前期成果台账：哪些是继承的、出处在哪 |
+| <img src="docs/icons/proposal-draft.svg" width="56" height="56" alt=""> | `/rndstack:proposal-draft` | 科研项目 | T2 主动 | 1 定题 | 申报书、立项书：指标可测，技术路线、进度、预算互相对得上 |
+| <img src="docs/icons/metric-plan.svg" width="56" height="56" alt=""> | `/rndstack:metric-plan` | 科研项目 | T2 主动 | 1 定题 | 考核指标、测试方法、证据文件的对照表，立项时就定 |
+| <img src="docs/icons/research-doc-review.svg" width="56" height="56" alt=""> | `/rndstack:research-doc-review` | 科研项目 | T2 主动 | 3 评审 | 评审科研项目文档：论证、验证、跨文件一致性、前期继承、知识产权覆盖 |
+| <img src="docs/icons/progress-report.svg" width="56" height="56" alt=""> | `/rndstack:progress-report` | 科研项目 | T2 主动 | 6 检查 | 阶段报告：先写完成度和证据，再写计划 |
+| <img src="docs/icons/test-report.svg" width="56" height="56" alt=""> | `/rndstack:test-report` | 科研项目 | T2 主动 | 6 检查 | 第三方能照着复测的测试报告 |
+| <img src="docs/icons/ip-disclosure.svg" width="56" height="56" alt=""> | `/rndstack:ip-disclosure` | 科研项目 | T2 主动 | 4 定稿 | 专利交底书、软著材料：从创新点出发写保护范围 |
+| <img src="docs/icons/milestone-review.svg" width="56" height="56" alt=""> | `/rndstack:milestone-review` | 科研项目 | T3 进阶 | 6 检查 | 中期检查：逐条对指标和证据，提前暴露缺口 |
+| <img src="docs/icons/acceptance-pack.svg" width="56" height="56" alt=""> | `/rndstack:acceptance-pack` | 科研项目 | T3 进阶 | 7 交付 | 结题验收材料包，跨文件一致性核对 |
+| <img src="docs/icons/session-log.svg" width="56" height="56" alt=""> | `/rndstack:session-log` | 沉淀与记忆 | T1 被动 | 全程 | 把讨论和评审过程结构化地记进仓库 |
+| <img src="docs/icons/decision-record.svg" width="56" height="56" alt=""> | `/rndstack:decision-record` | 沉淀与记忆 | T1 被动 | 全程 | 决策记录：为什么这样定、否决了什么 |
+| <img src="docs/icons/incident-review.svg" width="56" height="56" alt=""> | `/rndstack:incident-review` | 沉淀与记忆 | T2 主动 | 8 沉淀 | 事故复盘，产出交给 distill |
+| <img src="docs/icons/project-memory.svg" width="56" height="56" alt=""> | `/rndstack:project-memory` | 沉淀与记忆 | T2 主动 | 全程 | 长期记忆和项目说明文件写什么、何时清理 |
+| <img src="docs/icons/distill.svg" width="56" height="56" alt=""> | `/rndstack:distill` | 沉淀与记忆 | T3 进阶 | 8 沉淀 | 把新的方法经验沉淀进这个仓库 |
+| <img src="docs/icons/skill-audit.svg" width="56" height="56" alt=""> | `/rndstack:skill-audit` | 沉淀与记忆 | T3 进阶 | 8 沉淀 | 按会话记录统计技能用量，落实“半年没用就删” |
+| <img src="docs/icons/secrets-hygiene.svg" width="56" height="56" alt=""> | `/rndstack:secrets-hygiene` | 环境与工具 | T1 被动 | 全程 | 秘密和内部地址不进仓库：提交前扫描，泄漏后怎么办 |
+| <img src="docs/icons/cloud-setup.svg" width="56" height="56" alt=""> | `/rndstack:cloud-setup` | 环境与工具 | T2 主动 | 全程 | 云端会话里保持工具可用，以及常见问题的处理 |
+| <img src="docs/icons/platform-install.svg" width="56" height="56" alt=""> | `/rndstack:platform-install` | 环境与工具 | T2 主动 | 全程 | 在 WorkBuddy、DeepSeek Harness 等平台上安装并自检 |
+| <img src="docs/icons/repo-bootstrap.svg" width="56" height="56" alt=""> | `/rndstack:repo-bootstrap` | 环境与工具 | T2 主动 | 1 定题 | 新项目按约定建目录，让 start 能判断阶段 |
 
 ### 连招
 

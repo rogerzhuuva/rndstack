@@ -8,6 +8,7 @@
 - 每个新技能画了图标，在 `scripts/triggers.txt` 补了两句触发句（共 127 句）。和上游的分工对照表移到 `docs/upstream-split.md`。
 - 技能树要求每个技能都在某套连招里：`mainline`、`paper`、`project`、`revise`、`autopilot` 各加了几招，新增三套连招 `experiment`（一轮实验到可复现）、`brief`（报告到汇报）、`bootstrap`（新环境新项目），共 12 套。
 - start：连招多了以后正文超过 12000 字节的上限，概况下面只留每套连招的名称和起手条件，招式顺序移到同目录 `skill-tree.md` 的“连招的招式”。
+- 并入 PR 13：技能图标保留原线稿和赭橙点缀，增加浅浮雕效果。介绍页、技能树和 README 表格的图标尺寸翻倍。新画的图标按同一模板，效果由 `scripts/icon-effects.svg` 统一加。
 - 61 个技能的描述都会常驻上下文，离上限 66 只差 5 个。之后先用 `skill-audit` 按用量删并，再加新的。
 
 ## 0.16.0
