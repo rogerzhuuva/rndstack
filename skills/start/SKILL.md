@@ -20,19 +20,22 @@ description: 一键启动 RnDStack：报技能树概况，查 gstack、pstack �
 把下面“概况”那一行原样告诉用户，不输出整棵树。用户说“显示技能树”，或这个项目里还没有会话记录（第一次用）时，再把同目录 `skill-tree.md` 里的整棵树原样输出。
 
 <!-- skill-tree:start（由 scripts/skill-tree.py 生成，不要手改；分组改 scripts/skill-tree.txt） -->
-概况：`RnDStack 19/66 个技能（另有草稿 42、灰格 0），9 套连招`
+概况：`RnDStack 61/66 个技能（另有草稿 0、灰格 0），12 套连招`
 
-连招（`/rndstack:start <标识或名称>` 一句话启动，做法见同目录的 `combos.md`；带“草稿”的招式照 `drafts/<名>/SKILL.md` 做并说明是草稿，带“灰格”的还没写，照 `scripts/skill-tree.txt` 里它的一句话说明手工做；标了“未就绪”的，一半或更多招式是灰格）：
+连招（`/rndstack:start <标识或名称>` 一句话启动，做法见同目录的 `combos.md`，每套的招式顺序见同目录 `skill-tree.md` 的“连招的招式”；标了“未就绪”的，一半或更多招式是灰格）：
 
-- **想法到 PR**（`mainline`；11/13 招有现成技能，草稿 2），新功能、新项目：start → /office-hours → evidence-first → /autoplan → decision-gate → consolidate-spec → pstack poteto-mode → delegate-verify → /review → review-triage（草稿） → release-gate（草稿） → /gstack-ship → distill
-- **离开再回来**（`relay`；4/4 招有现成技能），用户要离开、电脑会离线、挪到云端：session-log → handoff → cloud-setup → start
-- **用实验回答质疑**（`doubt`；3/6 招有现成技能，草稿 3），有人质疑算法、阈值、数字：doubt-to-experiment → baseline-first（草稿） → experiment-log（草稿） → stats-check（草稿） → verification-gate → decision-gate
-- **报告到投稿**（`paper`；5/8 招有现成技能，草稿 3），研究做完要发表：literature-scan → report-writing（草稿） → figure-from-script → report-to-paper → research-doc-review → latex-report → submission-check（草稿） → rebuttal（草稿）
-- **立项到验收**（`project`；0/7 招有现成技能，草稿 7），申报或承接科研项目：research-question（草稿） → proposal-draft（草稿） → metric-plan（草稿） → progress-report（草稿） → milestone-review（草稿） → test-report（草稿） → acceptance-pack（草稿）
-- **定稿后的新要求**（`revise`；2/4 招有现成技能，草稿 2），已有定稿，用户又提一批要求：change-request（草稿） → review-panel（草稿） → decision-gate → consolidate-spec
-- **出错到规则**（`incident`；1/4 招有现成技能，草稿 3），故障、实验翻车、返工：root-cause（草稿） → incident-review（草稿） → distill → skill-audit（草稿）
-- **并排出几套方案**（`options`；6/6 招有现成技能），用户要几套完整方案并排比较，或要求少做选择、自动执行：start → assumption-ledger → evidence-first → delegate-verify → decision-gate → consolidate-spec
-- **放手自动做**（`autopilot`；6/6 招有现成技能），用户说全部自动执行、不用问，一次要连续做很多步：start → assumption-ledger → delegate-verify → progress-card → session-log → distill
+- **想法到 PR**（`mainline`；16/16 招有现成技能）：新功能、新项目
+- **离开再回来**（`relay`；4/4 招有现成技能）：用户要离开、电脑会离线、挪到云端
+- **用实验回答质疑**（`doubt`；6/6 招有现成技能）：有人质疑算法、阈值、数字
+- **报告到投稿**（`paper`；9/9 招有现成技能）：研究做完要发表
+- **立项到验收**（`project`；10/10 招有现成技能）：申报或承接科研项目
+- **定稿后的新要求**（`revise`；5/5 招有现成技能）：已有定稿，用户又提一批要求
+- **出错到规则**（`incident`；4/4 招有现成技能）：故障、实验翻车、返工
+- **并排出几套方案**（`options`；6/6 招有现成技能）：用户要几套完整方案并排比较，或要求少做选择、自动执行
+- **放手自动做**（`autopilot`；10/10 招有现成技能）：用户说全部自动执行、不用问，一次要连续做很多步
+- **一轮实验到可复现**（`experiment`；7/7 招有现成技能）：要跑实验出结论，结果之后要给别人复现
+- **报告到汇报**（`brief`；4/4 招有现成技能）：研究做完要汇报、答辩，或要出另一种语言的版本
+- **新环境新项目**（`bootstrap`；6/6 招有现成技能）：换了平台或机器（含公司内网），或新建一个项目
 <!-- skill-tree:end -->
 
 概况、连招清单和 `skill-tree.md` 都由 `scripts/skill-tree.py` 生成，不手改。
@@ -101,9 +104,10 @@ description: 一键启动 RnDStack：报技能树概况，查 gstack、pstack �
 
 分支：主线·流程 · 层：T0 入口 · 主要阶段：入口
 
-- 协同：repo-bootstrap（草稿，见本仓库 drafts/repo-bootstrap/SKILL.md），目录按约定建好，start 才能不问就判断阶段
-- 连招“想法到 PR”第 1/13 招：起手；下一招 gstack `/office-hours`
+- 协同：`rndstack:repo-bootstrap`，目录按约定建好，start 才能不问就判断阶段
+- 连招“想法到 PR”第 1/16 招：起手；下一招 gstack `/office-hours`
 - 连招“离开再回来”第 4/4 招：上一招 `rndstack:cloud-setup`；收招
 - 连招“并排出几套方案”第 1/6 招：起手；下一招 `rndstack:assumption-ledger`
-- 连招“放手自动做”第 1/6 招：起手；下一招 `rndstack:assumption-ledger`
+- 连招“放手自动做”第 1/10 招：起手；下一招 `rndstack:assumption-ledger`
+- 连招“新环境新项目”第 6/6 招：上一招 `rndstack:project-memory`；收招
 <!-- skill-links:end -->

@@ -39,6 +39,6 @@ description: 长任务做到阶段节点时，弹一张带图的进展卡片：�
 分支：协作与决策 · 层：T1 被动 · 主要阶段：全程
 
 - 协同：`rndstack:session-log`，卡片上的图存进仓库，会话记录里引用
-- 连招“放手自动做”第 4/6 招：上一招 `rndstack:delegate-verify`；下一招 `rndstack:session-log`
+- 连招“放手自动做”第 8/10 招：上一招 `rndstack:merge-arbiter`；下一招 `rndstack:session-log`
 - 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。
 <!-- skill-links:end -->

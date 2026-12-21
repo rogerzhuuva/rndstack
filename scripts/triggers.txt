@@ -47,3 +47,87 @@ cloud-setup | 新开的云端会话里 gstack 技能不在了
 cloud-setup | 云端推送被拒了，分支显示还没推送
 - | 帮我把这个函数改成异步的
 - | 今天天气怎么样
+scope-guard | 实现到一半发现还得顺便重构隔壁模块，这个要不要一起做
+scope-guard | 活越干越多，已经超出定稿写的范围了
+cost-estimate | 开二十个代理把这批文件都处理一遍，大概要花多少、跑多久
+cost-estimate | 这个批量任务开跑之前先估一下代价，定个止损点
+spike | 先花半小时试试这个库在我们的数据上行不行，只要结论
+spike | 这个接口到底能不能满足要求，读文档看不出来，动手摸一下
+review-triage | 人工审查、/review 和测试各报了一堆问题，合并一下看哪些必须改
+review-triage | 审查意见有四十多条，都要改吗，帮我分个级
+glossary | 文档里一会儿叫设备一会儿叫终端，统一一下叫法
+glossary | 几个代理要分头写同一批材料，先把术语定下来
+change-request | 设计已经定稿了，我想再加两个要求，看看影响多大
+change-request | 定稿之后要改这个接口，需要退回哪个阶段
+risk-register | 这个方案最可能在哪里翻车，列个风险表
+risk-register | 评审时把风险和应对办法都登记下来，谁负责盯
+model-routing | 这个活该用大模型还是小模型
+model-routing | 这个结论很关键，要不要换个模型再验证一遍
+review-panel | 这份方案很重要，多找几个角度各自独立审一遍
+review-panel | 开个评审会，让统计、数据、可复现三个角度分别提意见
+long-run-guard | 你自己跑一晚上，我明早来看，先把什么时候该停定好
+long-run-guard | 这个任务要无人值守跑好几个小时，设好检查点和预算上限
+merge-arbiter | 两个子代理交回来的接口定义对不上，该以哪个为准
+merge-arbiter | 并行做的几份结果放一起互相矛盾，帮我裁决后合并
+research-question | 我想研究一下大模型在代码审查里的作用，帮我收敛成具体问题
+research-question | 这个课题太泛了，说不清到底要回答什么，理一理假设
+baseline-first | 新方法比原来好多少，先搭个最简单的基线对比
+baseline-first | 这个实验没有对照组，补一个公平的基线
+field-test | 下周要带设备去现场测，帮我写测试计划和记录表
+field-test | 仿真里没问题，上真机之前要准备什么
+report-writing | 实验做完了，把结果整理成一份研究报告
+report-writing | 写报告时哪些结论可以说证实了，哪些只能说可能
+bilingual-sync | 这份报告要出一个英文版，保证数字和语气不走样
+bilingual-sync | 中英两版改着改着对不上了，同步一下
+slides-from-report | 根据这份报告做一个十五分钟的汇报幻灯
+slides-from-report | 下周答辩，帮我准备 PPT，每个数字要能对上报告
+prior-work-ledger | 这个项目里哪些是以前的成果、哪些是这次新做的，列个台账
+prior-work-ledger | 写申报书的研究基础之前，先理清继承了哪些代码和数据
+proposal-draft | 帮我写这个课题的申报书
+proposal-draft | 准备立项，把研究内容、指标、进度和预算对起来
+metric-plan | 任务书里这几条考核指标将来怎么证明达到了
+metric-plan | 立项时把每条指标的测试方法和证据文件定下来
+progress-report | 要交年度进展报告了，帮我写
+progress-report | 写阶段报告，先说清楚指标完成到什么程度
+test-report | 这个指标要出一份第三方能复测的测试报告
+test-report | 准备送检，把测试环境、步骤和原始数据写全
+ip-disclosure | 这个方法想申请专利，帮我写技术交底书
+ip-disclosure | 要登记软件著作权，需要准备哪些材料
+milestone-review | 下个月中期检查，先自查一遍指标和证据
+milestone-review | 里程碑快到了，看看离任务书的要求还差什么
+acceptance-pack | 项目要结题验收了，把材料清单和证据理一遍
+acceptance-pack | 验收材料里几份文件的数字对不上，做个一致性核对
+incident-review | 昨天的实验翻车了，复盘一下到底怎么回事
+incident-review | 这次返工了三天，为什么没早点发现，写个复盘
+project-memory | 以后都这样做，记到项目说明里
+project-memory | 项目说明文件写了三百行，代理也不照做，清理一下
+skill-audit | 技能快到上限了，看看哪些半年没用过可以删
+skill-audit | 统计一下每个技能用了几次，清理一遍
+platform-install | 把这套技能装到 WorkBuddy 上
+platform-install | 公司内网的机器上怎么装，装完怎么确认装对了
+repo-bootstrap | 新建一个研究项目，把目录和起始文件建好
+repo-bootstrap | 初始化这个仓库，让它符合约定
+root-cause | 这个 bug 到底怎么回事，别急着改，先找根因
+root-cause | 测试又时好时坏了，定位一下是哪次改动引入的
+release-gate | 准备合并了，交付前把验证证据和回滚办法列出来给我确认
+release-gate | 上线前我要最后把一次关，还有哪些没做的事
+experiment-log | 把这次运行的配置、种子和结果记下来
+experiment-log | 跑了十几次实验，哪次用的什么参数已经记不清了，以后怎么记
+data-provenance | 这份数据是哪来的、怎么划分的，写一张数据卡
+data-provenance | 记录一下数据的版本和每一步处理
+stats-check | 这个提升是真的还是波动，核对一下样本量和置信区间
+stats-check | 比了八个指标只有一个显著，这样报告可以吗
+leakage-check | 测试集准确率高得不正常，查查是不是数据泄漏
+leakage-check | 检查训练集和测试集有没有重叠
+negative-result | 实验没做出效果，该怎么如实写
+negative-result | 试了三周还是不行，要不要停，停了怎么记录
+repro-package | 把这个结果打包成别人能一键复现的样子
+repro-package | 换一台机器重跑结果对不上，做个复现包
+submission-check | 论文要投出去了，投稿前检查一遍格式和声明
+submission-check | 投稿要求里的 AI 使用披露和补充材料都齐了吗
+rebuttal | 审稿意见回来了，帮我逐条写回复
+rebuttal | 写 rebuttal，每条意见对应到改稿的位置
+decision-record | 把为什么选这个方案、否决了哪些方案记下来
+decision-record | 这个决定以后肯定有人问为什么，留个记录
+secrets-hygiene | 提交前扫一下有没有把密钥带进仓库
+secrets-hygiene | 不小心把 token 提交上去了，现在怎么办

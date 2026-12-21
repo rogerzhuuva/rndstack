@@ -393,7 +393,11 @@ def text_tree(t, count):
         "由 `scripts/skill-tree.py` 从 `scripts/skill-tree.txt` 生成，不要手改。用户说“显示技能树”或第一次在这个项目里用 `rndstack:start` 时，把下面这棵树原样输出。",
         "",
     ]
-    return "\n".join(head) + "```text\n" + "\n".join(out) + "\n```\n"
+    tail = ["", "## 连招的招式", "", "走连招时照这里的顺序。带“草稿”的招式照 `drafts/<名>/SKILL.md` 做并说明是草稿；带“灰格”的还没写，照 `scripts/skill-tree.txt` 里它的一句话说明手工做。", ""]
+    for cid, name, when, steps in t.combos:
+        chain = " → ".join(s if s not in t.items or t.items[s]["kind"] == "skill" else f"{s}（{KIND_WORD[t.items[s]['kind']]}）" for s in steps)
+        tail.append(f"- **{name}**（`{cid}`）：{chain}")
+    return "\n".join(head) + "```text\n" + "\n".join(out) + "\n```\n" + "\n".join(tail) + "\n"
 
 
 def start_block(t, count):
@@ -403,14 +407,13 @@ def start_block(t, count):
     rows = [
         f"概况：`RnDStack {count}/{CAP} 个技能（另有草稿 {drafts}、灰格 {slots}），{len(t.combos)} 套连招`",
         "",
-        "连招（`/rndstack:start <标识或名称>` 一句话启动，做法见同目录的 `combos.md`；带“草稿”的招式照 `drafts/<名>/SKILL.md` 做并说明是草稿，"
-        "带“灰格”的还没写，照 `scripts/skill-tree.txt` 里它的一句话说明手工做；标了“未就绪”的，一半或更多招式是灰格）：",
+        "连招（`/rndstack:start <标识或名称>` 一句话启动，做法见同目录的 `combos.md`，每套的招式顺序见同目录 `skill-tree.md` 的“连招的招式”；"
+        "标了“未就绪”的，一半或更多招式是灰格）：",
         "",
     ]
     for cid, name, when, steps in t.combos:
-        chain = " → ".join(s if s not in t.items or t.items[s]["kind"] == "skill" else f"{s}（{KIND_WORD[t.items[s]['kind']]}）" for s in steps)
         flag = "，**未就绪**" if t.not_ready(steps) else ""
-        rows.append(f"- **{name}**（`{cid}`；{t.ready_text(steps)}{flag}），{when}：{chain}")
+        rows.append(f"- **{name}**（`{cid}`；{t.ready_text(steps)}{flag}）：{when}")
     return "\n".join(rows) + "\n"
 
 

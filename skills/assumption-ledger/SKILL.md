@@ -46,8 +46,8 @@ description: 把本来要问用户的事改成带默认值的假设，逐条登�
 
 - 后续：`rndstack:delegate-verify`，交给它假设台账
 - 协同：`rndstack:decision-gate`，台账先把清单缩短，关口上只剩真正要用户选的
-- 协同：risk-register（草稿，见本仓库 drafts/risk-register/SKILL.md），一张记可能发生的坏事，一张记假定为真的事，互相引用
+- 协同：`rndstack:risk-register`，一张记可能发生的坏事，一张记假定为真的事，互相引用
 - 连招“并排出几套方案”第 2/6 招：上一招 `rndstack:start`；下一招 `rndstack:evidence-first`
-- 连招“放手自动做”第 2/6 招：上一招 `rndstack:start`；下一招 `rndstack:delegate-verify`
+- 连招“放手自动做”第 2/10 招：上一招 `rndstack:start`；下一招 `rndstack:cost-estimate`
 - 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。
 <!-- skill-links:end -->
