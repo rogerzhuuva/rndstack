@@ -1,8 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#C15F3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-<style>.ac{fill:#C15F3C;fill-opacity:.22;stroke:none}</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="96" height="96" fill="none" stroke="#C15F3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<style>.ac{fill:url(#clay-glaze) #C15F3C;fill-opacity:.72;stroke:none}</style>
+<defs xmlns="http://www.w3.org/2000/svg">
+  <radialGradient id="clay-glaze" cx="32%" cy="22%" r="82%">
+    <stop stop-color="#ffe4be"/>
+    <stop offset=".48" stop-color="#ecaa7d"/>
+    <stop offset=".85" stop-color="#ce704a"/>
+    <stop offset="1" stop-color="#a94b31"/>
+  </radialGradient>
+  <filter id="raised-ink" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+    <feDropShadow dx=".8" dy="2" stdDeviation="1.1" flood-color="#381f13" flood-opacity=".32" result="shadow"/>
+    <feOffset in="SourceGraphic" dx=".45" dy="1.1" result="edge"/>
+    <feComponentTransfer in="edge" result="side">
+      <feFuncR type="linear" slope=".52" intercept=".25"/>
+      <feFuncG type="linear" slope=".52" intercept=".17"/>
+      <feFuncB type="linear" slope=".52" intercept=".12"/>
+      <feFuncA type="linear" slope=".76"/>
+    </feComponentTransfer>
+    <feOffset in="SourceAlpha" dx=".3" dy=".52" result="inset"/>
+    <feComposite in="SourceAlpha" in2="inset" operator="out" result="rim"/>
+    <feFlood flood-color="#fff4dc" flood-opacity=".48"/>
+    <feComposite in2="rim" operator="in" result="shine"/>
+    <feMerge>
+      <feMergeNode in="shadow"/>
+      <feMergeNode in="side"/>
+      <feMergeNode in="SourceGraphic"/>
+      <feMergeNode in="shine"/>
+    </feMerge>
+  </filter>
+</defs>
+<g filter="url(#raised-ink)">
 <rect class="ac" x="9" y="11" width="33" height="31" rx="3"/>
 <rect x="6" y="7" width="33" height="31" rx="3"/>
 <path d="M11 21l6-6 5 5 4-3 8 7"/>
 <path d="M11 29h4l2 2 4-4"/>
 <path d="M26 30h8"/>
+</g>
 </svg>

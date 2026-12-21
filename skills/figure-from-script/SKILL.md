@@ -40,6 +40,7 @@ description: 成品里给人看的数字、图表和代码输出，一律由脚�
 分支：写作与发表 · 层：T1 被动 · 主要阶段：全程
 
 - 协同：`rndstack:report-to-paper`，论文里的数和图由脚本从结果文件生成，改写时不手抄
-- 连招“报告到投稿”第 3/8 招：上一招 report-writing（灰格，还没写）；下一招 `rndstack:report-to-paper`
+- 连招“报告到投稿”第 3/9 招：上一招 `rndstack:report-writing`；下一招 `rndstack:report-to-paper`
+- 连招“报告到汇报”第 2/4 招：上一招 `rndstack:report-writing`；下一招 `rndstack:slides-from-report`
 - 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。
 <!-- skill-links:end -->

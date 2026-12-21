@@ -73,6 +73,7 @@ gstack 自带的浏览器下载可能被网络策略拦截。安装时加 `--no-
 分支：环境与工具 · 层：T2 主动 · 主要阶段：全程
 
 - 前置：`rndstack:handoff`，交来交接说明（推荐先做，没有就在这里补）
+- 协同：`rndstack:platform-install`，一个管别的平台和内网，一个管云端会话
 - 协同：`rndstack:handoff`，挪到云端时一个管交接，一个管工具在不在
 - 连招“离开再回来”第 3/4 招：上一招 `rndstack:handoff`；下一招 `rndstack:start`
 - 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。

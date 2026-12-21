@@ -48,9 +48,9 @@ description: 评审结束后把设计文档定稿。把评审中接受的全部�
 
 - 前置：`rndstack:decision-gate`，交来用户对待决事项的答复（必须先有）
 - 后续：`rndstack:delegate-verify`，交给它合并后的单一正文
-- 后续：change-request（灰格，还没写），交给它已定稿的设计
-- 连招“想法到 PR”第 6/13 招：上一招 `rndstack:decision-gate`；下一招 pstack `poteto-mode`
-- 连招“定稿后的新要求”第 4/4 招：上一招 `rndstack:decision-gate`；收招
+- 后续：`rndstack:change-request`，交给它已定稿的设计
+- 连招“想法到 PR”第 8/16 招：上一招 `rndstack:decision-gate`；下一招 pstack `poteto-mode`
+- 连招“定稿后的新要求”第 5/5 招：上一招 `rndstack:decision-record`；收招
 - 连招“并排出几套方案”第 6/6 招：上一招 `rndstack:decision-gate`；收招
 - 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。
 <!-- skill-links:end -->

@@ -62,10 +62,12 @@ BRAND = re.compile(r"RnDStack <small>[0-9.]+</small>")  # 介绍页顶栏的版�
 ICONS = ROOT / "docs" / "icons"
 # 每个图标文件必须以这两行开头，保证粗细、圆角、颜色一致（见 docs/icons/README.md）
 ICON_HEAD = (
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" '
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="96" height="96" fill="none" '
     'stroke="#C15F3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">\n'
-    "<style>.ac{fill:#C15F3C;fill-opacity:.22;stroke:none}</style>\n"
+    "<style>.ac{fill:url(#clay-glaze) #C15F3C;fill-opacity:.72;stroke:none}</style>\n"
 )
+EFFECTS = (ROOT / "scripts/icon-effects.svg").read_text(encoding="utf-8").strip()
+RELIEF = '<g filter="url(#raised-ink)">'
 ICON_TAGS = {"path", "circle", "ellipse", "rect", "line", "polyline", "polygon"}
 ICON_ATTRS = {"d", "cx", "cy", "r", "rx", "ry", "x", "y", "width", "height", "x1", "y1", "x2", "y2", "points", "class", "transform"}
 
@@ -85,6 +87,11 @@ def read_icon(skill):
     if not text.startswith(ICON_HEAD) or not text.rstrip().endswith("</svg>"):
         raise Problem(f"{rel}：开头两行要和模板一字不差（48×48、线宽 1.75、圆头），结尾是 </svg>。{how}")
     body = text[len(ICON_HEAD):].rstrip()[: -len("</svg>")].strip()
+    # 独立 SVG 的效果由脚本维护，只有原始线稿参与图形校验。
+    if body.startswith("<defs "):
+        body = body.partition("</defs>")[2].strip()
+    if body.startswith(RELIEF) and body.endswith("</g>"):
+        body = body[len(RELIEF):-4].strip()
     for tag, attrs in re.findall(r"<\s*([a-zA-Z]+)([^>]*)>", body):
         if tag not in ICON_TAGS:
             raise Problem(f"{rel}：只能用 path、circle、ellipse、rect、line、polyline、polygon，不能用 <{tag}>。{how}")
@@ -96,7 +103,7 @@ def read_icon(skill):
     n_ac = body.count('class="ac"')
     if n_ac != 1:
         raise Problem(f"{rel}：要有且只有一个 class=\"ac\" 的点缀色块，现在有 {n_ac} 个。{how}")
-    return " ".join(line.strip() for line in body.splitlines() if line.strip())
+    return body
 
 
 def read_skills():
@@ -393,7 +400,11 @@ def text_tree(t, count):
         "由 `scripts/skill-tree.py` 从 `scripts/skill-tree.txt` 生成，不要手改。用户说“显示技能树”或第一次在这个项目里用 `rndstack:start` 时，把下面这棵树原样输出。",
         "",
     ]
-    return "\n".join(head) + "```text\n" + "\n".join(out) + "\n```\n"
+    tail = ["", "## 连招的招式", "", "走连招时照这里的顺序。带“草稿”的招式照 `drafts/<名>/SKILL.md` 做并说明是草稿；带“灰格”的还没写，照 `scripts/skill-tree.txt` 里它的一句话说明手工做。", ""]
+    for cid, name, when, steps in t.combos:
+        chain = " → ".join(s if s not in t.items or t.items[s]["kind"] == "skill" else f"{s}（{KIND_WORD[t.items[s]['kind']]}）" for s in steps)
+        tail.append(f"- **{name}**（`{cid}`）：{chain}")
+    return "\n".join(head) + "```text\n" + "\n".join(out) + "\n```\n" + "\n".join(tail) + "\n"
 
 
 def start_block(t, count):
@@ -403,14 +414,13 @@ def start_block(t, count):
     rows = [
         f"概况：`RnDStack {count}/{CAP} 个技能（另有草稿 {drafts}、灰格 {slots}），{len(t.combos)} 套连招`",
         "",
-        "连招（`/rndstack:start <标识或名称>` 一句话启动，做法见同目录的 `combos.md`；带“草稿”的招式照 `drafts/<名>/SKILL.md` 做并说明是草稿，"
-        "带“灰格”的还没写，照 `scripts/skill-tree.txt` 里它的一句话说明手工做；标了“未就绪”的，一半或更多招式是灰格）：",
+        "连招（`/rndstack:start <标识或名称>` 一句话启动，做法见同目录的 `combos.md`，每套的招式顺序见同目录 `skill-tree.md` 的“连招的招式”；"
+        "标了“未就绪”的，一半或更多招式是灰格）：",
         "",
     ]
     for cid, name, when, steps in t.combos:
-        chain = " → ".join(s if s not in t.items or t.items[s]["kind"] == "skill" else f"{s}（{KIND_WORD[t.items[s]['kind']]}）" for s in steps)
         flag = "，**未就绪**" if t.not_ready(steps) else ""
-        rows.append(f"- **{name}**（`{cid}`；{t.ready_text(steps)}{flag}），{when}：{chain}")
+        rows.append(f"- **{name}**（`{cid}`；{t.ready_text(steps)}{flag}）：{when}")
     return "\n".join(rows) + "\n"
 
 
@@ -476,7 +486,7 @@ def readme_block(t, count, icons):
         for s in t.skills(branch=bid):
             it = t.items[s]
             out.append(
-                f'| <img src="docs/icons/{s}.svg" width="28" height="28" alt=""> | `/rndstack:{s}` | {bname[bid]} '
+                f'| <img src="docs/icons/{s}.svg" width="56" height="56" alt=""> | `/rndstack:{s}` | {bname[bid]} '
                 f"| {it['tier']} {TIERS[it['tier']]} | {t.stage_label(it['stage'])} | {it['blurb'].replace('|', '&#124;')} |"
             )
     out += ["", "### 连招", "",
@@ -553,7 +563,10 @@ def links_block(t, s):
             "下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。"
         )
     if not rows:
-        rows.append("- 入口技能，不在连招里：它把你送进各个连招。")
+        rows.append(
+            "- 入口技能，不在连招里：它把你送进各个连招。" if it["tier"] == "T0"
+            else "- 不在连招里，也没有登记前置和后续：遇到 description 写的场景时单独使用。"
+        )
     return "\n".join(out + rows) + "\n"
 
 
@@ -589,7 +602,7 @@ def tree_svg(t, count, icons, standalone):
     否则内联进介绍页，颜色跟页面的 CSS 变量走（.tree 的样式）。
     """
     e = html.escape
-    W, LH, PAD = 1020, 34, 18
+    W, LH, PAD = 1020, 50, 18
     LX, T1X, T2X, T2X2, T3X = 32, 222, 410, 604, 798  # 分支名、T1、T2 两栏、T3 的左边
     slots = len(t.skills(kind="slot"))
     drafts = len(t.skills(kind="draft"))
@@ -608,15 +621,15 @@ def tree_svg(t, count, icons, standalone):
     y += 48
     # 入口
     entry = t.skills(tier="T0")
-    body.append(f'<rect class="card" x="{LX - 8}" y="{y}" width="{W - 2 * LX + 16}" height="56" rx="14"/>')
-    body.append(f'<text class="ink serif" x="{LX + 8}" y="{y + 34}" font-size="18">T0 入口</text>')
+    body.append(f'<rect class="card" x="{LX - 8}" y="{y}" width="{W - 2 * LX + 16}" height="76" rx="14"/>')
+    body.append(f'<text class="ink serif" x="{LX + 8}" y="{y + 44}" font-size="18">T0 入口</text>')
     x = T1X
     for s in entry:
-        body.append(f'<svg class="ico" x="{x}" y="{y + 12}" width="32" height="32" viewBox="0 0 48 48">{icons[s]}</svg>')
-        body.append(f'<text class="ink mono" x="{x + 40}" y="{y + 33}" font-size="14">{s}</text>')
-        x += 50 + _width(s, 14) + 24
-    body.append(f'<text class="mute" x="{T2X2}" y="{y + 33}" font-size="13">判断在第几阶段，送进对应的连招</text>')
-    y += 56 + 30
+        body.append(f'<svg class="ico" x="{x}" y="{y + 6}" width="64" height="64" viewBox="0 0 48 48">{icons[s]}</svg>')
+        body.append(f'<text class="ink mono" x="{x + 72}" y="{y + 43}" font-size="14">{s}</text>')
+        x += 82 + _width(s, 14) + 24
+    body.append(f'<text class="mute" x="{T2X2}" y="{y + 43}" font-size="13">判断在第几阶段，送进对应的连招</text>')
+    y += 76 + 30
     for tx, tier in ((T1X, "T1"), (T2X, "T2"), (T3X, "T3")):
         body.append(f'<text class="ink serif" x="{tx}" y="{y}" font-size="16">{tier} {TIERS[tier]}</text>')
         body.append(f'<text class="mute" x="{tx}" y="{y + 20}" font-size="12">{TIER_NOTE[tier]}</text>')
@@ -627,8 +640,9 @@ def tree_svg(t, count, icons, standalone):
         tip = f"<title>{e(s)}（{KIND_WORD.get(it['kind'], '技能')}）：{e(it['blurb'])}</title>"
         if it["kind"] == "skill":
             body.append(f'<a href="{REPO_URL}/{s}/SKILL.md">{tip}')
-            body.append(f'<svg class="ico" x="{cx}" y="{cy - 17}" width="24" height="24" viewBox="0 0 48 48">{icons[s]}</svg>')
-            body.append(f'<text class="ink mono" x="{cx + 30}" y="{cy}" font-size="12">{s}</text></a>')
+            body.append(f'<svg class="ico" x="{cx}" y="{cy - 28}" width="48" height="48" viewBox="0 0 48 48">{icons[s]}</svg>')
+            fit = ' textLength="134" lengthAdjust="spacingAndGlyphs"' if len(s) >= 18 else ""
+            body.append(f'<text class="ink mono" x="{cx + 50}" y="{cy}" font-size="12"{fit}>{s}</text></a>')
         elif it["kind"] == "draft":
             body.append(f'<a href="{DRAFT_URL}/{s}/SKILL.md">{tip}')
             body.append(f'<circle class="slot" cx="{cx + 13}" cy="{cy - 4}" r="7"/>')
@@ -651,7 +665,7 @@ def tree_svg(t, count, icons, standalone):
         body.append(f'<text class="clay mono" x="{LX}" y="{y + 50}" font-size="12">{n_have}/{n_all}</text>')
         for k, line in enumerate(lines):
             body.append(f'<text class="mute" x="{LX}" y="{y + 70 + 16 * k}" font-size="12">{e(line)}</text>')
-        base = y + 30
+        base = y + 38
         for i, s in enumerate(cols[0]):
             cell(s, T1X, base + i * LH)
         for i, s in enumerate(cols[1]):
@@ -671,11 +685,12 @@ def tree_svg(t, count, icons, standalone):
             "<style>.bg{fill:#faf9f5}.ln{fill:none;stroke:#e3dfd3;stroke-width:1.2}.ink{fill:#141413}.mute{fill:#8a887f}"
             ".clay{fill:#c96442}.card{fill:#f0eee6}.slot{fill:none;stroke:#b5b1a5;stroke-width:1.4;stroke-dasharray:3 3}.half{fill:#c96442;fill-opacity:.55}"
             ".ico{fill:none;stroke:#141413;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}"
-            ".ico .ac{fill:#c96442;fill-opacity:.24;stroke:none}.serif{font-family:'Iowan Old Style',Palatino,'Songti SC','Noto Serif CJK SC',Georgia,serif}"
+            ".ico .ac{fill:url(#clay-glaze) #c96442;fill-opacity:.72;stroke:none}.serif{font-family:'Iowan Old Style',Palatino,'Songti SC','Noto Serif CJK SC',Georgia,serif}"
             ".mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}"
             "@media (prefers-color-scheme: dark){.bg{fill:#262624}.ln{stroke:#3d3c38}.ink{fill:#f5f4ed}.mute{fill:#8f8d85}"
-            ".clay{fill:#d97757}.card{fill:#30302e}.slot{stroke:#6b6a64}.half{fill:#d97757}.ico{stroke:#f5f4ed}.ico .ac{fill:#d97757}}</style>"
+            ".clay{fill:#d97757}.card{fill:#30302e}.slot{stroke:#6b6a64}.half{fill:#d97757}.ico{stroke:#f5f4ed}}</style>"
         )
+        out.append(EFFECTS)
         out.append(f'<rect class="bg" width="{W}" height="{H}" rx="18"/>')
     else:
         out.append(f'<svg class="tree" viewBox="0 0 {W} {H}" role="img" aria-label="RnDStack 技能树，{count}/{CAP} 个技能，{drafts} 个草稿，{slots} 个灰格">')
@@ -776,7 +791,8 @@ def main(argv):
     try:
         names = read_skills()
         tree = read_tree(names, read_external())
-        icons = {n: read_icon(n) for n in names}
+        drawings = {n: read_icon(n) for n in names}
+        icons = {n: RELIEF + " ".join(body.splitlines()) + "</g>" for n, body in drawings.items()}
         strays = sorted(f.stem for f in ICONS.glob("*.svg") if f.stem not in icons)
         if strays:
             raise Problem(f"docs/icons 里这些图标没有对应的技能：{'、'.join(strays)}。技能删掉或改名时图标跟着删或改名")
@@ -786,6 +802,8 @@ def main(argv):
             print(f"技能树：{count}/{CAP}，接近上限。再加之前先合并或替换。", file=sys.stderr)
 
         outputs = {}  # 相对路径 -> 新内容
+        for name, drawing in drawings.items():
+            outputs[f"docs/icons/{name}.svg"] = f"{ICON_HEAD}{EFFECTS}\n{RELIEF}\n{drawing}\n</g>\n</svg>\n"
         outputs["docs/skill-tree.svg"] = tree_svg(tree, count, icons, True)
 
         def edit(rel, fn):
@@ -795,6 +813,7 @@ def main(argv):
                 cur = path.read_text(encoding="utf-8") if path.is_file() else ""
             outputs[rel] = fn(cur)
 
+        edit("docs/index.html", lambda s: put(s, marker("relief", "效果改 scripts/icon-effects.svg"), EFFECTS + "\n", "docs/index.html"))
         edit("README.md", lambda s: put(s, TREE, readme_block(tree, count, icons), "README.md"))
         edit("docs/index.html", lambda s: fill_slots(put(s, TREE, html_block(tree, count, icons), "docs/index.html"), icons, "docs/index.html"))
         edit("skills/start/SKILL.md", lambda s: put(s, TREE, start_block(tree, count), "skills/start/SKILL.md"))

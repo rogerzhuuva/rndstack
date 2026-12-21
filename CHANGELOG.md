@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.17.0
+
+用户决定：42 个草稿全部装成正式技能，在真实工作里边用边补出处。现在是 61/66 个技能，没有草稿和灰格。
+
+- `drafts/` 下的 42 个草稿移到 `skills/`，随插件和 `scripts/install.sh` 安装。每个开头有一行“未经实战”，规则的来源仍是外部资料；`distill` 写明这是一次性的决定，新增技能照旧要实战出处，以及这类技能用过之后怎样补出处、去掉标记。
+- 每个新技能画了图标，在 `scripts/triggers.txt` 补了两句触发句（共 127 句）。和上游的分工对照表移到 `docs/upstream-split.md`。
+- 技能树要求每个技能都在某套连招里：`mainline`、`paper`、`project`、`revise`、`autopilot` 各加了几招，新增三套连招 `experiment`（一轮实验到可复现）、`brief`（报告到汇报）、`bootstrap`（新环境新项目），共 12 套。
+- start：连招多了以后正文超过 12000 字节的上限，概况下面只留每套连招的名称和起手条件，招式顺序移到同目录 `skill-tree.md` 的“连招的招式”。
+- 并入 PR 13：技能图标保留原线稿和赭橙点缀，增加浅浮雕效果。介绍页、技能树和 README 表格的图标尺寸翻倍。新画的图标按同一模板，效果由 `scripts/icon-effects.svg` 统一加。
+- 61 个技能的描述都会常驻上下文，离上限 66 只差 5 个。之后先用 `skill-audit` 按用量删并，再加新的。
+
+## 0.16.0
+
+两件事：剩下的灰格全部写出第一版草稿；整套东西能装进没有外网的公司内网。来源都是用户要求，不是返工或意外，所以技能正文只加了指路的句子，新做法放在草稿、脚本和说明里。
+
+- **30 个灰格写成草稿**，放在 `drafts/<名>/SKILL.md`，不随插件安装：scope-guard、cost-estimate、spike、review-triage、glossary、change-request、risk-register、model-routing、review-panel、long-run-guard、merge-arbiter、research-question、baseline-first、field-test、report-writing、bilingual-sync、slides-from-report、prior-work-ledger、proposal-draft、metric-plan、progress-report、test-report、ip-disclosure、milestone-review、acceptance-pack、incident-review、project-memory、skill-audit、platform-install、repo-bootstrap。现在是 19 个技能、42 个草稿、0 个灰格。每条规则注明外部来源；写之前对照上游备份的技能清单，有重叠的在开头写了“和上游的分工”，对照表在 `drafts/README.md`。引用凭记忆写，没能逐条核对原文；转正仍按 distill，要有实战出处。
+- 技能树补了这批草稿之间的前置和协同关系（7 条 `needs`、8 条 `synergy`）。“立项到验收”“出错到规则”等连招不再在灰格处断开。
+- **内网部署**：`scripts/offline-bundle.sh` 在能上网的机器上把 rndstack、pstack、gstack 打成一个离线包（`--gstack-deps` 连 gstack 的依赖和 bun 一起带上）；包里的 `install.sh`（`scripts/offline-install.sh`）在内网机器上不联网地装好三者，把 rndstack、pstack 当本地插件市场加进 Claude Code，可同时装到别的平台的技能目录，并关掉 gstack 的自动升级、更新检查和遥测。步骤和另一条路（内部 git 镜像）见 `docs/intranet.md`。
+- 自动更新加内网模式：存在 `~/.claude/rndstack/offline` 或设了 `RNDSTACK_OFFLINE=1` 时不联网，只记一行。start 读到后照报并换修法。
+- `AGENTS.md` 新增“内网或没有外网时”：查文献、读线上源码、跨模型验证、升级、浏览器、推送、云端会话在内网里各换成什么做法。
+- 新增 `scripts/test-offline.sh`（CI 里跑，用假的上游，不联网）。另在断开网络的 Linux x86_64 容器里用真实的离线包实测过安装；macOS、Windows 和真实内网没有测。
+- 修正：不在连招里、也没有前置后续的技能，末尾“在技能树里的位置”原来一律写成“入口技能”，现在只有 T0 这样写。
+
 ## 0.15.3
 
 - delegate-verify：新增参考文件 `parallel-writing.md`，几个代理分头把一份长材料写成条目再合并时用：覆盖范围写成可由程序核对的清单，重名和不同叫法由主持方用重定向表集中处理，落空的引用算检查失败。来源：意外（一本书分六段写成四百多个词条，合并时四个词条重名、一百多处引用因叫法不同落空，而每份报告都写着全部覆盖）。
