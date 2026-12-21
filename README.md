@@ -72,6 +72,10 @@ Claude Code 插件版会自动更新：会话开始时在后台更新 rndstack �
 - 技能里的 `~/.claude/...` 路径、`claude plugin ...` 命令是 Claude Code 上的做法，`start` 检查前提时会按平台换成等效做法；pstack 在别的平台上记为"不适用"，不算缺项。
 - 以上平台的安装方法都是读官方文档或源码说明写的，没有在 WorkBuddy、DeepSeek Harness 上实际装过；装不上请开 issue。
 
+### 公司内网
+
+内网机器访问不了 GitHub 时，在能上网的机器上运行 `sh scripts/offline-bundle.sh --gstack-deps <输出目录>` 打一个离线包，带进内网解开后运行 `sh rndstack-offline/install.sh`。它装上 rndstack、pstack、gstack 三者并关掉联网的自动更新，全程不访问网络。内网有代码托管时也可以改用内部 git 镜像。步骤、限制和验证到什么程度见 [docs/intranet.md](docs/intranet.md)；哪些做法在内网要换一种，见 `AGENTS.md` 的“内网或没有外网时”。
+
 ### 上游备份
 
 gstack 或 pstack 的原址万一取不到（仓库删了、改成私有），本仓库的发布 [`upstream-backup`](https://github.com/rogerzhuuva/rndstack/releases/tag/upstream-backup) 里有两者的备份包，每周由 CI 跟上游同步，`SOURCES.txt` 记着对应的上游提交和版本。默认仍从原址装，备份只作后备，用法见 `AGENTS.md` 的"上游备份"。两个上游都是 MIT 许可证，包内保留了原许可证和出处。
@@ -81,9 +85,9 @@ gstack 或 pstack 的原址万一取不到（仓库删了、改成私有），�
 装好以后输入 `/rndstack:start`（其它平台是 `/rndstack-start`）：它显示下面这棵技能树，检查 gstack 和 pstack 是否就绪，判断项目在哪个阶段、在哪套连招的第几招，然后直接进入该阶段的技能。要直接走某一套连招，在后面加上它的标识，比如 `/rndstack:start paper`（连招列表见下）。
 
 <!-- skill-tree:start（由 scripts/skill-tree.py 生成，不要手改；分组改 scripts/skill-tree.txt） -->
-当前 **19/66** 个技能，另有 12 个草稿和 30 个灰格。灰格是规划好、还没写的技能；草稿是照外部资料先写好的一版，放在 `drafts/`，不随插件安装，等真实项目里用过、有了出处再转正（规则见 `skills/distill/SKILL.md`）。每一行是一个分支，每一列是一层：T1 被动（各阶段常驻）、T2 主动（要一个阶段产物）、T3 进阶（要前一招的产物）。虚线圈是灰格，半亮的是草稿。
+当前 **19/66** 个技能，另有 42 个草稿和 0 个灰格。灰格是规划好、还没写的技能；草稿是照外部资料先写好的一版，放在 `drafts/`，不随插件安装，等真实项目里用过、有了出处再转正（规则见 `skills/distill/SKILL.md`）。每一行是一个分支，每一列是一层：T1 被动（各阶段常驻）、T2 主动（要一个阶段产物）、T3 进阶（要前一招的产物）。虚线圈是灰格，半亮的是草稿。
 
-<img src="docs/skill-tree.svg" width="100%" alt="RnDStack 技能树，19/66 个技能，30 个灰格">
+<img src="docs/skill-tree.svg" width="100%" alt="RnDStack 技能树，19/66 个技能，0 个灰格">
 
 <details><summary>文字版（Mermaid，粗箭头是硬前置）</summary>
 
@@ -94,71 +98,71 @@ flowchart LR
   b_main --> s_start(["T0 start"])
   b_main --> s_flow(["T0 flow"])
   b_main --> s_evidence_first(["T1 evidence-first"])
-  b_main -.- s_scope_guard["T1 scope-guard"]:::slot
-  b_main -.- s_cost_estimate["T1 cost-estimate"]:::slot
-  b_main -.- s_spike["T2 spike"]:::slot
+  b_main -.- s_scope_guard["T1 scope-guard"]:::draft
+  b_main -.- s_cost_estimate["T1 cost-estimate"]:::draft
+  b_main -.- s_spike["T2 spike"]:::draft
   b_main --> s_consolidate_spec(["T2 consolidate-spec"])
   b_main -.- s_root_cause["T2 root-cause"]:::draft
-  b_main -.- s_review_triage["T2 review-triage"]:::slot
+  b_main -.- s_review_triage["T2 review-triage"]:::draft
   b_main -.- s_release_gate["T3 release-gate"]:::draft
   root --> b_collab["协作与决策"]
   b_collab --> s_decision_gate(["T1 decision-gate"])
   b_collab --> s_assumption_ledger(["T1 assumption-ledger"])
   b_collab --> s_progress_card(["T1 progress-card"])
-  b_collab -.- s_glossary["T1 glossary"]:::slot
+  b_collab -.- s_glossary["T1 glossary"]:::draft
   b_collab --> s_handoff(["T2 handoff"])
-  b_collab -.- s_change_request["T2 change-request"]:::slot
-  b_collab -.- s_risk_register["T2 risk-register"]:::slot
+  b_collab -.- s_change_request["T2 change-request"]:::draft
+  b_collab -.- s_risk_register["T2 risk-register"]:::draft
   root --> b_agents["代理编排"]
-  b_agents -.- s_model_routing["T1 model-routing"]:::slot
+  b_agents -.- s_model_routing["T1 model-routing"]:::draft
   b_agents --> s_delegate_verify(["T2 delegate-verify"])
-  b_agents -.- s_review_panel["T2 review-panel"]:::slot
-  b_agents -.- s_long_run_guard["T2 long-run-guard"]:::slot
-  b_agents -.- s_merge_arbiter["T3 merge-arbiter"]:::slot
+  b_agents -.- s_review_panel["T2 review-panel"]:::draft
+  b_agents -.- s_long_run_guard["T2 long-run-guard"]:::draft
+  b_agents -.- s_merge_arbiter["T3 merge-arbiter"]:::draft
   root --> b_research["研究方法"]
   b_research -.- s_experiment_log["T1 experiment-log"]:::draft
   b_research -.- s_data_provenance["T1 data-provenance"]:::draft
-  b_research -.- s_research_question["T2 research-question"]:::slot
+  b_research -.- s_research_question["T2 research-question"]:::draft
   b_research --> s_literature_scan(["T2 literature-scan"])
-  b_research -.- s_baseline_first["T2 baseline-first"]:::slot
+  b_research -.- s_baseline_first["T2 baseline-first"]:::draft
   b_research --> s_doubt_to_experiment(["T2 doubt-to-experiment"])
   b_research --> s_verification_gate(["T2 verification-gate"])
   b_research -.- s_stats_check["T2 stats-check"]:::draft
   b_research -.- s_leakage_check["T2 leakage-check"]:::draft
-  b_research -.- s_field_test["T2 field-test"]:::slot
+  b_research -.- s_field_test["T2 field-test"]:::draft
   b_research -.- s_negative_result["T3 negative-result"]:::draft
   b_research -.- s_repro_package["T3 repro-package"]:::draft
   root --> b_writing["写作与发表"]
   b_writing --> s_figure_from_script(["T1 figure-from-script"])
-  b_writing -.- s_report_writing["T2 report-writing"]:::slot
-  b_writing -.- s_bilingual_sync["T2 bilingual-sync"]:::slot
+  b_writing -.- s_report_writing["T2 report-writing"]:::draft
+  b_writing -.- s_bilingual_sync["T2 bilingual-sync"]:::draft
   b_writing --> s_report_to_paper(["T3 report-to-paper"])
   b_writing --> s_latex_report(["T3 latex-report"])
-  b_writing -.- s_slides_from_report["T3 slides-from-report"]:::slot
+  b_writing -.- s_slides_from_report["T3 slides-from-report"]:::draft
   b_writing -.- s_submission_check["T3 submission-check"]:::draft
   b_writing -.- s_rebuttal["T3 rebuttal"]:::draft
   root --> b_project["科研项目"]
-  b_project -.- s_prior_work_ledger["T1 prior-work-ledger"]:::slot
-  b_project -.- s_proposal_draft["T2 proposal-draft"]:::slot
-  b_project -.- s_metric_plan["T2 metric-plan"]:::slot
+  b_project -.- s_prior_work_ledger["T1 prior-work-ledger"]:::draft
+  b_project -.- s_proposal_draft["T2 proposal-draft"]:::draft
+  b_project -.- s_metric_plan["T2 metric-plan"]:::draft
   b_project --> s_research_doc_review(["T2 research-doc-review"])
-  b_project -.- s_progress_report["T2 progress-report"]:::slot
-  b_project -.- s_test_report["T2 test-report"]:::slot
-  b_project -.- s_ip_disclosure["T2 ip-disclosure"]:::slot
-  b_project -.- s_milestone_review["T3 milestone-review"]:::slot
-  b_project -.- s_acceptance_pack["T3 acceptance-pack"]:::slot
+  b_project -.- s_progress_report["T2 progress-report"]:::draft
+  b_project -.- s_test_report["T2 test-report"]:::draft
+  b_project -.- s_ip_disclosure["T2 ip-disclosure"]:::draft
+  b_project -.- s_milestone_review["T3 milestone-review"]:::draft
+  b_project -.- s_acceptance_pack["T3 acceptance-pack"]:::draft
   root --> b_memory["沉淀与记忆"]
   b_memory --> s_session_log(["T1 session-log"])
   b_memory -.- s_decision_record["T1 decision-record"]:::draft
-  b_memory -.- s_incident_review["T2 incident-review"]:::slot
-  b_memory -.- s_project_memory["T2 project-memory"]:::slot
+  b_memory -.- s_incident_review["T2 incident-review"]:::draft
+  b_memory -.- s_project_memory["T2 project-memory"]:::draft
   b_memory --> s_distill(["T3 distill"])
-  b_memory -.- s_skill_audit["T3 skill-audit"]:::slot
+  b_memory -.- s_skill_audit["T3 skill-audit"]:::draft
   root --> b_env["环境与工具"]
   b_env -.- s_secrets_hygiene["T1 secrets-hygiene"]:::draft
   b_env --> s_cloud_setup(["T2 cloud-setup"])
-  b_env -.- s_platform_install["T2 platform-install"]:::slot
-  b_env -.- s_repo_bootstrap["T2 repo-bootstrap"]:::slot
+  b_env -.- s_platform_install["T2 platform-install"]:::draft
+  b_env -.- s_repo_bootstrap["T2 repo-bootstrap"]:::draft
   s_evidence_first --> s_decision_gate
   s_decision_gate ==> s_consolidate_spec
   s_consolidate_spec --> s_delegate_verify
@@ -191,6 +195,13 @@ flowchart LR
   s_session_log ==> s_skill_audit
   s_consolidate_spec ==> s_change_request
   s_assumption_ledger --> s_delegate_verify
+  s_cost_estimate --> s_long_run_guard
+  s_research_question --> s_proposal_draft
+  s_prior_work_ledger --> s_proposal_draft
+  s_glossary --> s_bilingual_sync
+  s_field_test --> s_test_report
+  s_review_panel --> s_review_triage
+  s_prior_work_ledger --> s_ip_disclosure
   classDef slot stroke-dasharray: 4 3,color:#8a887f
   classDef draft stroke-dasharray: 4 3,fill:#f3e3d9
 ```
@@ -225,13 +236,13 @@ flowchart LR
 
 | 连招 | 标识 | 什么时候起手 | 就绪 | 招式 |
 |---|---|---|---|---|
-| 想法到 PR | `mainline` | 新功能、新项目 | 11/13 | `start` → gstack `/office-hours` → `evidence-first` → gstack `/autoplan` → `decision-gate` → `consolidate-spec` → pstack `poteto-mode` → `delegate-verify` → gstack `/review` → review-triage（灰格） → release-gate（草稿） → gstack `/gstack-ship` → `distill` |
+| 想法到 PR | `mainline` | 新功能、新项目 | 11/13 | `start` → gstack `/office-hours` → `evidence-first` → gstack `/autoplan` → `decision-gate` → `consolidate-spec` → pstack `poteto-mode` → `delegate-verify` → gstack `/review` → review-triage（草稿） → release-gate（草稿） → gstack `/gstack-ship` → `distill` |
 | 离开再回来 | `relay` | 用户要离开、电脑会离线、挪到云端 | 4/4 | `session-log` → `handoff` → `cloud-setup` → `start` |
-| 用实验回答质疑 | `doubt` | 有人质疑算法、阈值、数字 | 3/6 | `doubt-to-experiment` → baseline-first（灰格） → experiment-log（草稿） → stats-check（草稿） → `verification-gate` → `decision-gate` |
-| 报告到投稿 | `paper` | 研究做完要发表 | 5/8 | `literature-scan` → report-writing（灰格） → `figure-from-script` → `report-to-paper` → `research-doc-review` → `latex-report` → submission-check（草稿） → rebuttal（草稿） |
-| 立项到验收 | `project` | 申报或承接科研项目 | 0/7，未就绪 | research-question（灰格） → proposal-draft（灰格） → metric-plan（灰格） → progress-report（灰格） → milestone-review（灰格） → test-report（灰格） → acceptance-pack（灰格） |
-| 定稿后的新要求 | `revise` | 已有定稿，用户又提一批要求 | 2/4，未就绪 | change-request（灰格） → review-panel（灰格） → `decision-gate` → `consolidate-spec` |
-| 出错到规则 | `incident` | 故障、实验翻车、返工 | 1/4，未就绪 | root-cause（草稿） → incident-review（灰格） → `distill` → skill-audit（灰格） |
+| 用实验回答质疑 | `doubt` | 有人质疑算法、阈值、数字 | 3/6 | `doubt-to-experiment` → baseline-first（草稿） → experiment-log（草稿） → stats-check（草稿） → `verification-gate` → `decision-gate` |
+| 报告到投稿 | `paper` | 研究做完要发表 | 5/8 | `literature-scan` → report-writing（草稿） → `figure-from-script` → `report-to-paper` → `research-doc-review` → `latex-report` → submission-check（草稿） → rebuttal（草稿） |
+| 立项到验收 | `project` | 申报或承接科研项目 | 0/7 | research-question（草稿） → proposal-draft（草稿） → metric-plan（草稿） → progress-report（草稿） → milestone-review（草稿） → test-report（草稿） → acceptance-pack（草稿） |
+| 定稿后的新要求 | `revise` | 已有定稿，用户又提一批要求 | 2/4 | change-request（草稿） → review-panel（草稿） → `decision-gate` → `consolidate-spec` |
+| 出错到规则 | `incident` | 故障、实验翻车、返工 | 1/4 | root-cause（草稿） → incident-review（草稿） → `distill` → skill-audit（草稿） |
 | 并排出几套方案 | `options` | 用户要几套完整方案并排比较，或要求少做选择、自动执行 | 6/6 | `start` → `assumption-ledger` → `evidence-first` → `delegate-verify` → `decision-gate` → `consolidate-spec` |
 | 放手自动做 | `autopilot` | 用户说全部自动执行、不用问，一次要连续做很多步 | 6/6 | `start` → `assumption-ledger` → `delegate-verify` → `progress-card` → `session-log` → `distill` |
 
@@ -249,60 +260,60 @@ flowchart LR
 | 8 沉淀 | pstack reflect；gstack /retro | `distill` |
 | 全程 | pstack show-me-your-work、recall、ketchup | `assumption-ledger`、`progress-card`、`handoff`、`figure-from-script`、`session-log`、`cloud-setup` |
 
-<details><summary>12 个草稿</summary>
+<details><summary>42 个草稿</summary>
 
 | 草稿 | 分支 | 层 | 主要阶段 | 做什么 |
 |---|---|---|---|---|
+| [scope-guard](drafts/scope-guard/SKILL.md) | 主线·流程 | T1 | 5 实现 | 实现中发现范围在长时，停下来记账并留给关口 |
+| [cost-estimate](drafts/cost-estimate/SKILL.md) | 主线·流程 | T1 | 全程 | 重操作前估时间和用量，定止损点 |
+| [spike](drafts/spike/SKILL.md) | 主线·流程 | T2 | 2 事实核对 | 限时预研：只回答一个问题，交结论不交代码 |
 | [root-cause](drafts/root-cause/SKILL.md) | 主线·流程 | T2 | 5 实现 | 排障：复现、缩小、二分、找到根因再修 |
+| [review-triage](drafts/review-triage/SKILL.md) | 主线·流程 | T2 | 6 检查 | 多个审查来源的发现去重、分级、定谁修 |
 | [release-gate](drafts/release-gate/SKILL.md) | 主线·流程 | T3 | 7 交付 | 交付前的人工关口：写明验证证据、没做的事、回滚办法 |
+| [glossary](drafts/glossary/SKILL.md) | 协作与决策 | T1 | 全程 | 术语表：多份文件、多个代理用同一套叫法 |
+| [change-request](drafts/change-request/SKILL.md) | 协作与决策 | T2 | 3 评审 | 定稿后中途改需求：评估影响，判断退回哪个阶段 |
+| [risk-register](drafts/risk-register/SKILL.md) | 协作与决策 | T2 | 3 评审 | 风险登记，写明触发条件和应对 |
+| [model-routing](drafts/model-routing/SKILL.md) | 代理编排 | T1 | 全程 | 什么活用什么模型，什么时候要换模型交叉验证 |
+| [review-panel](drafts/review-panel/SKILL.md) | 代理编排 | T2 | 3 评审 | 按角度并行评审、各存一份、主持方裁决 |
+| [long-run-guard](drafts/long-run-guard/SKILL.md) | 代理编排 | T2 | 全程 | 无人值守的长时间运行：检查点、预算上限、止损条件 |
+| [merge-arbiter](drafts/merge-arbiter/SKILL.md) | 代理编排 | T3 | 5 实现 | 并行产出在内容上冲突时怎样裁决和合并 |
 | [experiment-log](drafts/experiment-log/SKILL.md) | 研究方法 | T1 | 全程 | 每次运行记配置、种子、数据版本、结果和结论，失败也记 |
 | [data-provenance](drafts/data-provenance/SKILL.md) | 研究方法 | T1 | 全程 | 数据来源、版本、划分和处理步骤写成数据卡 |
+| [research-question](drafts/research-question/SKILL.md) | 研究方法 | T2 | 1 定题 | 把模糊课题收敛成可检验的问题和假设树，写明不研究什么 |
+| [baseline-first](drafts/baseline-first/SKILL.md) | 研究方法 | T2 | 3 评审 | 先立最简单的基线和对照，再谈改进 |
 | [stats-check](drafts/stats-check/SKILL.md) | 研究方法 | T2 | 6 检查 | 样本量、置信区间、多重比较、效应量的核对 |
 | [leakage-check](drafts/leakage-check/SKILL.md) | 研究方法 | T2 | 6 检查 | 评测集泄漏、数据污染、训练测试重叠的排查 |
+| [field-test](drafts/field-test/SKILL.md) | 研究方法 | T2 | 6 检查 | 实物或现场测试的计划、记录，以及仿真与实测的差距 |
 | [negative-result](drafts/negative-result/SKILL.md) | 研究方法 | T3 | 8 沉淀 | 负结果如实记录，按预先写好的停止规则收手 |
 | [repro-package](drafts/repro-package/SKILL.md) | 研究方法 | T3 | 7 交付 | 复现包：环境锁定、一键重跑、结果比对 |
+| [report-writing](drafts/report-writing/SKILL.md) | 写作与发表 | T2 | 7 交付 | 研究报告的写法：结论分级、限定语、证据链 |
+| [bilingual-sync](drafts/bilingual-sync/SKILL.md) | 写作与发表 | T2 | 7 交付 | 中英两版对照维护，不改数字和限定语 |
+| [slides-from-report](drafts/slides-from-report/SKILL.md) | 写作与发表 | T3 | 7 交付 | 汇报或答辩幻灯，每个数字指回报告 |
 | [submission-check](drafts/submission-check/SKILL.md) | 写作与发表 | T3 | 7 交付 | 投稿前检查：格式、声明、AI 参与披露、补充材料 |
 | [rebuttal](drafts/rebuttal/SKILL.md) | 写作与发表 | T3 | 7 交付 | 审稿意见逐条回复，改稿位置一一对应 |
+| [prior-work-ledger](drafts/prior-work-ledger/SKILL.md) | 科研项目 | T1 | 全程 | 前期成果台账：哪些是继承的、出处在哪 |
+| [proposal-draft](drafts/proposal-draft/SKILL.md) | 科研项目 | T2 | 1 定题 | 申报书、立项书：指标可测，技术路线、进度、预算互相对得上 |
+| [metric-plan](drafts/metric-plan/SKILL.md) | 科研项目 | T2 | 1 定题 | 考核指标、测试方法、证据文件的对照表，立项时就定 |
+| [progress-report](drafts/progress-report/SKILL.md) | 科研项目 | T2 | 6 检查 | 阶段报告：先写完成度和证据，再写计划 |
+| [test-report](drafts/test-report/SKILL.md) | 科研项目 | T2 | 6 检查 | 第三方能照着复测的测试报告 |
+| [ip-disclosure](drafts/ip-disclosure/SKILL.md) | 科研项目 | T2 | 4 定稿 | 专利交底书、软著材料：从创新点出发写保护范围 |
+| [milestone-review](drafts/milestone-review/SKILL.md) | 科研项目 | T3 | 6 检查 | 中期检查：逐条对指标和证据，提前暴露缺口 |
+| [acceptance-pack](drafts/acceptance-pack/SKILL.md) | 科研项目 | T3 | 7 交付 | 结题验收材料包，跨文件一致性核对 |
 | [decision-record](drafts/decision-record/SKILL.md) | 沉淀与记忆 | T1 | 全程 | 决策记录：为什么这样定、否决了什么 |
+| [incident-review](drafts/incident-review/SKILL.md) | 沉淀与记忆 | T2 | 8 沉淀 | 事故复盘，产出交给 distill |
+| [project-memory](drafts/project-memory/SKILL.md) | 沉淀与记忆 | T2 | 全程 | 长期记忆和项目说明文件写什么、何时清理 |
+| [skill-audit](drafts/skill-audit/SKILL.md) | 沉淀与记忆 | T3 | 8 沉淀 | 按会话记录统计技能用量，落实“半年没用就删” |
 | [secrets-hygiene](drafts/secrets-hygiene/SKILL.md) | 环境与工具 | T1 | 全程 | 秘密和内部地址不进仓库：提交前扫描，泄漏后怎么办 |
+| [platform-install](drafts/platform-install/SKILL.md) | 环境与工具 | T2 | 全程 | 在 WorkBuddy、DeepSeek Harness 等平台上安装并自检 |
+| [repo-bootstrap](drafts/repo-bootstrap/SKILL.md) | 环境与工具 | T2 | 1 定题 | 新项目按约定建目录，让 start 能判断阶段 |
 
 </details>
 
 
-<details><summary>30 个灰格</summary>
+<details><summary>0 个灰格</summary>
 
 | 灰格 | 分支 | 层 | 主要阶段 | 打算做什么 |
 |---|---|---|---|---|
-| scope-guard | 主线·流程 | T1 | 5 实现 | 实现中发现范围在长时，停下来记账并留给关口 |
-| cost-estimate | 主线·流程 | T1 | 全程 | 重操作前估时间和用量，定止损点 |
-| spike | 主线·流程 | T2 | 2 事实核对 | 限时预研：只回答一个问题，交结论不交代码 |
-| review-triage | 主线·流程 | T2 | 6 检查 | 多个审查来源的发现去重、分级、定谁修 |
-| glossary | 协作与决策 | T1 | 全程 | 术语表：多份文件、多个代理用同一套叫法 |
-| change-request | 协作与决策 | T2 | 3 评审 | 定稿后中途改需求：评估影响，判断退回哪个阶段 |
-| risk-register | 协作与决策 | T2 | 3 评审 | 风险登记，写明触发条件和应对 |
-| model-routing | 代理编排 | T1 | 全程 | 什么活用什么模型，什么时候要换模型交叉验证 |
-| review-panel | 代理编排 | T2 | 3 评审 | 按角度并行评审、各存一份、主持方裁决 |
-| long-run-guard | 代理编排 | T2 | 全程 | 无人值守的长时间运行：检查点、预算上限、止损条件 |
-| merge-arbiter | 代理编排 | T3 | 5 实现 | 并行产出在内容上冲突时怎样裁决和合并 |
-| research-question | 研究方法 | T2 | 1 定题 | 把模糊课题收敛成可检验的问题和假设树，写明不研究什么 |
-| baseline-first | 研究方法 | T2 | 3 评审 | 先立最简单的基线和对照，再谈改进 |
-| field-test | 研究方法 | T2 | 6 检查 | 实物或现场测试的计划、记录，以及仿真与实测的差距 |
-| report-writing | 写作与发表 | T2 | 7 交付 | 研究报告的写法：结论分级、限定语、证据链 |
-| bilingual-sync | 写作与发表 | T2 | 7 交付 | 中英两版对照维护，不改数字和限定语 |
-| slides-from-report | 写作与发表 | T3 | 7 交付 | 汇报或答辩幻灯，每个数字指回报告 |
-| prior-work-ledger | 科研项目 | T1 | 全程 | 前期成果台账：哪些是继承的、出处在哪 |
-| proposal-draft | 科研项目 | T2 | 1 定题 | 申报书、立项书：指标可测，技术路线、进度、预算互相对得上 |
-| metric-plan | 科研项目 | T2 | 1 定题 | 考核指标、测试方法、证据文件的对照表，立项时就定 |
-| progress-report | 科研项目 | T2 | 6 检查 | 阶段报告：先写完成度和证据，再写计划 |
-| test-report | 科研项目 | T2 | 6 检查 | 第三方能照着复测的测试报告 |
-| ip-disclosure | 科研项目 | T2 | 4 定稿 | 专利交底书、软著材料：从创新点出发写保护范围 |
-| milestone-review | 科研项目 | T3 | 6 检查 | 中期检查：逐条对指标和证据，提前暴露缺口 |
-| acceptance-pack | 科研项目 | T3 | 7 交付 | 结题验收材料包，跨文件一致性核对 |
-| incident-review | 沉淀与记忆 | T2 | 8 沉淀 | 事故复盘，产出交给 distill |
-| project-memory | 沉淀与记忆 | T2 | 全程 | 长期记忆和项目说明文件写什么、何时清理 |
-| skill-audit | 沉淀与记忆 | T3 | 8 沉淀 | 按会话记录统计技能用量，落实“半年没用就删” |
-| platform-install | 环境与工具 | T2 | 全程 | 在 WorkBuddy、DeepSeek Harness 等平台上安装并自检 |
-| repo-bootstrap | 环境与工具 | T2 | 1 定题 | 新项目按约定建目录，让 start 能判断阶段 |
 
 </details>
 <!-- skill-tree:end -->

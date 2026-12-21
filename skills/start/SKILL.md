@@ -20,17 +20,17 @@ description: 一键启动 RnDStack：报技能树概况，查 gstack、pstack �
 把下面“概况”那一行原样告诉用户，不输出整棵树。用户说“显示技能树”，或这个项目里还没有会话记录（第一次用）时，再把同目录 `skill-tree.md` 里的整棵树原样输出。
 
 <!-- skill-tree:start（由 scripts/skill-tree.py 生成，不要手改；分组改 scripts/skill-tree.txt） -->
-概况：`RnDStack 19/66 个技能（另有草稿 12、灰格 30），9 套连招`
+概况：`RnDStack 19/66 个技能（另有草稿 42、灰格 0），9 套连招`
 
 连招（`/rndstack:start <标识或名称>` 一句话启动，做法见同目录的 `combos.md`；带“草稿”的招式照 `drafts/<名>/SKILL.md` 做并说明是草稿，带“灰格”的还没写，照 `scripts/skill-tree.txt` 里它的一句话说明手工做；标了“未就绪”的，一半或更多招式是灰格）：
 
-- **想法到 PR**（`mainline`；11/13 招有现成技能，草稿 1、灰格 1），新功能、新项目：start → /office-hours → evidence-first → /autoplan → decision-gate → consolidate-spec → pstack poteto-mode → delegate-verify → /review → review-triage（灰格） → release-gate（草稿） → /gstack-ship → distill
+- **想法到 PR**（`mainline`；11/13 招有现成技能，草稿 2），新功能、新项目：start → /office-hours → evidence-first → /autoplan → decision-gate → consolidate-spec → pstack poteto-mode → delegate-verify → /review → review-triage（草稿） → release-gate（草稿） → /gstack-ship → distill
 - **离开再回来**（`relay`；4/4 招有现成技能），用户要离开、电脑会离线、挪到云端：session-log → handoff → cloud-setup → start
-- **用实验回答质疑**（`doubt`；3/6 招有现成技能，草稿 2、灰格 1），有人质疑算法、阈值、数字：doubt-to-experiment → baseline-first（灰格） → experiment-log（草稿） → stats-check（草稿） → verification-gate → decision-gate
-- **报告到投稿**（`paper`；5/8 招有现成技能，草稿 2、灰格 1），研究做完要发表：literature-scan → report-writing（灰格） → figure-from-script → report-to-paper → research-doc-review → latex-report → submission-check（草稿） → rebuttal（草稿）
-- **立项到验收**（`project`；0/7 招有现成技能，灰格 7，**未就绪**），申报或承接科研项目：research-question（灰格） → proposal-draft（灰格） → metric-plan（灰格） → progress-report（灰格） → milestone-review（灰格） → test-report（灰格） → acceptance-pack（灰格）
-- **定稿后的新要求**（`revise`；2/4 招有现成技能，灰格 2，**未就绪**），已有定稿，用户又提一批要求：change-request（灰格） → review-panel（灰格） → decision-gate → consolidate-spec
-- **出错到规则**（`incident`；1/4 招有现成技能，草稿 1、灰格 2，**未就绪**），故障、实验翻车、返工：root-cause（草稿） → incident-review（灰格） → distill → skill-audit（灰格）
+- **用实验回答质疑**（`doubt`；3/6 招有现成技能，草稿 3），有人质疑算法、阈值、数字：doubt-to-experiment → baseline-first（草稿） → experiment-log（草稿） → stats-check（草稿） → verification-gate → decision-gate
+- **报告到投稿**（`paper`；5/8 招有现成技能，草稿 3），研究做完要发表：literature-scan → report-writing（草稿） → figure-from-script → report-to-paper → research-doc-review → latex-report → submission-check（草稿） → rebuttal（草稿）
+- **立项到验收**（`project`；0/7 招有现成技能，草稿 7），申报或承接科研项目：research-question（草稿） → proposal-draft（草稿） → metric-plan（草稿） → progress-report（草稿） → milestone-review（草稿） → test-report（草稿） → acceptance-pack（草稿）
+- **定稿后的新要求**（`revise`；2/4 招有现成技能，草稿 2），已有定稿，用户又提一批要求：change-request（草稿） → review-panel（草稿） → decision-gate → consolidate-spec
+- **出错到规则**（`incident`；1/4 招有现成技能，草稿 3），故障、实验翻车、返工：root-cause（草稿） → incident-review（草稿） → distill → skill-audit（草稿）
 - **并排出几套方案**（`options`；6/6 招有现成技能），用户要几套完整方案并排比较，或要求少做选择、自动执行：start → assumption-ledger → evidence-first → delegate-verify → decision-gate → consolidate-spec
 - **放手自动做**（`autopilot`；6/6 招有现成技能），用户说全部自动执行、不用问，一次要连续做很多步：start → assumption-ledger → delegate-verify → progress-card → session-log → distill
 <!-- skill-tree:end -->
@@ -54,7 +54,7 @@ description: 一键启动 RnDStack：报技能树概况，查 gstack、pstack �
 - 云端会话里缺工具，按 `rndstack:cloud-setup` 处理。
 - 按上表的修法装不上，因为 gstack 或 pstack 的原址已经取不到时，改从备份装，做法见 `AGENTS.md` 的"上游备份"，报告里写明用的是备份和它的版本。
 - 没有 `/gstack-ship`，只有不带 `gstack-` 前缀的旧名，说明 gstack 是改名之前的旧版：请用户运行 `/gstack-upgrade`。Claude Code 里不带前缀的那个是它自带的命令，不是 gstack 的。
-- 有 `~/.claude/rndstack/update.log` 就报它最后三行（自动更新的结果，见同目录 `auto-update.md`）。
+- 有 `~/.claude/rndstack/update.log` 就报它最后三行（自动更新的结果，见同目录 `auto-update.md`）。其中有“内网模式”时照报，并且本表的修法都换成仓库 `docs/intranet.md` 的离线包或内部镜像，后面的工作按 `AGENTS.md` 的“内网或没有外网时”换做法。
 - gstack 装了但技能调不起来，先跑 `~/.claude/skills/gstack/bin/gstack-doctor`，它逐项给出修法。
 
 ### 3. 判断项目在哪个阶段
@@ -101,6 +101,7 @@ description: 一键启动 RnDStack：报技能树概况，查 gstack、pstack �
 
 分支：主线·流程 · 层：T0 入口 · 主要阶段：入口
 
+- 协同：repo-bootstrap（草稿，见本仓库 drafts/repo-bootstrap/SKILL.md），目录按约定建好，start 才能不问就判断阶段
 - 连招“想法到 PR”第 1/13 招：起手；下一招 gstack `/office-hours`
 - 连招“离开再回来”第 4/4 招：上一招 `rndstack:cloud-setup`；收招
 - 连招“并排出几套方案”第 1/6 招：起手；下一招 `rndstack:assumption-ledger`

@@ -1,7 +1,8 @@
 #!/bin/sh
 # 自动更新：每天至多一次，更新 rndstack、pstack 两个插件，并打开 gstack 自带的自动升级。
 # 由 hooks/hooks.json 在会话开始时在后台调用；也可以手动运行：sh scripts/auto-update.sh --force
-# 关掉：环境变量 RNDSTACK_AUTO_UPDATE=0。结果写在 ~/.claude/rndstack/update.log，rndstack:start 会读最后几行。
+# 关掉：环境变量 RNDSTACK_AUTO_UPDATE=0。内网模式（不联网，只记一行）：环境变量 RNDSTACK_OFFLINE=1，
+# 或存在 ~/.claude/rndstack/offline（scripts/offline-install.sh 写的）。结果写在 ~/.claude/rndstack/update.log，rndstack:start 会读最后几行。
 [ "${RNDSTACK_AUTO_UPDATE:-1}" = "0" ] && exit 0
 S="${RNDSTACK_STATE_DIR:-$HOME/.claude/rndstack}"
 mkdir -p "$S" 2>/dev/null || exit 0
@@ -13,6 +14,13 @@ if [ "$1" != "--force" ] && [ -f "$stamp" ]; then
 fi
 date +%s > "$stamp"
 line() { echo "$(date '+%Y-%m-%d %H:%M') $*" >> "$log"; }
+
+# 内网模式：不碰网络，也不去打开 gstack 的自动升级（内网里它每次都要等到超时）
+if [ "${RNDSTACK_OFFLINE:-0}" = "1" ] || [ -f "$S/offline" ]; then
+  day=$(cut -d' ' -f1 "$S/offline" 2>/dev/null)
+  line "内网模式：没有联网更新${day:+，离线包日期 $day}。升级办法：拿新的离线包重跑 install.sh（见 docs/intranet.md）"
+  exit 0
+fi
 
 # 找 claude 命令：先看 PATH，再看桌面版自带的那一份（桌面版不把它放进 PATH）
 C="${RNDSTACK_CLAUDE_BIN:-}"

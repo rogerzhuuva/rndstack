@@ -43,7 +43,7 @@ description: 找根因再修。遇到缺陷、测试失败、结果异常时，�
 
 分支：主线·流程 · 层：T2 主动 · 主要阶段：5 实现 · 状态：草稿（未经实战，不随插件安装）
 
-- 后续：incident-review（灰格，还没写），交给它根因结论
-- 连招“出错到规则”第 1/4 招：起手；下一招 incident-review（灰格，还没写）
+- 后续：incident-review（草稿，见本仓库 drafts/incident-review/SKILL.md），交给它根因结论
+- 连招“出错到规则”第 1/4 招：起手；下一招 incident-review（草稿，见本仓库 drafts/incident-review/SKILL.md）
 - 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。
 <!-- skill-links:end -->

@@ -57,6 +57,24 @@
 - 技能里新点名 gstack、pstack 的技能，登记进 `scripts/external-skills.txt` 并在上表补一行；提交前 `scripts/external-skills.py` 要通过。
 - 往这个仓库加新经验按 `skills/distill/SKILL.md`。技能总数上限 66 个；技能的分支、层、前置、连招、灰格和草稿只在 `scripts/skill-tree.txt` 里改；草稿放在 `drafts/<名>/SKILL.md`，不随插件安装，用过之后按 distill 转正；增删或改名技能后运行 `scripts/skill-tree.py`，提交前 `scripts/skill-tree.py --check` 要通过。改了技能的 description 或新增、转正技能，在 `scripts/triggers.txt` 里补上用户会怎么说，`scripts/trigger-check.py` 要通过；本机登录了 Claude Code 时可以用 `--run` 真跑一遍。每个技能有一个线条图标 `docs/icons/<名称>.svg`，新技能照 `docs/icons/README.md` 画；介绍页 `docs/index.html` 的样式也以那份说明为准。
 
+## 内网或没有外网时
+
+`~/.claude/rndstack/offline` 存在，或者访问外部网站、GitHub 一律失败，就是在内网里。安装办法见 `docs/intranet.md`。技能照常用，下面这些做法要换：
+
+| 平时的做法 | 内网里怎么做 |
+|---|---|
+| 上网查文献、查资料（`literature-scan`、`evidence-first`） | 只用能拿到的来源：用户给的文件、内部文献库和知识库、本机已有的源码和依赖包里的文档。范围写明“只查了哪些来源”，查不到的标“未核实（无外网）”，把要到外网查的条目列成清单交给用户，不凭记忆补引用 |
+| 读开源库的线上源码和文档 | 读本机已装的依赖包里的源码（`node_modules`、`site-packages` 等）和内部镜像；版本以本机装的为准 |
+| 换一个模型交叉验证、gstack `/codex` | 内网只有一种模型时，另开不带上下文的会话独立重做，或用程序和测试核验；说明没有做跨模型验证 |
+| 自动更新、`/gstack-upgrade` | 不联网更新。升级靠新的离线包或内部镜像，报告里写当前版本和离线包日期，不说“已是最新” |
+| gstack 的浏览器（`/qa`、`/design-review` 的截图） | 离线安装没带浏览器。机器上有 Chromium 就把 `GSTACK_CHROMIUM_PATH` 指向它；没有就手工走查，并说明没有截图 |
+| 推送到 GitHub、开 PR（`/gstack-ship`） | 换成内部代码托管的等效做法（推送到内部远程、开合并请求）。不把内部代码推到外网 |
+| 云端会话（`cloud-setup`、`handoff` 挪到云端） | 不适用。交接只在内网的机器之间做，照 `handoff` 写交接说明 |
+| `scripts/trigger-check.py --run` | 需要登录的 Claude Code；内网里只跑不带 `--run` 的静态检查 |
+| gstack、pstack 没装上 | 照上面“技能里提到的其它工具不在时”的对照表手工做 |
+
+内部地址、代理账号、网关密钥不写进仓库和会话记录。
+
 ## 上游备份
 
 gstack、pstack 默认从原址装。原址取不到时，从本仓库的发布 `upstream-backup` 取备份包（`https://github.com/rogerzhuuva/rndstack/releases/download/upstream-backup/<文件名>`）：

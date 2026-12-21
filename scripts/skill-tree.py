@@ -553,7 +553,10 @@ def links_block(t, s):
             "下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。"
         )
     if not rows:
-        rows.append("- 入口技能，不在连招里：它把你送进各个连招。")
+        rows.append(
+            "- 入口技能，不在连招里：它把你送进各个连招。" if it["tier"] == "T0"
+            else "- 不在连招里，也没有登记前置和后续：遇到 description 写的场景时单独使用。"
+        )
     return "\n".join(out + rows) + "\n"
 
 

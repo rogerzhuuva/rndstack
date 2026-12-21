@@ -41,7 +41,7 @@ description: 交付关口。代码、模型或报告要交给用户、上线或�
 
 分支：主线·流程 · 层：T3 进阶 · 主要阶段：7 交付 · 状态：草稿（未经实战，不随插件安装）
 
-- 前置：review-triage（灰格，还没写），交来分级后的审查结论（review-triage 还是灰格时，直接用 /review 的结论）（推荐先做，没有就在这里补）
-- 连招“想法到 PR”第 11/13 招：上一招 review-triage（灰格，还没写）；下一招 gstack `/gstack-ship`
+- 前置：review-triage（草稿，见本仓库 drafts/review-triage/SKILL.md），交来分级后的审查结论（没有做 review-triage 时，直接用 /review 的结论）（推荐先做，没有就在这里补）
+- 连招“想法到 PR”第 11/13 招：上一招 review-triage（草稿，见本仓库 drafts/review-triage/SKILL.md）；下一招 gstack `/gstack-ship`
 - 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。
 <!-- skill-links:end -->

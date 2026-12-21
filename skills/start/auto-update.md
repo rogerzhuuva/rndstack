@@ -20,6 +20,10 @@ rndstack 作为 Claude Code 插件安装后，每次会话开始时在后台跑�
 - 立刻跑一次：`sh <插件目录>/scripts/auto-update.sh --force`。
 - Claude Code 自己也有按市场的自动更新（设置里该市场的 `autoUpdate`，第三方市场默认关）。两者不冲突：那个只管插件，这个顺带管 gstack。
 
+## 内网模式
+
+存在 `~/.claude/rndstack/offline`（离线安装脚本 `scripts/offline-install.sh` 写的），或设了环境变量 `RNDSTACK_OFFLINE=1` 时，脚本不联网，也不去打开 gstack 的自动升级，只在日志里记一行“内网模式”和离线包日期。`rndstack:start` 读到这一行，就在报告里写“内网模式，离线包是哪天的”，并按 `AGENTS.md` 的“内网或没有外网时”换做法。升级靠新的离线包，见仓库的 `docs/intranet.md`。
+
 ## 不适用的地方
 
 - 用 `scripts/install.sh` 装到别的平台的：没有钩子，照 README 在克隆里 `git pull` 后重跑安装脚本。

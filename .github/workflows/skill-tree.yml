@@ -20,3 +20,5 @@ jobs:
         run: python3 scripts/trigger-check.py
       - name: 安装、更新、卸载及冲突保护
         run: sh scripts/test-install.sh
+      - name: 离线包的打包和安装（不联网）
+        run: sh scripts/test-offline.sh

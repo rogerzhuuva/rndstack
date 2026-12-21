@@ -100,8 +100,10 @@ description: 把实现交给子代理时怎样切分、怎样写任务说明、�
 
 - 前置：`rndstack:consolidate-spec`，交来合并后的单一正文（推荐先做，没有就在这里补）
 - 前置：`rndstack:assumption-ledger`，交来假设台账（推荐先做，没有就在这里补）
-- 后续：merge-arbiter（灰格，还没写），交给它多份并行产出
+- 后续：merge-arbiter（草稿，见本仓库 drafts/merge-arbiter/SKILL.md），交给它多份并行产出
 - 协同：`rndstack:verification-gate`，子代理交回的结论用程序核验，不靠读报告
+- 协同：model-routing（草稿，见本仓库 drafts/model-routing/SKILL.md），派活时写明用哪档模型，关键结论换模型验收
+- 协同：glossary（草稿，见本仓库 drafts/glossary/SKILL.md），任务说明带术语表，合并时少处理重名
 - 连招“想法到 PR”第 8/13 招：上一招 pstack `poteto-mode`；下一招 gstack `/review`
 - 连招“并排出几套方案”第 4/6 招：上一招 `rndstack:evidence-first`；下一招 `rndstack:decision-gate`
 - 连招“放手自动做”第 3/6 招：上一招 `rndstack:assumption-ledger`；下一招 `rndstack:progress-card`

@@ -43,7 +43,7 @@ description: 实验记录。每次跑实验、仿真或测量时，记下配置�
 - 后续：stats-check（草稿，见本仓库 drafts/stats-check/SKILL.md），交给它实验记录
 - 后续：negative-result（草稿，见本仓库 drafts/negative-result/SKILL.md），交给它实验记录
 - 后续：repro-package（草稿，见本仓库 drafts/repro-package/SKILL.md），交给它实验记录
-- 后续：report-writing（灰格，还没写），交给它实验记录
-- 连招“用实验回答质疑”第 3/6 招：上一招 baseline-first（灰格，还没写）；下一招 stats-check（草稿，见本仓库 drafts/stats-check/SKILL.md）
+- 后续：report-writing（草稿，见本仓库 drafts/report-writing/SKILL.md），交给它实验记录
+- 连招“用实验回答质疑”第 3/6 招：上一招 baseline-first（草稿，见本仓库 drafts/baseline-first/SKILL.md）；下一招 stats-check（草稿，见本仓库 drafts/stats-check/SKILL.md）
 - 正在走连招时：这一招做完，说一句“第几招完成，交出了什么；下一招是什么”，直接进入下一招；下一招要用户拍板、代价大或交付停在 PR 时停下等用户。细则见 `rndstack:start` 同目录的 `combos.md`。
 <!-- skill-links:end -->
