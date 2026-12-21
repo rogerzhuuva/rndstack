@@ -1,6 +1,6 @@
 ---
 name: platform-install
-description: 把 RnDStack 装到 Claude Code 以外的平台（WorkBuddy、CodeBuddy、DeepSeek Harness、Codex、Cursor）或公司内网机器上，并自检装对了没有。用户说"装到某某平台""内网怎么装""技能没出现"时使用。
+description: RnD：把 RnDStack 装到 Claude Code 以外的平台（WorkBuddy、CodeBuddy、DeepSeek Harness、Codex、Cursor）或公司内网机器上，并自检装对了没有。用户说"装到某某平台""内网怎么装""技能没出现"时使用。
 ---
 
 # 多平台和内网安装
